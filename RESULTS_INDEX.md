@@ -376,3 +376,24 @@ Notation: T = {1y0y}; ODD = both letter counts odd; Δ = #a − #b; M_c(w) = {j 
 | **Gap Lemma**: drop "length-preserving" from Theorem W, i.e. prove CL5 by length-changing pumping on T | Open | — | `round6/STOP_REPORT.md` §2 |
 | Is Q context-free? | Open | — | `round6/STOP_REPORT.md` |
 
+### Round 7 (same session, 10:43–11:30 UTC)
+
+Six agents on the gap round 6 isolated. Still open. Reports `infinite-ambiguity/round6/reports/r7_*.md`.
+
+| Result | Type | Status | File |
+|---|---|---|---|
+| **Prop S**: for every y ∈ 1Σ*0, w = 1y0y ∈ T pumps to the **square** (1y0)² by doubling two letters. So the cube picture of Prop D is an artefact of length preservation | Lemma | Proved; exhaustive n ≤ 24; coordinator-verified (8,191 cases) | `round6/reports/r7_pump.md` |
+| **Theorem X** (length-changing rigidity): D(j) ∈ {h, h+Δ₁, h+Δ₂, N−h} has ≤ 3 constant runs on [0, h); P ∤ D(0); every run of length ≥ P has P \| D. **Cor X1** gives the q = 3 band | Barrier | Proved; exhaustive n ≤ 14 | `round6/reports/r7_pump.md` |
+| The CL5 route is **not arithmetically blocked**: minimum span is 1 at every n ≤ 16. The obstruction is control of block positions (Bar4) | Assessment | — | `round6/reports/r7_pump.md` |
+| **C3 (master window lemma)**: lcp + lcs ≤ p + q − g − 1 unless both words are powers of one primitive word. Closes Lemma C's unproved band and removes the case split | Lemma | Proved | `round6/reports/r7_window.md` |
+| **C+**: a single window between equal-length non-primitive words has \|I\| ≥ n − (p+q−g) + 1 ≥ n/3 + 1, and it is sharp | Lemma | Proved; exhaustive n ≤ 36; coordinator-verified n ≤ 20 | `round6/reports/r7_window.md` |
+| Two-window and unequal-length strengthenings of the window lemma | — | **False**, with counterexamples | `round6/reports/r7_window.md` |
+| Mixed unbounded U/T tower: Φ is total, and membership fails only when the orbit meets a proper power (Prop 1); on R_K the tower is K counters (Lemma S) | Works / Open | Proved; CF status **undecided** | `round6/reports/r7_utower.md` |
+| Bounded (a*b)^K slices cannot witness non-CF-ness of the tower (Claim E) | Barrier | Computational, exhaustive in boxes | `round6/reports/r7_utower.md` |
+| Cascade objection of `R4/reports/builder3.md` §4 made precise: no PDA with a level-segmented stack survives a long cascade — a statement about that construction style, not a language-level barrier | Barrier | Proved | `round6/reports/r7_utower.md` |
+| Nested certificate shape generates exactly the even-length non-palindromes, so it accepts 56 of 64 squares at n = 12 and is unsound as a non-square certificate; `core.md` §2 vindicated | Barrier | Proved; coordinator-verified | `round6/reports/r7_nested.md` |
+| `core.md` §4's diagnosis (deficit saturates in finite-state power) | — | **False**: 10,947 → 7,364 with counting mod M; true floor 10.6 %, falling to 0.47 % at #a = 10 | `round6/reports/r7_nested.md` |
+| **Operator U audited**: no fatal flaw; soundness re-tested on all 2,102,814 non-primitive words to length 40 at every minimum rotation | Audit | SURVIVES, with caveats (bound ⋃_C; coverage still depends on walk Lemma 3 and BASE) | `round6/reports/r7_auditU.md` |
+| Unique-factor certificates and UMR_cyc, at any ambiguity | Open | — | `R2/r20_dense.md` §3 |
+| **Bar4 in its CL5 form**: pin two pumped blocks at two prescribed positions Ω(n) apart | Open | — | `round6/STOP_REPORT.md` §7 |
+

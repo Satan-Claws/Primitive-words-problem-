@@ -1,6 +1,7 @@
-# Round 6 stop report: is Q context-free?
+# Round 6–7 stop report: is Q context-free?
 
-Session 2026-12-17, 08:03–10:35 UTC. One wave, six agents, no gated audit (no candidate claimed an outcome of the task's §1D).
+Session 2026-12-17. Round 6: 08:03–10:35 UTC, six agents. Round 7: 10:43–11:30 UTC, six agents, one of them an adversarial
+audit of round 6's main construction. No candidate claimed an outcome of the task's §1D, so no §9 gated audit was triggered.
 Task: `infiniteambiguityprompt.md`. Approach log: `REGISTRY.md`. Reports: `reports/`. Scripts: `scripts/`.
 `R4/` = `../claude_round4-5_2026-11-18/`, `R2/` = `../../polynomial-ambiguity/round2/reports/`.
 
@@ -75,8 +76,18 @@ fixed grammar of L(G); a word is a *proper power* if it equals v^q for some q �
 **Why this is the gap, not a restatement.** Theorem W settles every *length-preserving* surgery: the window must be central to within
 n/3 and its endpoints lie on the lattice eZ, and for n = 2^k no such surgery ever produces a power. Prop D shows the targets are a
 2^{−n/3+o(n)} fraction of T, so no 1/poly-density pigeonhole (interchange, rectangles) can reach them. Theorem C shows the obstruction is
-not combinatorial: a sound covering certificate for T exists. What remains untouched is pumping that changes the length, where q need
-not divide the original n — the one place where the spine-pair mechanism of Theorem ET could still bite.
+not combinatorial: a sound covering certificate for T exists.
+
+**Round 7 update — the target is the SQUARE, not the cube, and the route is not arithmetically blocked.** `reports/r7_pump.md` Prop S
+[proved; coordinator-verified over all 8,191 cases]: for every y ∈ 1Σ*0, the word w = 1y0y ∈ T with β the first letter of the second copy
+of y and δ its last letter satisfies **αβ²γδ²ε = (1y0)²** — a square, reached by inserting two letters. So the "odd q ≥ 3, distance 2,
+cubes" picture of Prop D is an artefact of length preservation. Minimum span is 1 at every n ≤ 16, so no lower bound on |β| + |δ| exists
+and witnesses are abundant. Theorem X [proved; exhaustive n ≤ 14] constrains where any successful pumping can sit (P ∤ D(0); at most three
+constant runs; P | D on every long run), and Cor X1 gives the band at q = 3.
+
+**So the obstruction is now located precisely, and it is not arithmetic.** It is a *control* problem: force a grammar to place β and δ at
+two prescribed positions Ω(n) apart. Ogden's lemma pins one of them; Bader–Moura excludes regions but cannot separate β from δ. This is
+the CL5 instance of **Bar4** (`R4/REGISTRY.md`). That this is genuinely the only obstruction is an [assessment], not a theorem.
 
 **Strength.** The Gap Lemma is CL5, hence **strictly stronger** than "Q is not context-free" (CL5 ⇒ CL4 ⇒ Q not CF, via φ: 0 ↦ ab,
 1 ↦ aab; `R4/reports/cl1.md` P3). It is therefore sufficient but not necessary.
@@ -97,6 +108,11 @@ See `REGISTRY.md` for the full entries. In brief:
 | Balanced gcd ≥ 2 core | completeness + power exclusion on row_{2q} | EQ-2q **open** | Completeness of the mirror-fan certificate saturates; geometric, not arithmetic |
 | KK slices | two-scale (flag) Dickson obstruction | **closed for h = 1, every n** | Stratified covers exist for every δ outside a measure-zero direction; soundness of the criterion itself unproved |
 | Balanced construction | canonical decomposition of balanced words | **operator U**; no resolution | New misses reappear one length above each patch (n = 30) |
+| **(r7)** Length-changing pumping on T | pump to a square, not a cube | **not proved, not refuted**; target reframed | Cannot force β and δ to two prescribed far-apart positions (Bar4) |
+| **(r7)** Window combinatorics | Fine–Wilf on bi-infinite extensions | **Lemma C closed and sharpened** to \|I\| ≥ n/3 + 1 | Two-window and unequal-length strengthenings are **false**, with counterexamples |
+| **(r7)** Unbounded mixed U/T tower | U makes the decoding map total | **undecided** | Bounded (a*b)^K slices provably cannot witness non-CF-ness; the cascade objection is a theorem about one construction style only |
+| **(r7)** Nested certificate shape on row_{2q} | reflection vs shift pairing | **adds nothing** | It generates the even-length non-palindromes, so it accepts 56 of 64 squares at n = 12 |
+| **(r7)** Audit of operator U | adversarial verification | **SURVIVES** | Soundness re-tested on all 2,102,814 non-primitive words to length 40 |
 
 ## 4. Witness families and counterexamples
 
@@ -119,9 +135,32 @@ See `REGISTRY.md` for the full entries. In brief:
    proved in `OC/campaign/round1/E_constructive.md` Lemma 0. Its corollary for rotation-closed L is the genuine refinement.
 5. **Filing:** the `core` agent overwrote `reports/slice.md`; the slice report was recovered from the task transcript and both are intact.
 
+### Round 7 corrections
+6. **My own overstatement** about operator U and the earlier audit's caveats — see §1(a); corrected in the registry, the index and the PR.
+7. **`reports/core.md` §4's diagnosis was wrong** (`reports/r7_nested.md`): the coverage deficit does **not** saturate in finite-state
+   power. Adding counting mod M takes it from 10,947 to 7,364 uncovered at (#a, n) = (6, 20). The true floor is **10.6 %**, flat in n, and
+   it falls to 0.47 % at #a = 10 — so it is a q = 3 phenomenon, not a general barrier. `core.md` §2's least-trusted assumption, by
+   contrast, is **vindicated**: the nested shape realises the wrong pairing and no mixture helps.
+8. **The tower definition must bound ⋃_C** (`reports/r7_auditU.md`): unbounded, it degenerates into an equal-length comparison of two
+   excursions whose CF status is unestablished. The code already fixes C = 8.
+9. **Data error in `reports/balanced.md` §4:** the 𝒰 column is mixed; 𝒰 misses **140** at n = 30, not 162. No U claim is affected.
+10. **Two plausible strengthenings of the window lemma are FALSE** (`reports/r7_window.md`): the two-window version fails on x = 0ⁿ versus
+    y = (0^{n/2−1}1)², which differ in 2 positions; the unequal-length version fails on (a^k b)² → (a^{k+1}b)².
+
 ## 6. What the next round should not do
 
 - Do not pursue row-2q, the fold-to-all-grammars bridge, or "a CF subset of Q meeting every class" as if they were sub-lemmas: each is
   equivalent to or stronger than the full problem.
 - Do not revisit one-scale or h = 1 two-scale KK obstructions, reflection-count certificates for CL5, or ET beyond extremal runs.
 - Testing a construction only to larger lengths is not progress; the miss pattern has now repeated across four campaigns.
+- Do not re-derive the fan-shape bookkeeping on row_{2q} by hand: the row is letter-bounded, Ginsburg–Spanier applies, and the
+  incompatibility was already computed exhaustively in `OC/campaign/round1/E_constructive.md` §3 (`reports/r7_nested.md` §5).
+- Do not look for a non-CF witness for the mixed tower inside bounded (a*b)^K slices: `reports/r7_utower.md` §3 rules them out.
+
+## 7. Where a round 8 should start
+
+The sharpest target is now **Bar4 in its CL5 form**: a mechanism that pins two pumped blocks at two prescribed positions Ω(n) apart.
+Everything else in the CL5 attack is in place — abundant witnesses (Prop S), rigidity on where a hit can sit (Theorem X, Theorem W), and
+proof that nothing combinatorial blocks the route (Theorem C). Candidate mechanisms not yet tried: Ogden's lemma applied twice with
+interleaved mark sets; Bader–Moura with marks on two separated intervals; or a counting argument over the finitely many
+(nonterminal, position-residue) pairs a fixed grammar can use, exploiting that Prop S's witnesses exist for *every* y ∈ 1Σ*0.

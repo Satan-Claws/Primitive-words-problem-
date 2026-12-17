@@ -183,10 +183,10 @@ Six agents, all reported; every quantitative claim re-checked independently (`sc
 ## Round 7 (started 10:43 UTC). Reports `reports/r7_*.md`, scripts `scripts/r7_*`.
 | Task | Side | Mechanism | Report | Status |
 |---|---|---|---|---|
-| r7_pump | negative | length-changing pumping on T (the Gap Lemma of `STOP_REPORT.md` §2) | `reports/r7_pump.md` | running |
-| r7_nested | both | nested vs adjacent mirror-fan certificate shapes on row_{2q} | `reports/r7_nested.md` | running |
-| r7_utower | affirmative | is the unbounded mixed U/T tower CF? | `reports/r7_utower.md` | running |
-| r7_window | negative | close Lemma C's unproved band; two-window and unequal-length versions | `reports/r7_window.md` | running |
+| r7_pump | negative | length-changing pumping on T (the Gap Lemma of `STOP_REPORT.md` §2) | `reports/r7_pump.md` | **done: not proved; target reframed to the square** |
+| r7_nested | both | nested vs adjacent mirror-fan certificate shapes on row_{2q} | `reports/r7_nested.md` | **done: nested adds nothing; core's diagnosis corrected** |
+| r7_utower | affirmative | is the unbounded mixed U/T tower CF? | `reports/r7_utower.md` | **done: undecided; route (b) instrument closed** |
+| r7_window | negative | close Lemma C's unproved band; two-window and unequal-length versions | `reports/r7_window.md` | **done: Lemma C closed and sharpened** |
 | r7_unifac | both | unique-factor certificates and UMR_cyc, at any ambiguity | `reports/r7_unifac.md` | running |
 | r7_auditU | verification | adversarial audit of operator U | `reports/r7_auditU.md` | **done: SURVIVES** |
 
@@ -213,3 +213,93 @@ Six agents, all reported; every quantitative claim re-checked independently (`sc
 7. **Caveats to carry forward if U is built on:** (a) bound the ⋃_C; (b) U's *soundness* is independent, but every *coverage* number still
    depends on `walk.md` Lemma 3 and builder3's BASE; (c) U lives inside a density-n^{−1/2} slice, so by the report's own Theorem R it
    cannot serve as an intermediate milestone toward positive density.
+
+### r7_window (done) — Lemma C closed by a single clean argument, sharpened, and two strengthenings refuted
+1. **C3 (master lemma)** [written proof]. For non-primitive x, y with |x| = n, |y| = m, minimal periods p | n, q | m and g = gcd(p, q):
+   lcp + lcs ≤ p + q − g − 1, unless x = u^i and y = u^j for a single primitive u. Proof: pass to the bi-infinite extensions; since p | n
+   and q | m, the common *suffix* becomes a common prefix at negative positions, so lcp + lcs is **one** Fine–Wilf interval. This removes
+   the old case split entirely, including the band 0 < q − p < |I| that round 6 flagged as its least-trusted step. **Lemma C of
+   `reports/partner.md` and Lemma W of `R4/reports/f2.md` are both safe** — no counterexample to either.
+2. **C+ (equal lengths, one window)** [written proof; exhaustive n ≤ 36]. |I| ≥ n − (p + q − g) + 1 ≥ **n/3 + 1**, replacing Lemma C's
+   weaker |I| ≥ min period. Sharp: x = (10^{2k−1})³, y = (10^{3k−1})², n = 6k, |I| = n/3 + 1.
+   *Coordinator check (independent, `scripts/coord_window_check.py`): over **all** pairs of distinct non-primitive words of equal length,
+   n ≤ 20, there are 0 per-pair violations and the global minimum window equals n − M(n) + 1 exactly at every n, where
+   M(n) = max_{p,q | n, proper}(p + q − g). Confirmed.*
+   *Clarification (coordinator): "max = 2n/3, only at {n/2, n/3}" holds when **6 | n** (checked n = 6…60). For other n the maximum is
+   strictly smaller — e.g. M(20) = 12 < 13.3, M(16) = 8 — which only makes the bound |I| ≥ n/3 + 1 safer. The stated bound is unaffected.*
+3. **Strengthening 1 (two windows): FALSE** [counterexample]. x = 0ⁿ and y = (0^{n/2−1}1)² are both non-primitive and differ in exactly
+   **2** positions, for every even n (coordinator-verified at n = 8, 12, 16, 20). Replacement, proved: every cyclic agreement gap is
+   ≤ p + q − g − 1 ≤ 2n/3 − 1, so the inner gap d satisfies n/3 + 1 − s ≤ d ≤ 2n/3 − 1.
+4. **Strengthening 2 (different lengths): FALSE** as a window bound — (a^k b)² → (a^{k+1}b)² has windows 1 and 3 and meets C3 with
+   equality. Surviving content [proved]: a transplant using o(n) windows forces a **square** unless both words are powers of one
+   primitive word. Pumping form: if x₁ = αvβyγ and x₂ = αv²βy²γ are both non-primitive and |α| + |γ| > 2|β|, then one of them is a square.
+5. **Least-trusted (agent's own):** not the mathematics of C3/C+/C2, but the *applicability* of Corollary P — it needs both words
+   non-primitive, whereas CL4/CL5 need primitive → power, which is Theorem W territory.
+
+### r7_utower (done) — the unbounded mixed tower stays undecided; the one concrete non-CF instrument is closed
+1. **Prop 1** [written proof; exhaustive n ≤ 18]. With Φ(w) = Φ_T or Φ_U chosen by the sign of Δ, Φ is total, deterministic and
+   length-decreasing off unary words, and N = {w : the Φ-orbit reaches a single letter} = {w : every Φ^t(w) is primitive}. Failure has
+   exactly one cause: the orbit meets a proper power. **This is what operator U buys** — before U the map stalled on every balanced word.
+2. **Lemma S** [written proof; exhaustive K ≤ 7]. In R_K = (a*b)^K with gap vector g: min(g) ≥ 2 ⇒ Φ(gapword(g)) = gapword(g − 2·1_K).
+   So on R_K the tower is K counters decremented together, of depth ⌊min g / 2⌋ — **linear, not log log n** — and membership depends only
+   on g − min(g)·1 and min(g) mod 2. For K = 3 the exact rule is: miss ⟺ (min odd ∧ e₁ = e₂) ∨ (min even ∧ e₁ = e₂ + 1).
+3. **Negative result on route (b)** [computational, exhaustive within boxes]. No Bar-Hillel pumping witness exists in R_3, R_4 or R_5: a
+   strictly dominant last gap is always safe (Claim E). The miss set is built from **equalities** between gaps, which no regular language
+   can force, so bounded (a*b)^K slices cannot witness non-CF-ness of the tower.
+4. **Cascade objection made precise** [written proof, explicit hypotheses]. Lemma C_casc: no PDA whose stack is a *level-segmented*
+   encoding f_D(δ_D)⋯f_1(δ_1) of the level profile survives a cascade of length j > |Q|; after popping the j empty segments only log|Q|
+   bits about j remain. This makes `R4/reports/builder3.md` §4's intuition a theorem **about that construction style**, not a
+   language-level barrier — so it does not show the tower is non-CF.
+5. **Least-trusted (agent's own):** Claim E and the pumping search are computational, in modest boxes.
+   *Coordinator note: I did not independently re-derive Lemma S or Claim E; both are computational and rest on the agent's own
+   implementation of Φ. Treat them as [computational] until re-run from a second implementation.*
+
+### r7_pump (done) — the Gap Lemma is neither proved nor refuted, but the target is now the SQUARE, not the cube
+1. **Prop S** [written proof; exhaustive n ≤ 24]. For every y ∈ 1Σ*0, the word w = 1y0y ∈ T with β = w_{h+1} (the first letter of the
+   second copy of y) and δ = w_{n−1} (its last letter) satisfies
+   > αβ²γδ²ε = (1y0)²  —  a **square**, reached by inserting just two letters.
+   *Coordinator check (independent, `scripts/coord_props_check.py`): all 8,191 such y of length 2–14, 0 failures; e.g. w = 1101001010
+   pumps to 110100110100 = (110100)². Confirmed.*
+   **Consequence.** Round 6's picture — "q odd ≥ 3, nearest target at distance 2, namely the cubes" (Prop D) — is an **artefact of
+   length preservation**. Once the length may change, the natural target is the square at q = 2. Computationally, q = 2 accounts for
+   every non-degenerate bounded-span hit at n = 20. This corrects the emphasis of `STOP_REPORT.md` §2, which inherited the cube picture.
+2. **Theorem X (length-changing rigidity)** [written proof; exhaustive n ≤ 14, 24,352 hits, 0 violations]. For w ∈ T ∩ Σⁿ, h = n/2,
+   w = αβγδε and W = αβ^iγδ^iε = v^q with v primitive, P = |v|, N = qP, Δ₁ = (i−1)|β|, Δ₂ = (i−1)|δ|: the function
+   D(j) = h + s(j+h) − s(j) takes values in {h, h+Δ₁, h+Δ₂, N−h}, has at most 3 constant runs on [0, h) (at most 5 if i = 0),
+   satisfies **P ∤ D(0)** with that run of length ≤ P, and every run of length ≥ P has P | D.
+3. **Cor X1** (the length-changing analogue of Cor W2): if βγδ lies in one half with span ≤ s then P > (h−s)/2 and q < 2N/(h−s), giving
+   the band |αβ| ∈ (n/6 − s, n/3] at q = 3; if βγδ straddles the centre — the linear-grammar shape — then P | h or P > h − span.
+4. **The route is NOT arithmetically blocked.** Minimum span is 1 at every n ≤ 16, so no lower bound on |β| + |δ| or on the span exists.
+   Witnesses are abundant; what is missing is control of *where* a grammar's pumping pair sits.
+5. **Exact gap, restated.** Force a grammar to place β and δ at two prescribed positions Ω(n) apart. Ogden's lemma pins one of them;
+   Bader–Moura can exclude regions but cannot separate β from δ. This is the CL5 instance of **Bar4** of `R4/REGISTRY.md`.
+   **Least-trusted (agent's own):** that this is genuinely the obstruction is an *assessment*, not a theorem.
+
+### r7_nested (done) — the nested shape is a real grammar but the wrong pairing; `core.md` §2 vindicated, §4 corrected
+1. **Classification** [written proof; exhaustive n ≤ 10]. The nested shape **is** a genuine CFG, but it realises the **reflection**
+   pairing, not the shift pairing: with |α| = |δ| and |β| = |γ| one gets pos(d) = n+1−pos(c), so
+   S → xSy | M, M → aNb | bNa, N → uNv | ε generates **exactly the even-length non-palindromes**.
+   *Coordinator check (independent, `scripts/coord_nested_check.py`): the grammar's language equals the even-length non-palindromes over
+   all 1,364 words of length ≤ 10, with 0 mismatches, and it accepts **56 of the 64 squares** at n = 12 (only the 8 palindromic squares
+   are rejected). Confirmed — so it is unsound as a "not a square" certificate.*
+   The defect is irreparable: {|α| = |δ|, |β| = |γ|} implies |β| + |γ| = |α| + |δ| only on the diagonal, where it collapses to the mirror
+   shape. A sign/flow argument then forces every pumping pair to match a middle block with an outer block, and non-crossing forces the two
+   adjacent mirror fans. **So `reports/core.md` §2's least-trusted assumption is vindicated.**
+2. **Correction to `reports/core.md` §4** [computational, exhaustive]. The uncovered count 10,947 of 38,640 at (#a, n) = (6, 20) is
+   reproduced, but its **diagnosis was wrong**. Ψ_C reads only sign(o_k); a finite control can also compute o_k mod M (keeping t mod M
+   plus ≤ C pending residues), which brings the deficit to 7,684 at C = 2, M = 12 and 7,364 at C = ∞. So the deficit does **not** saturate
+   in finite-state power, contrary to `core.md`.
+   The true floor is geometric but only **10.6 %**, not 28 %: words with K_max ≤ 1 (no fan with two paired a-events) admit no Lemma-M
+   certificate at all. That fraction is flat — 0.1048, 0.1057, 0.1059, 0.1057, 0.1060 at n = 20, 24, 26, 28, 30 — while the exact-o
+   residue descends toward it (0.191 → 0.155). At #a = 10 the floor is 0.0047 and falling, so **the obstruction is a q = 3 phenomenon**,
+   not a general one.
+3. **Outcome:** neither alternative of the task. The nested shape adds nothing, and the 10.6 % floor is a barrier for *this certificate
+   family* only. Upgrading it to "no CF certificate" is exactly ¬EQ-2q, which implies Q is not CF — the expected wall.
+4. **Recorded to prevent re-derivation:** a new sound 2-state signal outside Lemma M (match-free fans ⇒ γ not 2-periodic, n ≥ 6); its
+   coverage at (6, 20) is 0.
+5. **Pointer worth acting on** [assessment]: row_{2q} is letter-bounded, so Ginsburg–Spanier applies. The mirror fan is a distance-2 chord
+   and the nested shape a diameter chord {i, i+q}; for 2q = 6 their incompatibility was already computed exhaustively in
+   `OC/campaign/round1/E_constructive.md` §3 (residue = A + B, escape = cone inequalities). The fan-shape bookkeeping is a weaker shadow
+   of that, so a future round should work in the Ginsburg–Spanier picture directly.
+6. **Least-trusted (agent's own):** the formalisation of Prop N2 (it assumes the offset is enforced by block-length equalities with
+   bounded unpaired slack), and extrapolating the 0.106 floor beyond n = 30.
