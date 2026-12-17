@@ -355,7 +355,7 @@ Notation: T = {1y0y}; ODD = both letter counts odd; Δ = #a − #b; M_c(w) = {j 
 
 | Result | Type | Status | File |
 |---|---|---|---|
-| **Operator U**: the Δ = 0 counterpart of the T-operator. M CF ⊆ Q_C ⟹ U_C(M) CF ⊆ Q. Independent of `walk.md` Lemmas 2–3 | Works | Proved; soundness exhaustive n ≤ 24; coordinator-verified | `round6/reports/balanced.md` §1 |
+| **Operator U**: the Δ = 0 counterpart of the T-operator. M CF ⊆ Q_C ⟹ U_C(M) CF ⊆ Q. Independent of `walk.md` Lemmas 2–3 (which that audit confirmed; what U avoids is their density outline) | Works | Proved; audited `round6/reports/r7_auditU.md`; soundness re-tested on all non-primitive words to length 40 | `round6/reports/balanced.md` §1 |
 | Exact count #{w ∈ Σ^{2m} : Δ = 0, r cyclic minima} = (2m/(2m−r))·C(2m−r, m); Cyc(a·Dyck·b) ⊆ Q is CF of density ≍ 2ⁿn^{−1/2} | Lemma | Proved; coordinator-verified m ≤ 8 | `round6/reports/balanced.md` |
 | 𝒰-type coverage: the balanced misses at n = 26, 28 are closed; 30 new misses at n = 30, all closed by T_8 | Works (partly) | Computer | `round6/reports/balanced.md` §2 |
 | **Prop D**: dist(T, NonPrim ∩ ODD) = q_min(n) − 1; for 6 \| n the witnesses are exactly the cubes (1α0α)³ | Lemma | Proved; exhaustive n ≤ 32; coordinator-verified n ≤ 24 | `round6/reports/cl5prove.md` |

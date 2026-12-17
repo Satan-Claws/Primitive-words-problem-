@@ -45,7 +45,7 @@ Theorem NG (`R2/r20_region.md` §3, given (PR), numerical) is used only as a fil
      minimum. The pieces are excursions a·Dyck·b, the factorisation is unique and canonical, and the number of pieces r ≥ 1 always,
      whereas walk.md's T needs Δ ≠ 0. With τ_C(s) = Exc_s for s < C and τ_C(C) = Exc_{≥C}, put U_C(M) = Cyc(τ_C(M)).
      Then M CF, M ⊆ Q_C ⟹ U_C(M) CF and ⊆ Q. Proof: w = x^p ⟹ Δ(x) = 0 ⟹ the walk is d-periodic ⟹ x is Dyck ⟹ E_{j+s} = E_j ⟹ the
-     type word is a p-th power. **Independent of walk.md Lemmas 2–3** (so it does not inherit their audit caveats). The same argument
+     type word is a p-th power. **Independent of walk.md Lemmas 2–3**. The same argument
      refines T to a size-typed T_C.
    - **Count** [written proof; checked m ≤ 7]: #{w ∈ Σ^{2m} : Δ = 0 with r cyclic minima} = (2m/(2m−r))·C(2m−r, m).
      In particular Cyc(a·Dyck·b) ⊆ Q is CF with density ≍ 2ⁿn^{−1/2}, i.e. half the balanced slice; U_8 covers 0.93–0.98 of it.
@@ -179,3 +179,37 @@ Six agents, all reported; every quantitative claim re-checked independently (`sc
    and one already-known result reported as new (F §3).
 5. **Convergence.** Four independent mechanisms stalled at the same wall: a context-free derivation gives one pumped quantity **one** partner,
    while certifying primitivity against two coprime exponents needs either two separated partners or a non-semilinear count.
+
+## Round 7 (started 10:43 UTC). Reports `reports/r7_*.md`, scripts `scripts/r7_*`.
+| Task | Side | Mechanism | Report | Status |
+|---|---|---|---|---|
+| r7_pump | negative | length-changing pumping on T (the Gap Lemma of `STOP_REPORT.md` §2) | `reports/r7_pump.md` | running |
+| r7_nested | both | nested vs adjacent mirror-fan certificate shapes on row_{2q} | `reports/r7_nested.md` | running |
+| r7_utower | affirmative | is the unbounded mixed U/T tower CF? | `reports/r7_utower.md` | running |
+| r7_window | negative | close Lemma C's unproved band; two-window and unequal-length versions | `reports/r7_window.md` | running |
+| r7_unifac | both | unique-factor certificates and UMR_cyc, at any ambiguity | `reports/r7_unifac.md` | running |
+| r7_auditU | verification | adversarial audit of operator U | `reports/r7_auditU.md` | **done: SURVIVES** |
+
+### r7_auditU (done) — operator U SURVIVES; no fatal flaw
+1. **Decodability, soundness, CF closure, independence, computation: all CONFIRMED.** Key points re-derived rather than re-read: the cut
+   set is non-empty and rotation-equivariant for every balanced word, every minimum-rotation is Dyck, and type words from different
+   starting points are rotations of one another, so "primitive type word" is start-independent (exhaustive n ≤ 18; literal
+   substitute-then-rotate matched the decoding test in 168 comparisons). The load-bearing step r = p·s is correct; p = |w| cannot occur
+   since Δ(x) = 0 forces |x| even; r = 1 forces p = 1.
+2. **Soundness evidence strengthened well beyond the original.** All **2,102,814 non-primitive words of length ≤ 40** (252,300 of them
+   balanced), decoded at *every* minimum rotation with caps C ∈ {2, 3, 4, 8, ∞}: **0 primitive type words**, so even the uncapped U_C is
+   sound. The original report checked n ≤ 24.
+3. **Imprecision to fix (not fatal).** The tower definition MT_{k+1} = … ∪ ⋃_C U_C(…) leaves C unbounded while the proof says "finite
+   union". Over all C it degenerates into the uncapped-type test (an equal-length comparison of two excursions) whose CF status is
+   **unestablished**. It must be written C ≤ C_max; the code already fixes C = 8.
+4. **Correction to my own synthesis (coordinator).** I wrote that U "does not inherit the audit caveats" of `walk.md` Lemmas 2–3.
+   `R4/reports/audit5.md` in fact CONFIRMED Lemmas 1–3; its gaps were in the **density** claims. What U avoids is the T^k density
+   outline. Corrected in `STOP_REPORT.md` §1(a) and in `RESULTS_INDEX.md` §13.
+5. **Data error in `reports/balanced.md` §4** (does not affect any U claim): the "builder3 𝒰 misses" column is mixed. 2 and 60 are the
+   𝒰 = ALL ∪ T(BASE) ∪ T²(BASE) figures, but 162 at n = 30 is the ALL column; **𝒰 misses 140 at n = 30**.
+6. **Coverage reconfirmed independently:** 0/0/0/0/**30** misses at n = 26, 27, 28, 29, 30. The 30 residual words at n = 30 are all
+   primitive, none balanced (Δ = ±2 fourteen times each, ±6 twice), with binary type word `bb` in 28 of them; T_C closes 0 of 30 at
+   C = 2, 20 at C = 4, and all 30 at C = 6 and 8. The count formula is exact for all m ≤ 9 and sums to C(2m, m).
+7. **Caveats to carry forward if U is built on:** (a) bound the ⋃_C; (b) U's *soundness* is independent, but every *coverage* number still
+   depends on `walk.md` Lemma 3 and builder3's BASE; (c) U lives inside a density-n^{−1/2} slice, so by the report's own Theorem R it
+   cannot serve as an intermediate milestone toward positive density.

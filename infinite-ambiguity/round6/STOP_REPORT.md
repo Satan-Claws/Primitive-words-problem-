@@ -11,7 +11,8 @@ checks caught one false corollary (§5).
 ## 1. Strongest rigorously proved statements
 
 **(a) Operator U — a sound, context-free decomposition for balanced words** [written proof; soundness exhaustive to n = 24].
-`reports/balanced.md` §1. Cut a balanced cyclic word at the positions where its walk attains the cyclic minimum. The pieces are
+`reports/balanced.md` §1, audited in `reports/r7_auditU.md` (no fatal flaw; soundness independently re-tested on **all 2,102,814
+non-primitive words of length ≤ 40**, decoded at every minimum rotation, with 0 primitive type words). Cut a balanced cyclic word at the positions where its walk attains the cyclic minimum. The pieces are
 excursions a·Dyck·b, the factorisation is unique and canonical, and the number of pieces r ≥ 1 **always** — where `R4/reports/walk.md`'s
 T-operator requires Δ ≠ 0 and so does nothing on balanced words. With τ_C(s) = Exc_s for s < C and τ_C(C) = Exc_{≥C}, set
 U_C(M) = Cyc(τ_C(M)). Then
@@ -19,8 +20,10 @@ U_C(M) = Cyc(τ_C(M)). Then
 > M context-free with M ⊆ Q_C  ⟹  U_C(M) context-free and U_C(M) ⊆ Q.
 
 *Proof.* w = x^p ⟹ Δ(x) = 0 ⟹ the walk is d-periodic ⟹ x is Dyck ⟹ E_{j+s} = E_j ⟹ the type word is a p-th power. ∎
-It is **independent of `walk.md` Lemmas 2–3**, so it does not inherit their audit caveats, and the same argument refines T to a
-size-typed T_C. Exact count [proved; checked m ≤ 8]: #{w ∈ Σ^{2m} : Δ = 0 with r cyclic minima} = (2m/(2m−r))·C(2m−r, m); so
+It is **independent of `walk.md` Lemmas 2–3**, and the same argument refines T to a size-typed T_C.
+*Correction (r7_auditU):* the first version of this report added "so it does not inherit their audit caveats". That overstated the
+point: `R4/reports/audit5.md` CONFIRMED Lemmas 1–3 and its gaps were in the **density** claims (the T^k exponent outline, a constant
+typo, G's lower bound checked only by computer). What U actually avoids is that density outline, not a defect in Lemmas 2–3. Exact count [proved; checked m ≤ 8]: #{w ∈ Σ^{2m} : Δ = 0 with r cyclic minima} = (2m/(2m−r))·C(2m−r, m); so
 Cyc(a·Dyck·b) ⊆ Q is CF of density ≍ 2ⁿn^{−1/2}, half the balanced slice.
 **Effect:** the balanced misses that stopped the previous campaign (2 necklaces at n = 26, 60 at n = 28) are now covered; 30 fresh
 misses appear at n = 30, none balanced, all closed by T_8. The documented pattern — each patch closes every length up to a bound,
