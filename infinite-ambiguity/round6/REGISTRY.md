@@ -187,7 +187,7 @@ Six agents, all reported; every quantitative claim re-checked independently (`sc
 | r7_nested | both | nested vs adjacent mirror-fan certificate shapes on row_{2q} | `reports/r7_nested.md` | **done: nested adds nothing; core's diagnosis corrected** |
 | r7_utower | affirmative | is the unbounded mixed U/T tower CF? | `reports/r7_utower.md` | **done: undecided; route (b) instrument closed** |
 | r7_window | negative | close Lemma C's unproved band; two-window and unequal-length versions | `reports/r7_window.md` | **done: Lemma C closed and sharpened** |
-| r7_unifac | both | unique-factor certificates and UMR_cyc, at any ambiguity | `reports/r7_unifac.md` | running |
+| r7_unifac | both | unique-factor certificates and UMR_cyc, at any ambiguity | `reports/r7_unifac.md` | **done: ET cannot be extended; seam not essential** |
 | r7_auditU | verification | adversarial audit of operator U | `reports/r7_auditU.md` | **done: SURVIVES** |
 
 ### r7_auditU (done) — operator U SURVIVES; no fatal flaw
@@ -303,3 +303,30 @@ Six agents, all reported; every quantitative claim re-checked independently (`sc
    of that, so a future round should work in the Ginsburg–Spanier picture directly.
 6. **Least-trusted (agent's own):** the formalisation of Prop N2 (it assumes the offset is enforced by block-length equalities with
    bounded unpaired slack), and extrapolating the 0.106 floor beyond n = 30.
+
+### r7_unifac (done) — "extend ET to unique factors" is closed NEGATIVELY; the UMR_cyc seam is not the real obstruction
+*(The first attempt at this task crashed on its output limit and left no files; this is the relaunch.)*
+New mechanism: a **counting** criterion for factor-uniqueness, replacing ET's extreme-value step.
+1. **Lemma UF-R** [written proof]. Let w ∈ AD_k (all n cyclic k-factors distinct) and let w′ be assembled from r pairwise-disjoint cyclic
+   blocks of w plus μ fresh letters. Let P be the set of k-window starts lying inside a single block. Then
+   |P| ≥ n′ − μ − r(k−1), and **2|P| > n′ ⇒ some cyclic k-factor of w′ occurs exactly once**, so w′ ∈ UF_k ⊆ Q.
+   (The candidates are distinct and each repeat position serves at most one of them.)
+   *Coordinator check (independent, `scripts/coord_unifac_check.py`): (a) UF_k ⊆ Q verified on all 32,474 words of length ≤ 14 having a
+   unique cyclic factor — 0 non-primitive; (b) over 400 random surgeries on words of AD_k with k = log₂n + 1, the counting bound, the
+   conclusion and the resulting primitivity each had 0 violations. Confirmed.*
+2. **Corollary — why this closes the route.** For k = O(log n) and r + μ = o(n/log n), every Bar-Hillel/Ogden pump, every interchange swap
+   with |y| ≤ (½−ε)n and every bounded transplant **restores** the certificate rather than destroying it. Since dens(AD_k) → 1, the immune
+   part is all of a rotation-dense L. This is the same Ω(n/log n) wall as `R4/reports/f2.md`. MC: 0 violations in 7,884 surgeries;
+   exhaustive at n = 16, k = 8.
+   **So ET cannot be extended to unique-factor certificates**, and the reason is structural, not technical.
+3. **What remains on the positive side only:** a CF rotation-dense L with D_k(w) > n/2 (which would give L ⊆ Q at every length). Its
+   negation is **weaker** than ¬DENSE-SOUND, hence weaker than "Q not CF"; proving it would give DENSE-SOUND and kill the ¬DENSE-SOUND
+   route. This is a genuinely new, *weaker* target than anything else on the negative side.
+4. **UMR_cyc: the seam is NOT essential** [proved + MC]. Anchored sets have density Θ(1/n) (MC: n·dens = 1.28) against
+   dens(UMR_cyc) ≈ 0.71, so **no regular or finite partition can anchor it** — the splitting idea fails for a counting reason, not a
+   technical one. ET does run unanchored under "the second run level is attained ≥ 2 times, within g" (Theorem ET-cyc), and the seam is
+   safe whenever p_i ≤ p_j or q_j ≤ q_i (since p_k + q_k ≤ M); only an antitone staircase is open. But that hypothesis has density ≈ 0.35
+   (exact ties, not near-ties), capping ET at density ≲ 0.65, which is no contradiction with rotation-density. The obstruction is the
+   **robustness of an unanchored predicate**, exactly as `STOP_REPORT.md` §3 says.
+5. **Least-trusted (agent's own):** the 0.65 cap assumes any ET-style spine must come from a fragility test — an assessment, not a
+   theorem. Every "written proof" item above is independent of it.

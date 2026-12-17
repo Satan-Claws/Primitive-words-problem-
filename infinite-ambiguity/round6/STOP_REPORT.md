@@ -1,7 +1,7 @@
 # Round 6–7 stop report: is Q context-free?
 
-Session 2026-12-17. Round 6: 08:03–10:35 UTC, six agents. Round 7: 10:43–11:30 UTC, six agents, one of them an adversarial
-audit of round 6's main construction. No candidate claimed an outcome of the task's §1D, so no §9 gated audit was triggered.
+Session 2026-12-17. Round 6: 08:03–10:35 UTC, six agents. Round 7: 10:43–11:47 UTC, six agents, one of them an adversarial
+audit of round 6's main construction (one agent crashed on its output limit and was relaunched; it left no files). No candidate claimed an outcome of the task's §1D, so no §9 gated audit was triggered.
 Task: `infiniteambiguityprompt.md`. Approach log: `REGISTRY.md`. Reports: `reports/`. Scripts: `scripts/`.
 `R4/` = `../claude_round4-5_2026-11-18/`, `R2/` = `../../polynomial-ambiguity/round2/reports/`.
 
@@ -113,6 +113,8 @@ See `REGISTRY.md` for the full entries. In brief:
 | **(r7)** Unbounded mixed U/T tower | U makes the decoding map total | **undecided** | Bounded (a*b)^K slices provably cannot witness non-CF-ness; the cascade objection is a theorem about one construction style only |
 | **(r7)** Nested certificate shape on row_{2q} | reflection vs shift pairing | **adds nothing** | It generates the even-length non-palindromes, so it accepts 56 of 64 squares at n = 12 |
 | **(r7)** Audit of operator U | adversarial verification | **SURVIVES** | Soundness re-tested on all 2,102,814 non-primitive words to length 40 |
+| **(r7)** Unique-factor certificates | counting criterion instead of ET's extreme-value step | **ET cannot be extended** (closed) | Surgery *restores* the certificate: the same Ω(n/log n) wall as `R4/reports/f2.md` |
+| **(r7)** UMR_cyc | anchor the seam by a regular partition | **seam is not the obstruction** | Anchored sets have density Θ(1/n) against 0.71, so no finite partition anchors it |
 
 ## 4. Witness families and counterexamples
 
@@ -157,7 +159,18 @@ See `REGISTRY.md` for the full entries. In brief:
   incompatibility was already computed exhaustively in `OC/campaign/round1/E_constructive.md` §3 (`reports/r7_nested.md` §5).
 - Do not look for a non-CF witness for the mixed tower inside bounded (a*b)^K slices: `reports/r7_utower.md` §3 rules them out.
 
-## 7. Where a round 8 should start
+## 7. A second, weaker target found in round 7
+
+Everything else on the negative side is stronger than "Q is not CF". One statement found this round is **weaker**:
+
+> **(D_k target).** There is no context-free rotation-dense L with D_k(w) > n/2 for all w ∈ L (where D_k counts the k-window starts
+> witnessing factor-uniqueness; such an L satisfies L ⊆ Q at every length).
+
+Its negation is weaker than ¬DENSE-SOUND, hence weaker than "Q is not CF" (`reports/r7_unifac.md` §3). Proving it would establish
+DENSE-SOUND and close the ¬DENSE-SOUND route; refuting it would hand the construction side a rotation-dense CF subset of Q. Either way it
+is progress that does not require the full conjecture, which makes it the best-value target now on the board.
+
+## 8. Where a round 8 should start
 
 The sharpest target is now **Bar4 in its CL5 form**: a mechanism that pins two pumped blocks at two prescribed positions Ω(n) apart.
 Everything else in the CL5 attack is in place — abundant witnesses (Prop S), rigidity on where a hit can sit (Theorem X, Theorem W), and

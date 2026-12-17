@@ -394,6 +394,9 @@ Six agents on the gap round 6 isolated. Still open. Reports `infinite-ambiguity/
 | Nested certificate shape generates exactly the even-length non-palindromes, so it accepts 56 of 64 squares at n = 12 and is unsound as a non-square certificate; `core.md` §2 vindicated | Barrier | Proved; coordinator-verified | `round6/reports/r7_nested.md` |
 | `core.md` §4's diagnosis (deficit saturates in finite-state power) | — | **False**: 10,947 → 7,364 with counting mod M; true floor 10.6 %, falling to 0.47 % at #a = 10 | `round6/reports/r7_nested.md` |
 | **Operator U audited**: no fatal flaw; soundness re-tested on all 2,102,814 non-primitive words to length 40 at every minimum rotation | Audit | SURVIVES, with caveats (bound ⋃_C; coverage still depends on walk Lemma 3 and BASE) | `round6/reports/r7_auditU.md` |
-| Unique-factor certificates and UMR_cyc, at any ambiguity | Open | — | `R2/r20_dense.md` §3 |
+| **Lemma UF-R**: surgery with r blocks and μ fresh letters on w ∈ AD_k keeps a unique cyclic k-factor when 2\|P\| > n′; so pumps, interchange swaps and bounded transplants **restore** the certificate | Barrier | Proved; coordinator-verified | `round6/reports/r7_unifac.md` |
+| Extending Theorem ET to unique-factor certificates | Barrier | **Route closed negatively** | `round6/reports/r7_unifac.md` |
+| UMR_cyc: no regular or finite partition anchors it (anchored density Θ(1/n) vs 0.71); the seam is not the obstruction | Barrier | Proved; MC | `round6/reports/r7_unifac.md` |
+| **(D_k target)**: no CF rotation-dense L with D_k(w) > n/2. **Weaker** than "Q not CF" — the only weaker target on the board | Open | — | `round6/STOP_REPORT.md` §7 |
 | **Bar4 in its CL5 form**: pin two pumped blocks at two prescribed positions Ω(n) apart | Open | — | `round6/STOP_REPORT.md` §7 |
 
