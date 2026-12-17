@@ -12,8 +12,8 @@ Theorem NG (`R2/r20_region.md` §3, given (PR), numerical) is used only as a fil
 |---|---|---|---|---|
 | A cl5prove | negative | CL5 with short-run witnesses and spine pairs (V/U split as in ET), not marks | `reports/cl5prove.md` | **done: CL5 not proved; Prop D, Thm W** |
 | B cl5refute | affirmative | CF superset of T avoiding odd powers, via bounded grammar/SAT search and fold certificates | `reports/cl5refute.md` | **done: CL5 not refuted; reflection class closed** |
-| C core | negative | completeness on balanced gcd ≥ 2 words plus power exclusion, any ambiguity | `reports/core.md` | running |
-| D slice | negative | two-scale (flag) obstruction, or three-prime unbounded slices | `reports/slice.md` | running |
+| C core | negative | completeness on balanced gcd ≥ 2 words plus power exclusion, any ambiguity | `reports/core.md` | **done: EQ-2q open; two beliefs corrected** |
+| D slice | negative | two-scale (flag) obstruction, or three-prime unbounded slices | `reports/slice.md` | **done: no non-CF slice; h = 1 two-scale route closed** |
 | E partner | negative | partner principle of ET extended beyond extremal runs | `reports/partner.md` | **done: route closed** |
 | F balanced | affirmative | CF certificate for balanced words; the 𝒰 misses at 26 and 28 | `reports/balanced.md` | **done: new operator U; misses at 26, 28 closed** |
 
@@ -111,3 +111,71 @@ Notation: n = 2m, axis c ∈ Z_n, M_c(w) = {j : w_j ≠ w_{c−j}}, t_c = |M_c|/
 2. **Least trusted (agent's own):** the single-axis coverage claim ∃c : gcd(m, t_c) ∈ 2^ℕ (computational only; exhaustive |y| ≤ 16,
    random to n = 2310).
 3. **Still open:** non-Parikh regular conditions on one fold.
+
+### D slice (done, wave 1) — no non-CF slice; the h = 1 two-scale obstruction fails for every n, 210 included
+1. **Choice of mechanism** [assessment]: bounded Q ∩ (ab*)ⁿ with Ginsburg, not the unbounded (a(ab⁺)⁺)^30. Reasons given: Ginsburg is an
+   exact criterion so a non-CF proof is reachable, whereas unbounded slices admit only pumping, which `context-free/reports/finiteindex.md` §0
+   kills for Q; and the commutative certificate of `R4/reports/r6.md` on (a(ab⁺)⁺)^30 **is** Q ∩ (ab*)^30, so the three-prime route needs
+   Q ∩ (ab*)^210 anyway and is circular.
+2. **Proved:**
+   - **Lemmas S1–S3** [written proof]. A_n := (Σ_p V_{n/p})^⊥ = {f : spec(f) ⊆ {k : gcd(k, n) = 1}}, of dimension φ(n). If f ∈ A_n,
+     f ⊥ span(P₂) and f(δ) ≠ 0, then δ ∉ span(P₂) + V_{n/p} for **all** p simultaneously. The non-negative 2-sparse vectors of ker f are the
+     chords {i, j} with f_i f_j < 0, namely c_ij = |f_j|e_i + |f_i|e_j; in the basis ê_i = e_i/|f_i| these are signless incidence vectors of a
+     bipartite graph, so the rank is n − #components. Stratified ⇔ non-crossing, and linear ⇔ cyclically non-crossing.
+     *Coordinator check (independent exact rank over a prime field, `scripts/coord_slice_check.py`): dim(Σ_p V_{n/p})^⊥ = φ(n) for
+     n = 6, 10, 12, 15, 30, 42 and **210** (rank 162, n − rank = 48 = φ(210)). Confirmed.*
+   - **Theorem C** [written proof; hypothesis computationally verified]. For every n (210 included), with h = 1, any g ∈ Z_{>0}ⁿ and any δ with
+     proj_{A_n}(δ) ∉ Q·proj_{A_n}(g): the cycle lemma plus LIFO bracket matching of f builds a stratified P with 1 ∈ relint cone(P),
+     g ∈ span(P) = ker f and δ ∉ span(P) + V_{n/p} for all p. Verified exactly for n = 6, 10, 12, 15, 30, 42, 210.
+3. **Consequence:** any two-scale obstruction with h = 1 needs δ ∈ W_n + Qg, which requires ω(n) separate functionals and a
+   corank-ω(n) non-crossing chord family. That is exactly why ω(n) ≤ 3 is CF and n = 210 is open. Together with `R4/reports/kk.md`
+   Theorem A (one-scale), **both the one-scale and the h = 1 two-scale Dickson routes are now closed for every n.**
+4. **Gaps:** (i) soundness of the two-scale criterion itself — integral, sign-controlled compensation at the second scale — **the agent's
+   own least-trusted step**; (ii) the case δ ∈ W_n; (iii) h ≠ 1; (iv) bridging positivity when φ(n) is small.
+
+### C core (done, wave 1) — EQ-2q survives without the ambiguity hypothesis; two earlier beliefs corrected
+*Filing note (coordinator): this agent wrote its report over `reports/slice.md`, the other agent's file. The slice report was
+recovered from the task transcript and restored; this report is now `reports/core.md`. Both are intact.*
+1. **Proved:**
+   - **Claim 1** [written proof]. On row_{2q} (#a = 2q, q an odd prime): w ∈ Q ⟺ w is not a square **and** the cyclic gap vector γ(w)
+     is not cyclically 2-periodic. This is Lemma S of `R2/r11_eq2q.md` with the D-counter removed. Odd lengths and q = 2 split off as
+     regular pieces.
+     *Coordinator check (independent, `scripts/coord_core_check.py`): the equivalence holds for every word with #a = 6 at lengths 7–16
+     and #a = 10 at lengths 11–20, with no mismatches. Confirmed.*
+   - **Lemma M (mirror-sync)** [written proof + computational]. In the only CF shape considered for a non-square certificate
+     (S → AB with two mirror fans about j and j+m, w_j ≠ w_{j+m}) the fan compares gaps at **even** index distance: writing L_k, R_k for
+     the times of the k-th a left and right of the centre and o_k = L_k − R_k, a 2-periodic γ forces o_k constant (centre b), or
+     o_even = 0 with o_odd constant (centre a). Signs and vanishing of o_k are finite-state for imbalance ≤ C, so the coPow₂ grammar can
+     be annotated.
+   - **Claim 3** [written proof + computational]. This yields an explicit CFL L_C of **unbounded ambiguity** with
+     L_C ∩ row_{2q} ⊆ Q for every odd prime q: it excludes the coprime exponents 2 and q in one derivation, **uniformly in q**
+     (mismatch kills exponent 2, mirror-sync kills exponent q). 0 soundness violations in ≈520,000 words (#a ∈ {6, 10}, |w| ≤ 20).
+2. **Exact gap** [computational]: completeness fails and saturates in C. At #a = 6, |w| = 20, 10,947 of 38,640 primitive words are
+   uncovered, and C = 4 already behaves like C = ∞. The cause is geometric — the fan radii j−1 and m−j are too short for two paired
+   a-events — not the wrap gap (290 of 307 survivors at (6,12) have an internal 2-defect).
+3. **Two corrections to earlier beliefs** (both matter for later rounds):
+   - The "arches must cross" belief of `R2/r10_2q.md` §3 and `R2/r11_eq2q.md` §4 is **false in general**.
+   - The gcd-barrier heuristic behind R6 = (a(ab⁺)⁺)^6 is **weakened** [assessment]: the cube test is also an even-distance comparison, so
+     coprime exponents interacting is not by itself an obstruction to CF-ness. Also B = {#a = #b} has gcd E ≥ 2 at every length 2p^k, so
+     "balanced" alone does **not** secure coprime interaction at every length; B = {#a = #b} ∩ {6 | |w|} does, but prompt §5(2) and §5(6)
+     do not compose (σ: x ↦ ab, y ↦ aabb does not control |σ(u)| mod 6).
+4. **No progress** on recombination across lengths: completeness supplies w₁, w₂ and power exclusion forces the recombinant primitive, but
+   nothing pins the shared nonterminal to a designated factor — the same failure as `R2/r11_eq2q.md` §3 P2.
+5. **Least-trusted step (agent's own):** that every CF non-square certificate is two *adjacent* mirror fans. The position constraint only
+   needs |β| + |γ| = |α| + |δ|, which also allows the nested shape (α ↔ δ, β ↔ γ); that shape is unchecked and may cover part of the residue.
+6. **Consequence for the route:** EQ-2q stays OPEN, and since ¬EQ-2q ⇒ Q not CF, it is not an easier sub-lemma; the row-2q route should not
+   be pursued as if it were.
+
+## Wave 1 synthesis (coordinator)
+Six agents, all reported; every quantitative claim re-checked independently (`scripts/coord_*.py`). **No resolution of either direction.**
+1. **One construction advanced:** operator U (F), the Δ = 0 counterpart of the T-operator, sound and CF for every length and free of
+   `walk.md`'s audit caveats. It closed the standing misses at n = 26 and 28; new misses appear at n = 30, continuing the documented pattern.
+2. **Three routes closed with reasons, not fatigue:** ET beyond extremal runs (E, because Q is surgery-robust); the h = 1 two-scale Dickson
+   obstruction for every n including 210 (D); and reflection-count constructions for CL5 (B, non-semilinear ⇒ not CF).
+3. **CL5 pincer result.** The two sides met: a sound certificate covering T **does** exist (Theorem C, every length), so there is no
+   combinatorial obstruction to refuting CL5; the whole obstruction is that such tests are not context-free. Meanwhile every
+   length-preserving surgery on T is pinned by Theorem W. The surviving opening is **length-changing** pumping.
+4. **Corrections made:** Cor W2's band (coordinator, with counterexamples); "arches must cross" (C); the gcd heuristic for balanced words (C);
+   and one already-known result reported as new (F §3).
+5. **Convergence.** Four independent mechanisms stalled at the same wall: a context-free derivation gives one pumped quantity **one** partner,
+   while certifying primitivity against two coprime exponents needs either two separated partners or a non-semilinear count.

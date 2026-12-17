@@ -64,3 +64,14 @@ for C in [1,2,4,100]:
                     cf+=1
                     if len(exc)<3: exc.append(w)
             print(f"  N={N} n={n}: prim={tot} unsound={sv}{exs} uncovered={cf} {exc}")
+
+# Diagnostic used in report §4: do the uncovered words have an internal (non-wrap) 2-defect?
+def diag():
+    for N,n in [(6,12),(6,16),(10,16)]:
+        unc=0; internal=0
+        for w in gen(N,n):
+            if not primitive(w) or accept(w,100): continue
+            unc+=1
+            g=gapsN(w)
+            if any(g[i]!=g[i+2] for i in range(N-2)): internal+=1
+        print(N,n,"uncovered",unc,"with internal 2-defect",internal)
