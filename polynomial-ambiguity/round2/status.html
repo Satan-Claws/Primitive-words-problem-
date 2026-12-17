@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primitive Words Campaign</title>
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f3faf8; --fg:#10302b; --muted:#5b726d; --line:#d5e9e4;
+  --teal:#0f8b8d; --teal-d:#0b6466; --green:#2e9e6b; --green-d:#1f7a52; --mint:#e3f4ee; --aqua:#dff3f4;
+  --ajax:#2e9e6b; --ajax-bg:#e6f5ec; --sc:#0f8b8d; --sc-bg:#e0f2f3;
+  --warn:#b7791f; --warn-bg:#fdf5e6; --bad:#c0392b; --bad-bg:#fbeceb;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow: 0 1px 2px rgba(16,48,43,.05), 0 4px 16px rgba(16,48,43,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--teal-d)}
+.hero{background:linear-gradient(135deg,#0f8b8d 0%,#2e9e6b 100%);color:#fff;padding:44px 16px 36px}
+.hero .in{max-width:1000px;margin:0 auto}
+.hero h1{margin:0 0 8px;font-size:2rem;line-height:1.2;letter-spacing:-.01em}
+.hero p{margin:6px 0;opacity:.95;max-width:780px}
+.hero .pills{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px;font-size:.85rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;gap:4px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px}
+nav a:hover{background:var(--mint);color:var(--teal-d)}
+main{max-width:1000px;margin:0 auto;padding:8px 16px 72px}
+section{scroll-margin-top:56px}
+h2{font-size:1.45rem;margin:46px 0 6px;color:var(--teal-d)}
+h2 small{display:block;font-size:.92rem;font-weight:400;color:var(--muted);margin-top:2px}
+h3{font-size:1.05rem;margin:14px 0 6px}
+p{margin:8px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.soft{background:var(--bg2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+code,.m{font-family:var(--mono);font-size:.9em;background:var(--mint);padding:1px 5px;border-radius:4px}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.t-ajax{background:var(--ajax-bg);color:var(--green-d);border:1px solid #bfe5cf}
+.t-sc{background:var(--sc-bg);color:var(--teal-d);border:1px solid #b5dfe1}
+.t-aud{background:#d7f0e3;color:#15603f}
+.t-wp{background:var(--warn-bg);color:var(--warn)}
+.t-lean{background:#cdeedd;color:#0f5235}
+.t-open{background:var(--bad-bg);color:var(--bad)}
+.t-comp{background:#eef2f1;color:var(--muted)}
+.callout{border-left:4px solid var(--teal);background:var(--aqua);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.callout.g{border-color:var(--green);background:var(--mint)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+.scroll{overflow-x:auto}
+ul,ol{margin:6px 0 6px 20px;padding:0} li{margin:4px 0}
+.ok{color:var(--green-d);font-weight:600} .bad{color:var(--bad);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+.step{display:grid;grid-template-columns:56px 1fr;gap:14px;margin:18px 0}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.1rem;margin-top:14px}
+.step.done .num{background:var(--green)}
+.step.live .num{background:#fff;color:var(--teal-d);border:3px solid var(--teal)}
+.step.todo .num{background:#fff;color:var(--muted);border:2px dashed var(--line)}
+@media (max-width:640px){.step{grid-template-columns:1fr}.step .num{margin:0}}
+.status{font-size:.82rem;font-weight:600;margin-left:6px}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:600;white-space:nowrap}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff;box-shadow:var(--shadow)}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.85rem}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .body{padding:12px 16px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media (max-width:640px){.yn{grid-template-columns:1fr}}
+.yn div{border-radius:10px;padding:10px 12px;font-size:.92rem}
+.yn .y{background:var(--mint)} .yn .no{background:var(--aqua)}
+.demo input{width:100%;font:1rem var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;outline:none}
+.demo input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--aqua)}
+.demo .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.demo button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--bg2);color:var(--teal-d);border-radius:8px;padding:5px 10px;cursor:pointer}
+.demo button:hover{background:var(--mint)}
+.demo button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+@media (max-width:760px){.verdicts{grid-template-columns:1fr 1fr}}
+.verdicts div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.86rem}
+.verdicts b{display:block;font-size:1rem;margin-top:2px}
+.word{font-family:var(--mono);letter-spacing:.08em;overflow-wrap:anywhere;font-size:.95rem}
+.foot{color:var(--muted);font-size:.85rem;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+.tl{position:relative;margin:12px 0 0 8px;padding-left:22px;border-left:2px solid var(--line)}
+.tl .it{position:relative;margin:0 0 14px}
+.tl .it::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.tl .it.a::before{background:var(--ajax)} .tl .it.s::before{background:var(--sc)}
+.tl .h{font-weight:650}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--muted);margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="in">
+  <h1>Primitive words and polynomially ambiguous grammars</h1>
+  <p>Can one context-free grammar generate exactly the words that are not repetitions, while giving every word only polynomially many parse trees?</p>
+  <p style="opacity:.88;font-size:.93rem">Status snapshot · 24 Nov 2026 · after round 20: T8_unamb and T8_poly proved; bridge narrowed to its core</p>
+  <div class="pills">
+    <span class="pill">Status: open</span>
+    <span class="pill">Conjectured answer: no</span>
+    <span class="pill">✅ T8_unamb: fully audited theorem</span>
+    <span class="pill">✅ T8_poly: complete (audited, with caveats)</span>
+    <span class="pill">20 rounds · ≈103 agents · 22 gated audits</span>
+  </div>
+</div></header>
+
+<nav><div class="in">
+  <a href="#now">In one minute</a><a href="#problem">Problem</a><a href="#plan">What we're doing</a><a href="#map">Proof map</a>
+  <a href="#demo">Try it</a><a href="#open">Open questions</a><a href="#results">Results</a><a href="#who">Who did what</a><a href="#log">Round log</a><a href="#files">Files</a>
+</div></nav>
+
+<main>
+
+<section id="now">
+<h2>In one minute<small>What is being done right now, and why</small></h2>
+<div class="callout g">
+  <p><b>The question.</b> A word like <code>abab</code> is a repetition (<code>ab</code> twice), while <code>aab</code> is <i>primitive</i>. Is there a grammar for exactly the primitive words that is only <b>polynomially</b> ambiguous? Most experts expect <b>no</b>.</p>
+  <p><b>The approach.</b> Instead of hunting for special bad words (the original plan, which turned out not to work), we look at <b>ordinary random words</b>. We found one simple test, a <b>fold</b> of the word, that proves almost every word is primitive. So the problem becomes:
+  <i>can a grammar carry out the fold test?</i> If not even an unambiguous grammar can, that's strong evidence for "no", and a template for the full proof.</p>
+  <p><b>Where we are.</b> Two theorems are now proved and audited. <b>T8_unamb:</b> no unambiguous grammar can carry out the fold test on a sizeable fraction of words. <b>T8_poly:</b> the same for <i>every polynomially ambiguous</i> grammar. That's strong evidence for "no". The main problem is still <b>open</b>: going from "grammars that use the fold" to "every grammar for the primitive words" is as hard as the problem itself.</p>
+</div>
+<div class="grid3">
+  <div class="card"><h3>✅ Done</h3><p>Fold certificate found and audited. The question reduced to one obstacle, a <i>length coupling</i>. Every two-sided and one-sided-light case of T8_unamb proved.</p></div>
+  <div class="card"><h3>✅ T8_unamb proved</h3><p>Every case and every foundation has passed a gated audit. No unambiguous grammar can carry out the fold test on a positive fraction of words. 215,820-grammar counterexample search: none. The round-16 "quadrant" argument has now passed its audit.</p></div>
+  <div class="card"><h3>✅ Also done: T8_poly</h3><p>The lift to polynomial ambiguity is complete and audited (round 19): set-level word counts, a central-limit argument for the light/light case, and a left-tilted tree count for the subcritical cases.</p></div>
+  <div class="card"><h3>⏭ What's left</h3><p>The <b>bridge</b>: show every polynomially ambiguous grammar for Q must contain a dense fold-type part. Round 17 proved this is equivalent to the whole problem; it must use <i>completeness</i> together with ambiguity.</p></div>
+</div>
+</section>
+
+<section id="problem">
+<h2>1. The problem<small>Definitions, and where it sits</small></h2>
+<div class="grid2">
+  <div class="card">
+    <h3>Primitive words</h3>
+    <p>A word is <b>primitive</b> if it isn't a shorter word repeated: <code>aab</code>, <code>abaab</code> are primitive; <code>abab</code> = (ab)², <code>aaa</code> = a³ are not.
+    <b>Q</b> is the set of primitive words over {a, b}. Almost every word is primitive; the exceptions are rare but highly structured.</p>
+  </div>
+  <div class="card">
+    <h3>Ambiguity</h3>
+    <p>A grammar can derive the same word in several ways. It is <b>polynomially ambiguous</b> if every word w has at most C·|w|ᵏ parse trees. By Wich's dichotomy, "no" means every grammar for Q is <i>exponentially</i> ambiguous.</p>
+  </div>
+</div>
+<div class="card soft">
+  <h3>The ladder of difficulty</h3>
+  <svg viewBox="0 0 900 120" role="img" aria-label="Ambiguity ladder">
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b726d"/></marker></defs>
+    <g font-size="13">
+      <rect x="5" y="30" width="160" height="56" rx="10" fill="#d7f0e3" stroke="#9fd6b9"/><text x="85" y="54" text-anchor="middle" font-weight="600" fill="#15603f">unambiguous</text><text x="85" y="73" text-anchor="middle" fill="#15603f">ruled out (1996)</text>
+      <rect x="190" y="30" width="170" height="56" rx="10" fill="#d7f0e3" stroke="#9fd6b9"/><text x="275" y="54" text-anchor="middle" font-weight="600" fill="#15603f">finitely ambiguous</text><text x="275" y="73" text-anchor="middle" fill="#15603f">ruled out (Lean)</text>
+      <rect x="385" y="22" width="200" height="72" rx="10" fill="#0f8b8d"/><text x="485" y="52" text-anchor="middle" font-weight="700" fill="#fff">polynomially ambiguous</text><text x="485" y="72" text-anchor="middle" fill="#e0f7f7">THIS PROBLEM: open</text>
+      <rect x="610" y="30" width="130" height="56" rx="10" fill="#fff" stroke="#d5e9e4"/><text x="675" y="54" text-anchor="middle" font-weight="600">exponentially</text><text x="675" y="73" text-anchor="middle" fill="#5b726d">ambiguous</text>
+      <rect x="765" y="30" width="130" height="56" rx="10" fill="#fff" stroke="#d5e9e4" stroke-dasharray="4 3"/><text x="830" y="54" text-anchor="middle" font-weight="600">context-free?</text><text x="830" y="73" text-anchor="middle" fill="#5b726d">open since 1991</text>
+      <line x1="167" y1="58" x2="186" y2="58" stroke="#5b726d" marker-end="url(#ar)"/><line x1="362" y1="58" x2="381" y2="58" stroke="#5b726d" marker-end="url(#ar)"/><line x1="587" y1="58" x2="606" y2="58" stroke="#5b726d" marker-end="url(#ar)"/><line x1="742" y1="58" x2="761" y2="58" stroke="#5b726d" marker-end="url(#ar)"/>
+      <text x="450" y="114" text-anchor="middle" fill="#5b726d" font-size="12">each rung to the right is harder to rule out; we are working on the highlighted one</text>
+    </g>
+  </svg>
+</div>
+</section>
+
+<section id="plan">
+<h2>2. What we're doing, step by step<small>The current strategy, from the problem down to the case we're working on</small></h2>
+
+<div class="step done"><div class="num">1</div><div class="card">
+  <h3>Turn "primitive" into something a grammar could check <span class="status ok">done</span></h3>
+  <p>A word is a repetition exactly when <b>w = vᵖ for a prime p</b> dividing both letter counts. So a grammar has to certify, for <i>every</i> such prime at once, that w isn't a p-th power.
+  For a single prime this is easy (point at one mismatch between positions i and i + n/p; linear ambiguity). The whole difficulty is <b>all primes, one grammar, every length</b>.</p>
+  <p style="color:var(--muted);font-size:.9rem">We also showed the original plan (structured "slice" families that would force huge ambiguity) cannot work: those slices can be covered with overlap 1 <span class="tag t-aud">audited</span>. And the hard words turned out to be <b>typical random words</b>: every simple certificate a grammar can check covers a vanishing fraction of them (~n<sup>−1/2</sup>).</p>
+</div></div>
+
+<div class="step done"><div class="num">2</div><div class="card">
+  <h3>Find one test that certifies almost every word: the fold <span class="status ok">done · audited</span></h3>
+  <p>Fold the word in half. For each k, compare <b>a's in the first k letters</b> with <b>a's in the last k letters</b>, and call the difference d<sub>k</sub>.</p>
+  <svg viewBox="0 0 900 170" role="img" aria-label="Fold diagram"><g font-family="ui-monospace,Menlo,monospace" font-size="18"><g id="foldletters"></g></g></svg>
+  <ul>
+    <li>If w = uᵖ, then at k = ⌊p/2⌋·n/p the first k letters and the last k letters are <i>the same word</i>, so d<sub>k</sub> = 0. That k always lies between n/3 and n/2, for <b>every</b> prime p.</li>
+    <li>So <b>"d<sub>k</sub> ≠ 0 for every k in [n/3, n/2]"</b> proves primitivity for all primes in one go (Lemma F) <span class="tag t-aud">audited</span>. About 61% of words pass.</li>
+    <li>After rotating the word to a canonical starting point, almost every primitive word satisfies the cleaner condition <b>G⁻: d<sub>k</sub> &lt; 0 for every k ≤ n/2</b> (Lemma A) <span class="tag t-aud">audited</span>. Rotations are free for grammars (exact cyclic closure).</li>
+  </ul>
+</div></div>
+
+<div class="step done"><div class="num">3</div><div class="card">
+  <h3>Pin down what's hard about the fold for grammars <span class="status ok">done</span></h3>
+  <p>A grammar can easily generate a word as nested pairs (first letter with last letter, and so on inwards). What it cannot obviously do is <b>count along the fold</b>. We showed G⁻ is exactly two simple halves glued by <b>one length condition</b>:</p>
+  <svg viewBox="0 0 900 150" role="img" aria-label="Length coupling">
+    <g font-size="14">
+      <rect x="40" y="30" width="430" height="46" rx="8" fill="#e6f5ec" stroke="#9fd6b9"/>
+      <text x="255" y="58" text-anchor="middle" font-weight="600" fill="#15603f">x: Dyck-type prefix (b-first, balanced)</text>
+      <rect x="480" y="30" width="330" height="46" rx="8" fill="#e0f2f3" stroke="#b5dfe1"/>
+      <text x="645" y="58" text-anchor="middle" font-weight="600" fill="#0b6466">y: every suffix has more a's than b's</text>
+      <path d="M60 92 L460 92" stroke="#1f7a52" stroke-width="2"/><path d="M490 92 L800 92" stroke="#0b6466" stroke-width="2"/>
+      <text x="450" y="120" text-anchor="middle" fill="#10302b" font-weight="700">coupled by  |x| ≥ |y|</text>
+      <text x="450" y="142" text-anchor="middle" fill="#5b726d" font-size="12">each half alone is easy for a grammar; drop the coupling and squares like baa·baa slip through</text>
+    </g>
+  </svg>
+  <p style="font-size:.92rem">Every attempt to avoid the coupling recreates the original problem one level down (the self-similarity results U1–U3). Finite-memory versions provably fail (Prop K). So the real question is: <b>can any grammar implement this length coupling on a dense set of words?</b></p>
+</div></div>
+
+<div class="step done"><div class="num">4</div><div class="card">
+  <h3>Prove no unambiguous grammar can (T8_unamb) <span class="status ok">done · fully audited</span></h3>
+  <p style="font-size:.9rem">Full self-contained proof: <code>polynomial-ambiguity/round2/THEOREM_T8.md</code>. It may even give a stronger form (every unambiguous L inside G⁻ is sparse), noted there as an unaudited observation.</p>
+  <p><b>Statement:</b> no unambiguous context-free language inside G⁻ contains a rotation of a positive fraction of all words of length n, for all large n.</p>
+  <p><b>Method: a "measure squeeze".</b></p>
+  <ol>
+    <li>A grammar covering that many words must contain a <i>critical, heavy-tailed</i> block structure: long blocks generated on each side of the fold centre (Thm M, Lemma Bot).</li>
+    <li>Those blocks can be swapped freely, so the grammar can make one side "flat" for as long as it likes. Staying inside G⁻ then traps every word's walk in a narrow region: a wedge, or a quadrant.</li>
+    <li>Random walks rarely stay in narrow regions (probability ~n<sup>−2/3</sup> or ~1/n). But an unambiguous grammar with that block structure has to produce many distinct words there (≥ N<sup>β</sup>). Too few words fit, which is a contradiction.</li>
+  </ol>
+  <svg viewBox="0 0 900 240" role="img" aria-label="Measure squeeze">
+    <g font-size="13">
+      <rect x="20" y="10" width="400" height="220" rx="12" fill="#f3faf8" stroke="#d5e9e4"/>
+      <line x1="60" y1="200" x2="400" y2="200" stroke="#9fb8b2"/><line x1="60" y1="200" x2="60" y2="30" stroke="#9fb8b2"/>
+      <text x="400" y="218" text-anchor="end" fill="#5b726d">prefix walk A</text><text x="66" y="40" fill="#5b726d">suffix walk B</text>
+      <path d="M60 200 L400 200 L400 30 L60 30 Z" fill="#dff3f4" opacity=".7"/>
+      <path d="M60 200 L400 30" stroke="#0f8b8d" stroke-dasharray="5 4"/>
+      <polyline id="walkpath" fill="none" stroke="#2e9e6b" stroke-width="2.5" points=""/>
+      <text x="230" y="120" text-anchor="middle" fill="#0b6466" font-weight="600">allowed region</text>
+      <text x="230" y="138" text-anchor="middle" fill="#0b6466">(wedge or quadrant)</text>
+      <g transform="translate(450,20)">
+        <text x="0" y="20" font-weight="700" fill="#10302b">The squeeze in numbers</text>
+        <text x="0" y="50" fill="#10302b">Words that fit inside G⁻:</text><text x="230" y="50" fill="#0b6466" font-weight="600">~ n^(−1/2)</text>
+        <text x="0" y="76" fill="#10302b">…and in the wedge (PR2):</text><text x="230" y="76" fill="#0b6466" font-weight="600">~ n^(−2/3)</text>
+        <text x="0" y="102" fill="#10302b">…and in the quadrant (PR2⁺):</text><text x="230" y="102" fill="#0b6466" font-weight="600">~ n^(−1)</text>
+        <line x1="0" y1="116" x2="400" y2="116" stroke="#d5e9e4"/>
+        <text x="0" y="140" fill="#10302b">An injective grammar needs:</text><text x="230" y="140" fill="#1f7a52" font-weight="600">≥ N^β words</text>
+        <text x="0" y="172" fill="#c0392b" font-weight="700">Not enough room ⇒ contradiction</text>
+        <text x="0" y="196" fill="#5b726d" font-size="12">Also rules out ambiguity below n^(1/6) (first step past unambiguous)</text>
+      </g>
+    </g>
+  </svg>
+  <p><b>What T8_unamb does and doesn't give.</b> It shows the single best-known way to certify typical words is out of reach for unambiguous grammars. That is strong evidence for "no". But it doesn't solve the problem: round 17 showed that getting from "fold-type grammars" to "every grammar" is as hard as the problem itself (step 5b).</p>
+  <p>The proof splits by where the long blocks sit (one side or both) and how heavy their length distribution is. See the <a href="#map">proof map</a> for each case's status.</p>
+</div></div>
+
+<div class="step live"><div class="num">5</div><div class="card">
+  <h3>Lift to polynomial ambiguity, then to every grammar <span class="status" style="color:var(--teal-d)">5a done · 5b open</span></h3>
+  <ul>
+    <li><b>5a. ✅ Done (T8_poly, audited, round 19).</b> From unambiguous to polynomially ambiguous. History: Prop P extends T8 whenever the critical component has an unambiguous nonterminal; the gap is "G-trunk". <b>Also found: the squeeze alone cannot finish it.</b> Its gaps are polynomial, so it can never rule out ambiguity of about n/log n or more (ceiling lemma), and a single erased marker already costs a factor n. A full lift needs a new ingredient: a set-level density bound inside the quadrant (G-word), or using G⁻ to force exponential ambiguity directly (G-struct).</li>
+    <li><b>5b.</b> From fold-type grammars to <i>every</i> grammar for Q. <b>Round 17 finding: this "bridge" is equivalent to the whole problem.</b>
+      <ul>
+        <li>Regular filtering can't do it (Prop NR).</li>
+        <li>The weakest property that would let T8 apply (a critical sub-grammar staying inside G⁻) is exactly what T8 forbids (Lemma Core).</li>
+        <li>A bridge must exploit <i>completeness</i> (the grammar generates every primitive word) together with ambiguity. No mechanism for that is known yet.</li>
+      </ul>
+      Related targets: P_cop and EQ-2q (see <a href="#open">open questions</a>).</li>
+  </ul>
+  <p style="font-size:.9rem;color:var(--muted)">If at any point a grammar <i>does</i> implement the fold densely, the picture flips toward "yes": the remaining words are rare structured exceptions that known gadgets largely handle.</p>
+</div></div>
+</section>
+
+<section id="map">
+<h2>3. Proof map for T8_unamb<small>How the pieces fit together, and the status of each</small></h2>
+<div class="legend">
+  <span><i style="background:#2e9e6b"></i>audited</span>
+  <span><i style="background:#b7e4cf"></i>written proof, audit pending</span>
+  <span><i style="background:#fbeceb;border:1px solid #c0392b"></i>open</span>
+</div>
+<div class="card soft">
+<svg viewBox="0 0 960 470" role="img" aria-label="Proof map">
+  <defs><marker id="pm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7a918c"/></marker></defs>
+  <g font-size="12.5">
+    <rect x="300" y="10" width="360" height="54" rx="10" fill="#1f7a52"/>
+    <text x="480" y="33" text-anchor="middle" font-weight="700" fill="#fff">T8_unamb ✓ PROVED (audited)</text>
+    <text x="480" y="52" text-anchor="middle" fill="#e0f7f7">no unambiguous CFL ⊆ G⁻ is rotation-dense</text>
+    <line x1="480" y1="66" x2="480" y2="92" stroke="#7a918c" marker-end="url(#pm)"/>
+    <rect x="250" y="94" width="460" height="54" rx="10" fill="#2e9e6b"/>
+    <text x="480" y="116" text-anchor="middle" font-weight="600" fill="#fff">Reduction: dense ⇒ critical heavy-tailed block structure</text>
+    <text x="480" y="135" text-anchor="middle" fill="#e6f5ec">Thm M, F, Rn, Lemma Bot, HL, SM, L · all audited</text>
+    <line x1="480" y1="150" x2="480" y2="168" stroke="#7a918c"/>
+    <line x1="170" y1="168" x2="790" y2="168" stroke="#7a918c"/>
+    <line x1="170" y1="168" x2="170" y2="190" stroke="#7a918c" marker-end="url(#pm)"/>
+    <line x1="790" y1="168" x2="790" y2="190" stroke="#7a918c" marker-end="url(#pm)"/>
+    <text x="170" y="184" text-anchor="middle" fill="#5b726d" font-size="11">long blocks on BOTH sides</text>
+    <text x="790" y="184" text-anchor="middle" fill="#5b726d" font-size="11">long blocks on ONE side</text>
+    <rect x="20" y="194" width="300" height="50" rx="10" fill="#2e9e6b"/>
+    <text x="170" y="215" text-anchor="middle" font-weight="600" fill="#fff">Two-sided, light tails: PR2</text>
+    <text x="170" y="233" text-anchor="middle" fill="#e6f5ec">wedge squeeze n^(−2/3) · audited</text>
+    <rect x="20" y="254" width="300" height="50" rx="10" fill="#2e9e6b"/>
+    <text x="170" y="275" text-anchor="middle" font-weight="600" fill="#fff">Two-sided, balanced heavy tails: PR2^β</text>
+    <text x="170" y="293" text-anchor="middle" fill="#e6f5ec">quadrant phase · audited</text>
+    <rect x="20" y="314" width="300" height="50" rx="10" fill="#2e9e6b"/>
+    <text x="170" y="335" text-anchor="middle" font-weight="600" fill="#fff">All two-sided cases: PR2⁺ (MS⁺)</text>
+    <text x="170" y="353" text-anchor="middle" fill="#e6f5ec">quadrant c/n, elementary · audited</text>
+    <rect x="640" y="194" width="300" height="50" rx="10" fill="#2e9e6b"/>
+    <text x="790" y="215" text-anchor="middle" font-weight="600" fill="#fff">One-tape models: PR1</text>
+    <text x="790" y="233" text-anchor="middle" fill="#e6f5ec">audited</text>
+    <rect x="640" y="254" width="300" height="50" rx="10" fill="#2e9e6b"/>
+    <text x="790" y="275" text-anchor="middle" font-weight="600" fill="#fff">One-sided, square-root tails: PR1s</text>
+    <text x="790" y="293" text-anchor="middle" fill="#e6f5ec">Lemma CM + J · audited</text>
+    <rect x="640" y="314" width="300" height="50" rx="10" fill="#2e9e6b"/>
+    <text x="790" y="335" text-anchor="middle" font-weight="700" fill="#fff">One-sided, very heavy tails: Thm OH</text>
+    <text x="790" y="353" text-anchor="middle" fill="#e6f5ec">Lemma L + MS^in · audited</text>
+    <rect x="330" y="400" width="300" height="56" rx="10" fill="#fff" stroke="#d5e9e4"/>
+    <text x="480" y="422" text-anchor="middle" font-weight="600" fill="#10302b">Shared inputs</text>
+    <text x="480" y="441" text-anchor="middle" fill="#5b726d">Banderier–Drmota (Thm 4) · ballot bounds (final proof needs no D–W)</text>
+    <line x1="320" y1="300" x2="400" y2="400" stroke="#d5e9e4"/><line x1="640" y1="300" x2="560" y2="400" stroke="#d5e9e4"/>
+  </g>
+</svg>
+</div>
+<p style="font-size:.9rem;color:var(--muted)">With the last case now claimed (round 17, Lemma L + MS<sup>in</sup>), a passing audit of it and of the whole chain would make T8_unamb a complete theorem. On its own it would <i>not</i> solve the problem (step 5 remains). But it would be the first rigorous evidence that the dense fold certificate is out of reach for grammars.</p>
+</section>
+
+<section id="demo">
+<h2>4. Try the fold test<small>Type a word over {a, b}; everything runs locally in your browser</small></h2>
+<div class="card demo">
+  <input id="w" value="aababbabab" spellcheck="false" autocomplete="off" aria-label="word">
+  <div class="row">
+    <button data-w="abab">abab</button><button data-w="aabaabaab">aabaabaab</button><button data-w="aababbabab">aababbabab</button>
+    <button data-w="abaababaab">abaababaab</button><button data-w="abbabaabbaba">abbabaabbaba</button><button id="rnd">random (n=40)</button>
+    <span style="flex:1"></span>
+    <button id="viewO" class="on">original word</button><button id="viewR">canonical rotation</button>
+  </div>
+  <div class="verdicts">
+    <div>Primitive?<b id="vp">–</b></div>
+    <div>Fold window test<b id="vf">–</b></div>
+    <div>Canonical rotation in G⁻?<b id="vg">–</b></div>
+    <div>Length · gcd(#a,#b)<b id="vn">–</b></div>
+  </div>
+  <p class="word" id="shown"></p>
+  <svg id="chart" viewBox="0 0 640 220" role="img" aria-label="d_k chart"></svg>
+  <p style="font-size:.88rem;color:var(--muted)">The chart plots d<sub>k</sub> = (a's in the first k letters) − (a's in the last k letters) for k = 1…n/2. The shaded band is [n/3, n/2].
+  <b>Fold window test:</b> accept if d<sub>k</sub> ≠ 0 throughout the band. It is sound (powers always hit 0 there) but not complete.
+  <b>Canonical rotation:</b> rotate to start at the unique maximum of T(i) = n·#a(w[0,i)) − i·#a(w); if that rotation is in G⁻ (d<sub>k</sub> &lt; 0 for all k), primitivity is certified. Ties in the maximum are the rare exception.</p>
+</div>
+</section>
+
+<section id="open">
+<h2>5. Open questions<small>Ranked by how directly they move the problem</small></h2>
+<details><summary><span class="n">✓</span>T8_unamb: closed (kept for reference) <span class="tag t-aud" style="margin-left:auto">fully audited</span></summary><div class="body">
+<p><b>Update:</b> the gated audit passed. The case split for T8_unamb is now <b>complete</b>: finite-mean blocks (Lemma Rn), heavy on both sides (PR2⁺), heavy on one side only (Thm OH and its mirror). Remaining: a gated audit of the foundations (Thm M, Lemma F, Rn, Cor H, the pair-model reduction, Lemma Bot) and of how the cited theorems (Drmota–Lalley–Woods, Banderier–Drmota, Denisov–Wachtel) are applied. <b>Foundations audit 1 passed</b> (Thm M, Lemma F, Rn, pair model), with two fixes: "rotation-dense" must mean a positive fraction for <i>all</i> large n, and the exponent argument uses Puiseux expansions rather than the cited list. <b>Foundations audit 2 passed</b> (Lemma Bot, HL, ST(i), citations). The Denisov–Wachtel "uniform" bound cited by PR2/PR1s/PR2<sup>β</sup> isn't in the paper, but T8_unamb avoids it. <b>Round 18 repaired those citations:</b> most only need the pointwise theorem, and a new elementary Lemma U covers the rest.</p>
+<p><b>Cross-check:</b> a computational search over 215,820 candidate grammars of exactly the last-case shape found no counterexample. Two came close: they stayed unambiguous to length 23, but needed padding that grows with length to stay inside G⁻, so they fail. That fits the proof.</p>
+<p><b>Round 17 claim:</b> Lemma L shows every heavy block is level on <i>both</i> sides (Theorem SM gives drift choices of both signs). A new "innermost" freezing lemma (MS<sup>in</sup>) then traps the walk, and a two-class split gives the contradiction. Written proof, no Denisov–Wachtel needed. A second agent reached the same conclusion <b>independently</b> by a different route (MS<sup>back</sup>, 1-D ballot bounds), under a condition that Lemma L would supply. A gated audit of both and of the full T8_unamb chain is running.</p>
+<p>Grammars whose long blocks sit on one side of the fold only, with block-length tails heavier than the square-root case (exponent β₀ ≤ 1/4). The two-sided trick gives only a wedge here (room ~N<sup>1/3</sup>), which isn't enough. The round-16 quadrant lemma MS⁺ has passed its audit. The audit also showed the open case includes one-tape models whose block is level on one side only.</p>
+<div class="yn"><div class="y"><b>If it closes:</b> T8_unamb is a complete theorem, the campaign's strongest new result.</div><div class="no"><b>If a counterexample appears:</b> an unambiguous grammar certifies most words, and the affirmative fold route revives.</div></div>
+</div></details>
+<details><summary><span class="n">✓</span>Lifting to polynomial ambiguity (T8_poly): complete <span class="tag t-aud" style="margin-left:auto">audited</span></summary><div class="body">
+<p>Every negative tool works best for unambiguous grammars. <b>Round 17: the measure squeeze has a hard ceiling.</b> It can never exclude ambiguity ≳ n/log n, because all its gaps are polynomial. The quadrant itself is exactly as large as rotation-density needs (~1/n). What could work: <b>G-word</b>, showing a grammar can't fill a positive share of the quadrant words at the <i>set</i> level, or <b>G-struct</b>, using G⁻ to force a pair of distinct pumping trees with the same interface (Wich's criterion for exponential ambiguity).</p>
+<p><b>Round 17 progress (Prop P, written proof):</b> in a polynomially ambiguous grammar, every self-branching component must be unambiguous, and all ambiguity sits on a bounded number of linear "trunk" spines (Lemmas IF, SU, Trunk Lemma). So T8 <b>does extend to polynomial ambiguity</b> whenever the critical component contains an unambiguous nonterminal. <b>Remaining gap (G-trunk):</b> the critical component lies on the trunk and is fully ambiguous.</p>
+<p><b>Round 17, G-word (written proof, works at ANY ambiguity):</b> inserting a long flat word on the outside moves the fold centre into it. Then the quadrant condition constrains the <i>whole</i> word, so such words have density ~n<sup>−3/2</sup>, and even their rotations only reach ~1/√n: not rotation-dense. <b>Gap (G-word′):</b> this is proved for words with bounded surrounding context. One must show a dense grammar's words pass through such a structure with small context. If so, the lift is done without needing injectivity at all.</p>
+<p><b>Round 17, G-word′ progress:</b> the bound tolerates far more context than first thought, up to h = o(n/log n) (Lemma FR-pos, tolerance T-tol). <b>Thm G-geo:</b> T8 holds at <i>any</i> polynomial ambiguity whenever every critical component has flat loops on both sides and geometrically distributed context. <b>Remaining gap (G-end):</b> stacked critical components, where the context is a constant fraction of n. This overlaps with G-trunk.</p>
+<p><b>G-trunk reduced (round 17):</b> the only remaining multiplicity is the exit sliding inside the critical component. It needs only the <i>average</i> multiplicity to be small, condition (AM): E[m] = o(N<sup>β₀</sup>). The worst case can be larger (Example S has ~N trees on one word), and the ceiling lemma doesn't apply to averages. Lemma NR (two different parses never re-synchronise) is the starting point.</p>
+<p><b>Round 18 on (AM):</b> a weaker sufficient condition (Prop AM′) is proved. Its exact gap: ruling out an alternative parse that matches every continuation forever. Every critical grammar with slides found so far turned out to be exponentially ambiguous, which supports a conjecture (CR). But one candidate, <b>SH6</b>, has growing multiplicity and no exponential-ambiguity witness up to length 21. An exact decision procedure is now being run on it. If SH6 is truly polynomially ambiguous, it refutes (AM) as stated, but not T8_poly unless its words also stay inside G⁻.</p>
+<p><b>Round 18 on G-end:</b> proved for grammars whose words stay in the quadrant set Q(C), at any polynomial ambiguity, by counting word prefixes rather than measuring derivations, so stacking never matters. For the real target (inside G⁻), it reduces to one configuration: the top critical component, with light material on the left and heavy material on the right. If both sides are light, this ties back to (AM).</p>
+<p><b>Audit (round 18):</b> G-word, G-geo, Prop P (with Lemmas IF, SU and the Trunk Lemma) and G-end for Q(C) all <b>survive</b>, with two small repairs. The polynomial-ambiguity version is therefore <b>audited for grammars inside the quadrant set Q(C)</b>. What remained for G⁻ was the light-left / heavy-right configuration, plus the SH6 question.</p>
+<p><b>Light-left / heavy-right: closed</b> (Lemma RP, written proof). Inserting a flat heavy word at the <i>top</i> of the segment, not the innermost position, bounds the left walk over the whole span, which leaves too few words. <b>The single remaining gap for T8_poly</b> is a critical component that is light on both sides. It needs the average exit-slide multiplicity to be o(n), a weaker form of (AM). SH6 is exactly the test case.</p>
+<p><b>SH6 result (round 18):</b> no exponential-ambiguity witness up to size 30. The criterion is undecidable in general, so a bounded search is the best available. Its average multiplicity grows <i>linearly</i>, but it provably does <b>not</b> stay inside G⁻. So (AM) and conjecture CR are probably false as stated. That leaves T8_poly untouched, but the last case <b>must</b> use the G⁻ condition essentially; a general multiplicity bound can't work.</p>
+<p><b>Light/light case claimed: Theorem LL</b> (round 18, written proof). G⁻ must hold for every truncation of an infinite token sequence, so by a central-limit argument the fluctuation must have zero variance, and each degenerate case then leads to a contradiction. It uses G⁻ essentially, as SH6 showed it must. <b>If the two gated audits now running pass, T8_poly is complete</b>: no polynomially ambiguous grammar inside G⁻ is rotation-dense.</p>
+<p><b>Assembly audit: INCOMPLETE.</b> The light-left/heavy-right result survives, and almost every configuration is covered. But the auditor found one uncovered case, <b>M1</b>: a spanning, <i>subcritical</i> light/light component with a positive-drift cycle (example: X₀ → bXaa, X → aXaa | bXaa | a). Its nonlinear analogue M1′ is also uncovered. Both look closable by a "left-tilted" tree count, and an agent is writing it. One earlier step (a G⁻ transfer that assumed finitely many labels) is also being repaired.</p>
+<p><b>Theorem LL audit: SURVIVES.</b> Every truncation really is in L, the central-limit step is valid for a single sequence, the adversary sequence is realisable, and no configuration is missing within its scope. An exhaustive search over 737 small token sets left only one survivor, and that one is exponentially ambiguous, as the theory predicts.</p>
+<p><b>M1 and M1′ closed (round 19, written proof, audit running):</b> a "left-tilted" tree count (Lemma TS). Prefix counting missed this case because each free left letter forces a partner on the far side of the centre; counting trees sees it, and left-heavy words become exponentially rare. Lemma D handles the non-critical cases. <b>Audit: SURVIVES</b>. Brute-force word counts match the predicted decay rates exactly. Final end-to-end audit of T8_poly running.</p>
+</div></details>
+<details open><summary><span class="n">1</span>The bridge: every grammar for Q (now the main target)</summary><div class="body">
+<p>T8_poly rules out polynomially ambiguous grammars that stay <i>inside G⁻</i>. A grammar for Q doesn't have to. Round 17 proved that "every polynomially ambiguous grammar for Q contains a dense part inside G⁻" is <b>equivalent to the whole problem</b>. Regular filtering can't do it, and the weakest property that would let T8 apply is exactly what T8 forbids. A proof must use <b>completeness</b> (the grammar generates <i>every</i> primitive word) together with ambiguity. No mechanism for that is known yet.</p>
+<p><b>Round 20: four parallel attacks on the bridge, each using completeness differently.</b></p>
+<ul>
+<li><b>Stable sub-structure: fails.</b> Every map the T8 proof uses deliberately pushes words out of G⁻, and the stable part isn't closed under adding blocks (Props F, PF). An explicit sound grammar with low ambiguity, built from cyclic Raney/Dyck words, covers about a 1/√n share of G⁻ at odd lengths and none at lengths 2<sup>j</sup>.</li>
+<li><b>Other regions: no region found, but a sharp no-go.</b> A region that is both forced and squeezable exists exactly when the answer is "no" (Lemma 0). Theorem NG: any forcing argument that uses only completeness plus the ambiguity bound would also apply to the trivial grammar for all words. So <b>a bridge must use the exclusion of powers essentially</b>, in combination with completeness. Bonus: T8_poly extends to the full pure-sign fold G⁻ ∪ G⁺. A hypothetical grammar would have to look locally like Σ*, exclude powers through a global mix of certificates, and anchor at a floating canonical rotation.</li>
+<li><b>Near-powers: dead end</b> (written proofs). Near-powers are the most "witness-poor" primitive words: one canonical certificate per prime (Lemma WP). A grammar reaches the defect by nesting rather than by memory (Prop N), and every pumping constraint is soundness-only. Lesson: multiplicity has to come from witness-<i>rich</i>, typical words.</li>
+<li><b>Dense sound certificates:</b> "dense sound ⇒ fold" turns out to be equivalent to the problem (Prop E), so it isn't a shortcut. But a new obstruction kills the main <i>non-fold</i> candidates. <b>Theorem ET</b> (<span class="tag t-aud">audited</span>): no context-free set of Lyndon words, and no context-free part of the unique-longest-run language, covers a rotation of a positive fraction of words, <i>at any ambiguity</i>. The "partner principle": a pumped quantity has only one partner interval, but certifying "longest" means beating two separated competitors. Still open: window folds, the cyclic unique-run language, and unique-factor certificates.</li>
+</ul>
+<div class="callout"><b>Where round 20 converges.</b> All four attacks point to the same place. A contradiction can't come from the fold region or from near-powers. It has to come from <b>completeness on balanced words whose letter counts share a factor ≥ 2</b>, combined with <b>the exclusion of powers</b> (Theorem NG). That is the original hard core the campaign identified in round 2 (P_cop / "gcd ≥ 2 classes carry the whole problem"), now with much sharper constraints on what an argument must use.</div>
+</div></details>
+<details><summary><span class="n">3</span>EQ-2q: match Q exactly on rows with 2q a's</summary><div class="body">
+<p>Is there a polynomially ambiguous grammar that agrees <i>exactly</i> with Q on every row with 2q a's (q prime)? If not, the problem is solved as "no". The bad words there are only squares and q-th powers of two-a words; Lemma S characterises the good ones exactly. The missing piece is making the ambiguity bound enter.</p>
+</div></details>
+<details><summary><span class="n">4</span>P_cop: the minimal sandwich</summary><div class="body">
+<p>Is there a polynomially ambiguous language containing every coprime-count word and only primitive words? It is the weakest statement in the chain P(Q) ⇒ … ⇒ P_cop (Prop H, audited). Theorems N and N2 (audited) show "row" arguments can't refute it, so any proof must also handle typical words.</p>
+</div></details>
+<details><summary><span class="n">5</span>Older forms (lower priority)</summary><div class="body">
+<ul><li><b>L₆:</b> length-6m words that are neither squares nor cubes. Its generating function is rational, so counting can't decide it.</li>
+<li><b>Self-similar depth uniformity</b>, and the per-slice gaps <b>SPREAD-JOINT / NONUNIF</b>. None can resolve the problem alone.</li></ul>
+</div></details>
+</section>
+
+<section id="results">
+<h2>6. Key results<small>Status labels follow the repo's convention</small></h2>
+<div class="card scroll">
+<table>
+<tr><th>Result</th><th>What it says</th><th>By</th><th>Status</th></tr>
+<tr><td>Not finitely ambiguous</td><td>Every grammar for Q has unbounded ambiguity</td><td><span class="tag t-ajax">ajax</span></td><td><span class="tag t-lean">Lean-checked</span></td></tr>
+<tr><td>Theorem P</td><td>Ambiguity ≥ Ω(√(log L / log log L))</td><td><span class="tag t-ajax">ajax</span></td><td><span class="tag t-wp">written proof</span> (reconstructed)</td></tr>
+<tr><td>TILE_k + pair facets</td><td>The structured slices can be covered with overlap 1, so the original plan can't work</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Prop H chain</td><td>A grammar for Q yields one for P_cop</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Theorems W, X, V</td><td>Certificates that expose their witnesses fail for two primes, or for a varying prime</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-wp">written proof</span></td></tr>
+<tr><td>Theorems N, N2</td><td>Explicit low-ambiguity grammars that agree with Q on whole rows, so row arguments are dead</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Prop P / Thm P_K</td><td>Count-based certificates cover ≤ O(n<sup>−1/2</sup>) of words</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-wp">written proof</span></td></tr>
+<tr><td>Lemma F (fold)</td><td>The fold window test is sound and covers ≈ 61% of words</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Lemma A (rotation)</td><td>Almost every primitive word has a rotation in G⁻</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Lemma SA, Prop K, U1–U3</td><td>G⁻ = two easy halves plus one length coupling; finite memory fails; uncoupling recreates the problem</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span> (U1–U3) / <span class="tag t-wp">written proof</span></td></tr>
+<tr><td>PR1, PR2</td><td>Measure squeeze for one-tape and two-sided light-tailed grammars</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span> (citation repaired in round 18: pointwise D–W suffices; also superseded by PR2⁺)</td></tr>
+<tr><td>PR1s, Theorem SM, PR2<sup>β</sup></td><td>One-sided square-root tails; side mismatch impossible; balanced heavy tails</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Lemma RP (gend2) + Theorem LL + round-19 fixes</td><td>Configurations of T8_poly (light-left/heavy-right; critical light/light; Lemmas NS, W, SP)</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Theorem ET (partner principle)</td><td>No context-free set of Lyndon words, or of unique-longest-run words, is rotation-dense, at any ambiguity (strengthens Berstel–Boasson 1997)</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Lemma TS + Lemma D (M1/M1′)</td><td>Left-tilted tree count: left-heavy words are exponentially rare; closes the subcritical spanning cases</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>G-end for Q(C)</td><td>Polynomially ambiguous grammars inside the quadrant set are never rotation-dense, even with stacked components</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Thm G-geo (G-word′)</td><td>T8 at any polynomial ambiguity, for grammars with two-sided flat loops and geometric context; tolerates context up to n/log n</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Lemma FR (G-word)</td><td>Set-level bound for any ambiguity: bounded-context insertable words have density ~n<sup>−3/2</sup>, so they are not rotation-dense</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>Prop P (+ Lemmas IF, SU, Trunk)</td><td>T8 extends to polynomial ambiguity unless the critical component sits fully on an ambiguous trunk</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td><b>T8_poly</b></td><td><b>No polynomially ambiguous CFL inside G⁻ contains a rotation of a positive fraction of all words (for all large n)</b></td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span> (final end-to-end audit; with caveats)</td></tr>
+<tr><td><b>T8_unamb</b></td><td><b>No unambiguous CFL inside G⁻ contains a rotation of a positive fraction of all words (for all large n)</b></td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span> (all cases + foundations)</td></tr>
+<tr><td>Lemma L + MS<sup>in</sup> (Thm OH)</td><td>The last case of T8_unamb: one-sided heavy models are ambiguous for every tail</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+<tr><td>MS⁺ / PR2⁺</td><td>All two-sided cases via a quadrant of density c/n (elementary)</td><td><span class="tag t-sc">satan-claws</span></td><td><span class="tag t-aud">audited</span></td></tr>
+</table>
+</div>
+<p style="font-size:.88rem;color:var(--muted)">The complete list (≈50 results with proofs) is in <code>polynomial-ambiguity/round2/RESEARCH_NOTE.md</code> and <code>RESULTS_INDEX.md</code> §11.</p>
+</section>
+
+<section id="who">
+<h2>7. Who did what<small>From the git history of the repository and the fork</small></h2>
+<div class="grid2">
+  <div class="card" style="border-top:4px solid var(--ajax)">
+    <h3><span class="tag t-ajax">ajax</span> &nbsp;<code>ajax711/Primitive-words-problem-</code></h3>
+    <p style="color:var(--muted);font-size:.88rem">15–19 Nov 2026 · 143 commits</p>
+    <ul>
+      <li>Context-free campaigns, a Lean statement of the conjecture</li>
+      <li><b>Finite ambiguity resolved</b>, with a complete <b>Lean 4 proof</b>; LICS manuscript</li>
+      <li>Infinite-ambiguity investigations</li>
+      <li>First polynomial-ambiguity campaign: <b>Theorem P</b>, Lemma 3P, the slice plan S_N</li>
+      <li><code>RESULTS_INDEX.md</code> and the round-2 brief <code>prompt.md</code></li>
+    </ul>
+  </div>
+  <div class="card" style="border-top:4px solid var(--sc)">
+    <h3><span class="tag t-sc">satan-claws</span> &nbsp;fork <code>Satan-Claws/Primitive-words-problem-</code></h3>
+    <p style="color:var(--muted);font-size:.88rem">24 Nov 2026 · 87 commits · rounds 2–16 · ≈64 agents · 10 gated audits</p>
+    <ul>
+      <li>Showed the slice plan can't work (audited) and moved the work to <b>uniformity and typical words</b></li>
+      <li>Found the <b>fold certificate</b> and its rotation form G⁻ (audited)</li>
+      <li>Reduced the question to one <b>length coupling</b></li>
+      <li>Built the <b>measure-squeeze</b> proof of T8_unamb, with all but one case done</li>
+      <li>Wrote the 831-line <code>RESEARCH_NOTE.md</code> and RESULTS_INDEX §11</li>
+    </ul>
+  </div>
+</div>
+<div class="card soft">
+  <h3>Commit share</h3>
+  <div class="bar"><div style="flex:143;background:var(--ajax)">ajax · 143</div><div style="flex:87;background:var(--sc)">satan-claws · 87</div></div>
+</div>
+</section>
+
+<section id="log">
+<h2>8. Round log<small>Collapsed: one line per round</small></h2>
+<details><summary><span class="n">≡</span>Show the round-by-round history</summary><div class="body">
+<div class="tl">
+  <div class="it a"><div class="h">Nov 15–19 · ajax</div>Context-free campaigns; finite ambiguity resolved (Lean); Theorem P; slice plan S_N.</div>
+  <div class="it s"><div class="h">Round 2</div>Slice route blocked: TILE_k ply 1 and pair facets (audited); foundations reconstructed.</div>
+  <div class="it s"><div class="h">Round 3</div>Uniformity: Theorems W, X, R; Lemma I2 (audited); uniform single-prime grammars.</div>
+  <div class="it s"><div class="h">Round 4</div>Strategy change to typical words; coverage loop; literature verified; Prop H (audited).</div>
+  <div class="it s"><div class="h">Round 5</div>Fold certificate (Lemma F); count-based certificates capped at n<sup>−1/2</sup>.</div>
+  <div class="it s"><div class="h">Round 6</div>Rotation into G⁻ (Lemma A); Prop K; reduction to one length coupling (Lemma SA).</div>
+  <div class="it s"><div class="h">Round 7</div>Uncoupling recreates the problem (U1–U3); Prop S.</div>
+  <div class="it s"><div class="h">Round 8</div>Prop S shown circular (Theorem C); cross-spine packing gap.</div>
+  <div class="it s"><div class="h">Round 9</div>Theorem N (row arguments dead); self-similarity gives no amplification; heavy-block lemma.</div>
+  <div class="it s"><div class="h">Round 10</div>Theorem N2; EQ-2q isolated; heavy-block no-gos.</div>
+  <div class="it s"><div class="h">Round 11</div>EQ-2q Lemma S and Theorem T; rigidity reduced to grammar shape (No-go 3).</div>
+  <div class="it s"><div class="h">Round 12</div>Research note written; FSC rigidity reduced to "padding rigidity".</div>
+  <div class="it s"><div class="h">Round 13</div><b>PR1, PR2: the measure squeeze</b> (audited); N, N2, fold lemmas audited.</div>
+  <div class="it s"><div class="h">Round 14</div>Every heavy block is level (Prop HL, Lemma Bot).</div>
+  <div class="it s"><div class="h">Round 15</div>One-sided (PR1s) and side mismatch (SM) closed; balanced heavy tails (PR2<sup>β</sup>); all audited.</div>
+  <div class="it s"><div class="h">Round 16</div>All two-sided cases via the quadrant (MS⁺/PR2⁺).</div>
+  <div class="it s"><div class="h">Round 17 (≈12 parallel agents)</div><b>T8_unamb fully audited</b> (last case + foundations + citations). Lift ceiling found; bridge shown equivalent to the whole problem.</div>
+  <div class="it s"><div class="h">Round 18</div>D–W citations repaired; THEOREM_T8.md written; G-end, light-left/heavy-right, Theorem LL; SH6 (not in G⁻) refutes (AM) as stated.</div>
+  <div class="it s"><div class="h">Round 19</div>M1/M1′ closed by a tree count; link repairs; <b>T8_poly complete</b> (final end-to-end audit).</div>
+  <div class="it s"><div class="h">Round 20</div>Bridge: four attacks. Near-powers and stable sub-structure dead; Theorem NG (must use power exclusion); Theorem ET (partner principle, audited); all converge on gcd ≥ 2 completeness + power exclusion.</div>
+</div>
+</div></details>
+</section>
+
+<section id="files">
+<h2>9. Where things live</h2>
+<div class="card">
+<table>
+<tr><th>What</th><th>Path (in the repo)</th></tr>
+<tr><td><b>Full proof of T8_unamb (with every audit fix)</b></td><td><code>polynomial-ambiguity/round2/THEOREM_T8.md</code></td></tr>
+<tr><td><b>Consolidated research note (rounds 2–11)</b></td><td><code>polynomial-ambiguity/round2/RESEARCH_NOTE.md</code></td></tr>
+<tr><td>Running log + round syntheses (all rounds)</td><td><code>polynomial-ambiguity/round2/REGISTRY.md</code></td></tr>
+<tr><td>Agent reports and audits</td><td><code>polynomial-ambiguity/round2/reports/</code></td></tr>
+<tr><td>This page</td><td><code>polynomial-ambiguity/round2/status.html</code></td></tr>
+<tr><td>Campaign brief (ajax)</td><td><code>polynomial-ambiguity/round2/prompt.md</code></td></tr>
+<tr><td>Index of all results</td><td><code>RESULTS_INDEX.md</code></td></tr>
+<tr><td>Lean proof of finite ambiguity (ajax)</td><td><code>finitely-ambiguous/lean/</code></td></tr>
+</table>
+<p style="font-size:.88rem;color:var(--muted)">Branch <code>claude/magical-allen-ch9hzl</code> · pushed to fork <code>Satan-Claws/Primitive-words-problem-</code></p>
+</div>
+<p class="foot">Labels: <span class="tag t-lean">Lean-checked</span> machine-verified · <span class="tag t-aud">audited</span> written proof plus an independent red-team audit · <span class="tag t-wp">written proof</span> not audited · <span class="tag t-comp">computational</span> evidence only · <span class="tag t-open">open</span> unresolved. Attribution follows the commit history.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  var ns='http://www.w3.org/2000/svg';
+  function el(parent,t,a,txt){var e=document.createElementNS(ns,t);for(var q in a)e.setAttribute(q,a[q]);if(txt!=null)e.textContent=txt;parent.appendChild(e);return e;}
+
+  (function(){
+    var w='abaababaabba', n=w.length, g=document.getElementById('foldletters');
+    var x0=120, dx=60, y=130, lo=Math.ceil(n/3);
+    for(var k=1;k<=n/2;k++){
+      var a=x0+(k-1)*dx, b=x0+(n-k)*dx, h=12+(n/2-k+1)*13, inWin=k>=lo;
+      el(g,'path',{d:'M'+a+','+(y-26)+' C'+a+','+(y-26-h)+' '+b+','+(y-26-h)+' '+b+','+(y-26),fill:'none',stroke:inWin?'#0f8b8d':'#b9d4ce','stroke-width':inWin?2.2:1.2});
+    }
+    for(var i=0;i<n;i++){
+      var k1=Math.min(i+1,n-i), inWin=k1>=lo;
+      el(g,'rect',{x:x0+i*dx-20,y:y-24,width:40,height:36,rx:6,fill:inWin?'#dff3f4':'#f3faf8',stroke:'#d5e9e4'});
+      el(g,'text',{x:x0+i*dx,y:y,'text-anchor':'middle',fill:w[i]==='a'?'#0b6466':'#10302b','font-weight':'700'},w[i]);
+    }
+    el(g,'text',{x:450,y:165,'text-anchor':'middle','font-size':'12',fill:'#5b726d','font-family':'-apple-system,Segoe UI,sans-serif'},'letter k is paired with letter n+1−k; teal pairs form the window k ∈ [n/3, n/2]');
+  })();
+
+  (function(){
+    var p=document.getElementById('walkpath'), x=60,y=200, pts=[x+','+y], s=7;
+    for(var i=0;i<60;i++){ s=(s*9301+49297)%233280; var r=s/233280; x+=5.5; y-= (r<0.62?3.5:-2.5); if(y>196)y=196; if(y<40)y=40; pts.push(x.toFixed(1)+','+y.toFixed(1)); }
+    p.setAttribute('points',pts.join(' '));
+  })();
+
+  var inp=document.getElementById('w'), chart=document.getElementById('chart'), view='o';
+  function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+  function primitive(w){return w.length>0 && (w+w).indexOf(w,1)===w.length;}
+  function dvals(w){var n=w.length,half=Math.floor(n/2),d=[0],pa=0,sa=0;for(var k=1;k<=half;k++){if(w[k-1]==='a')pa++;if(w[n-k]==='a')sa++;d.push(pa-sa);}return d;}
+  function canon(w){var n=w.length,A=0,i;for(i=0;i<n;i++)if(w[i]==='a')A++;var best=-1e18,arg=[],c=0;for(i=0;i<n;i++){var T=n*c-i*A;if(T>best){best=T;arg=[i];}else if(T===best)arg.push(i);if(w[i]==='a')c++;}return arg;}
+  function render(){
+    var w=inp.value.replace(/[^ab]/g,''); if(w!==inp.value) inp.value=w;
+    var n=w.length, vp=document.getElementById('vp'), vf=document.getElementById('vf'), vg=document.getElementById('vg'), vn=document.getElementById('vn'), shown=document.getElementById('shown');
+    while(chart.firstChild) chart.removeChild(chart.firstChild);
+    if(n<2){vp.textContent=vf.textContent=vg.textContent=vn.textContent='–';shown.textContent='';return;}
+    var pr=primitive(w); vp.textContent=pr?'yes':'no'; vp.className=pr?'ok':'bad';
+    var na=0,i,k;for(i=0;i<n;i++)if(w[i]==='a')na++; vn.textContent=n+' · '+gcd(na,n-na);
+    var d=dvals(w), half=Math.floor(n/2), lo=Math.ceil(n/3), cert=lo<=half;
+    for(k=lo;k<=half;k++) if(d[k]===0){cert=false;break;}
+    vf.textContent=cert?'passes ✓':'no certificate'; vf.className=cert?'ok':'';
+    var arg=canon(w), rw=null;
+    if(arg.length===1){ rw=w.slice(arg[0])+w.slice(0,arg[0]); var dr=dvals(rw), inG=true; for(k=1;k<=half;k++) if(dr[k]>=0){inG=false;break;}
+      vg.textContent=inG?'yes ✓ (certified)':'no'; vg.className=inG?'ok':''; }
+    else { vg.textContent='tie (exception)'; vg.className=''; }
+    var ww=(view==='r'&&rw)?rw:w, dd=dvals(ww);
+    shown.textContent=(view==='r'&&rw?'canonical rotation: ':'word: ')+ww;
+    var L=40,R=620,T=15,B=195,mx=1; dd.forEach(function(v){mx=Math.max(mx,Math.abs(v));});
+    function X(k){return L+(half?k/half:0)*(R-L);} function Y(v){return (T+B)/2-v/mx*((B-T)/2);}
+    if(view==='r') el(chart,'rect',{x:L,y:Y(0),width:R-L,height:B-Y(0),fill:'#e3f4ee'});
+    if(lo<=half) el(chart,'rect',{x:X(lo),y:T,width:Math.max(2,X(half)-X(lo)),height:B-T,fill:'#dff3f4',opacity:view==='r'?.5:1});
+    el(chart,'line',{x1:L,x2:R,y1:Y(0),y2:Y(0),stroke:'#9fb8b2'});
+    var s='';for(k=0;k<=half;k++)s+=(k?'L':'M')+X(k)+','+Y(dd[k]);
+    el(chart,'path',{d:s,fill:'none',stroke:'#2e9e6b','stroke-width':2.5});
+    for(k=1;k<=half;k++){var inb=k>=lo, bad=(view==='r')?dd[k]>=0:(inb&&dd[k]===0); el(chart,'circle',{cx:X(k),cy:Y(dd[k]),r:half>30?2:3.5,fill:bad?'#c0392b':(inb?'#0f8b8d':'#2e9e6b')});}
+    el(chart,'text',{x:L,y:212,'font-size':11,fill:'#5b726d'},'k = 1');
+    el(chart,'text',{x:R,y:212,'font-size':11,fill:'#5b726d','text-anchor':'end'},'k = '+half+' (n/2)');
+    el(chart,'text',{x:L-6,y:Y(0)+4,'font-size':11,fill:'#5b726d','text-anchor':'end'},'0');
+    if(view==='r') el(chart,'text',{x:R-4,y:B-6,'font-size':11,fill:'#1f7a52','text-anchor':'end'},'G⁻ region: below 0 everywhere');
+    else if(lo<=half) el(chart,'text',{x:X(lo)+4,y:T+12,'font-size':11,fill:'#0b6466'},'window [n/3, n/2]');
+  }
+  inp.addEventListener('input',render);
+  document.querySelectorAll('[data-w]').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-w');render();});});
+  document.getElementById('rnd').addEventListener('click',function(){var s='';for(var i=0;i<40;i++)s+=Math.random()<.5?'a':'b';inp.value=s;render();});
+  var bo=document.getElementById('viewO'), br=document.getElementById('viewR');
+  bo.addEventListener('click',function(){view='o';bo.classList.add('on');br.classList.remove('on');render();});
+  br.addEventListener('click',function(){view='r';br.classList.add('on');bo.classList.remove('on');render();});
+  render();
+})();
+</script>
+</body>
+</html>
