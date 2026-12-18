@@ -1,8 +1,9 @@
-# Round 6–8 stop report: is Q context-free?
+# Round 6–9 stop report: is Q context-free?
 
 Sessions 2026-12-17 and 2026-12-18. Round 6: 08:03–10:35 UTC, six agents. Round 7: 10:43–11:47 UTC, six agents, one of them
 an adversarial audit of round 6's main construction (one agent crashed on its output limit and was relaunched; it left no
-files). Round 8: 2026-12-18, six agents. No candidate claimed an outcome of the task's §1D, so no §9 gated audit was
+files). Round 8: 2026-12-18, six agents. Round 9: 2026-12-18, six agents (one relaunched after an output-limit
+crash that left no files). No candidate claimed an outcome of the task's §1D, so no §9 gated audit was
 triggered in any round.
 Task: `infiniteambiguityprompt.md`. Approach log: `REGISTRY.md`. Reports: `reports/`. Scripts: `scripts/`.
 `R4/` = `../claude_round4-5_2026-11-18/`, `R2/` = `../../polynomial-ambiguity/round2/reports/`.
@@ -146,6 +147,11 @@ See `REGISTRY.md` for the full entries. In brief:
 | **(r8)** Forced ambiguity (Wich C_exp) | two pumping trees, same interface, then recombine | **closed** | Identical interface ⇒ identical yield, so the 2^m hybrids give **one** candidate word. Cor E1: the exponential case is the whole conjecture |
 | **(r8)** Unbounded slice R6 | coprime root exponents, gcd barrier inapplicable | **solved exactly; ruled out** | Q ∩ R6 is co-sparse (99.94 % primitive), so no iteration lemma bites |
 | **(r8)** Positive-density CF subset | unbounded comparison instead of a finite partition | **open, and newly concrete** | ULP and BIG are sound and dense; is BIG context-free? |
+| **(r9)** Coverage of ULP/BIG | Theorem B with finiteness dropped | **CLOSED** | Theorem U1: any *non-injective* type map misses [f f′]. Length collides, so both miss classes whatever their CF status |
+| **(r9)** PDA for BIG via L_big | guess the first passage, push, compare to n/2 | **impossible** | Theorem N1: L_big is not CF (Ginsburg on the fixed rotation). BIG = Cyc(L_big) still open, since Cyc does not reflect CF |
+| **(r9)** Bar4 residue classes | cross-length grafts via position residues | **unnecessary** | Lemma R\* needs only the nonterminal; the pigeonhole is k-way. Round 8 measured the wrong closure |
+| **(r9)** Forced slack outside T | what a CF superset of T must add | **exponential but useless** | Same order 2^{n/2} as T itself, so no pigeonhole follows. Theorem MON names the trap instead |
+| **(r9)** UF_k predicate target | DK-style mechanisms, now applicable | **open** | Pumping does destroy UF_k (Prop D), so the route is live again; anchoring holds only on a thin sub-family |
 
 ## 4. Witness families and counterexamples
 
@@ -194,6 +200,18 @@ See `REGISTRY.md` for the full entries. In brief:
   "bounded away from 0" is used.
 - **A cut rule that is not shift-invariant breaks (F2)** and will falsely report ULP as unsound. See §6.
 
+### Round 9 corrections
+
+- **"Pumping preserves UF_k, so Theorem DK's mechanism cannot transfer"** — the coordinator wrote this into the round 9
+  brief and it is **false**. F_i = 0^i 1 0^{i+1} 1 is a Bar-Hillel family of primitive words leaving UF_k permanently.
+  Cor UF-B is a *majority* principle; its hypothesis w ∈ AD_k is what F_i violates.
+- **"The cycle-lemma forward rule is the correct cut rule"** — also the coordinator's, also wrong. The forward rule and the
+  backward first-passage rule are *different cut sets*, exact mirror images for Δ ≠ 0, and **both** are shift-invariant,
+  satisfy (F2) and are sound.
+- **`r8_bar4` §5, "any CL5 proof must constrain L(G) outside the recombination closure of T"** — **withdrawn**. Lemma R\*
+  makes the closure equal to L(G_τ) after trimming, so there is no outside.
+- **`r8_density` §4's "it suffices" reduction** ({yv : y ∈ P, v ∈ P*, |y| > |v|}) — **refuted** by Theorem N1.
+
 ## 6. What the next round should not do
 
 - Do not pursue row-2q, the fold-to-all-grammars bridge, or "a CF subset of Q meeting every class" as if they were sub-lemmas: each is
@@ -214,6 +232,15 @@ See `REGISTRY.md` for the full entries. In brief:
 - **Do not reimplement a canonical decomposition with a cut rule that is not shift-invariant.** It breaks (F2), on which
   every soundness proof in the family rests. The cycle-lemma rule (t is a cut iff S_s > S_t for all s ∈ (t, t+n]) is correct;
   "cut at the last global minimum" is not, when the letter counts differ.
+
+### Added by round 9
+
+- **Do not look for a covering certificate that reads the piece sequence through a non-injective map.** Theorem U1: it
+  misses [f f′] for every colliding pair. A covering union forces injectivity, and then the certificate is Q itself.
+- **Do not try to prove CL5 by a monotone, CF-preserving transformation.** Theorem MON: such a proof would already prove
+  the conjecture, since L = Q is an instance of the sandwich. This kills the bounded-language/Ginsburg route outright.
+- **Do not search for interleaving generator grids in ≥ 4-block slices of BIG.** {|Δ| = 1} ⊆ BIG makes them free; 76,010
+  were found and they prove nothing.
 
 ## 7. The (D_k) target: proved in round 8, and the round 7 gloss corrected
 
@@ -238,25 +265,25 @@ pumped word's k-windows become periodic and D_k(z_i) stays bounded by |z| + 2k �
 
 **There is now no target on the board weaker than the conjecture itself.** That is the honest position after round 8.
 
-## 8. Where a round 9 should start
+## 8. Where a round 10 should start
 
-Round 8 closed four routes and opened one. The board after it:
+Round 9 closed the affirmative side and withdrew one of round 8's conclusions. What is actually left:
 
-**On the negative side, the sharpest target is unchanged but better fenced.** It is still Bar4 in its CL5 form — pin two
-pumped blocks at prescribed positions Ω(n) apart. Round 8 removed the counting mechanism (`reports/r8_bar4.md`) and
-established what any successful argument must do: **constrain L(G) outside the recombination closure of T**. Every standard
-iteration tool acts inside that closure, so a new kind of constraint is needed, not a sharper version of an old one. The one
-variant the agent left alive: pigeonhole the position tuple's **residue class** rather than the tuple, which would legalise
-cross-length grafts.
+**1. The one new tool: Ginsburg on the fixed rotation.** Rotation-closure had been shielding these languages from every
+bounded-slice argument — Cor S1′ shows BIG ∩ a\*b\*a\* is CF, while Theorem N1 shows the *unrotated* L_big is not. Fixing
+the rotation removes the shield. This has not been tried anywhere else in the repository, and the natural next targets are
+ULP, UMR_cyc and the fold languages.
 
-**On the positive side there is now a concrete, checkable question**, which is the best use of a round 9:
+**2. BIG's CF status, now worth less but still open.** Theorem U1 means a positive answer cannot refute the conjecture; it
+would give a positive-density CF subset of Q, open since round 4–5. The prescribed route is dead (N1) and bounded slices
+are vacuous (NI, Lemma D), so a new idea is required.
 
-> **Is BIG = {w : some canonical piece of w is longer than |w|/2} context-free?**
+**3. The UF target, reopened.** UF_k ⊊ Q and pumping destroys UF_k, so Theorem-DK-style mechanisms apply after all. The
+question is whether some CF rotation-dense L ⊆ UF_k exists.
 
-It is sound (proved, and coordinator-verified on every non-primitive word to length 21), it has density ≈ 0.67, and it
-evades both of round 8's barriers because it uses one unbounded comparison rather than a finite type partition. A positive
-answer gives a positive-density CF subset of Q — open since round 4–5. A negative answer closes the last shape of operator
-certificate that rounds 6–8 left standing. Either way the round ends with a decided question, which is rare here.
+**4. On CL5, the requirements are now sharp.** Any proof must be **non-monotone in L** (Theorem MON) and must defeat a
+k-way nonterminal pigeonhole (Lemma R\*), not the position-tuple version. No mechanism meeting both is known.
 
-**Do not** spend a round on: the operator/tower family (Theorems B and D close it); unique-factor or reflection-count
-certificates; the counting attack on Bar4; C_exp plus recombination; or R6 and its sub-slices, which are co-sparse.
+**Do not** spend a round on: operator or tower certificates of any kind (Theorems B, D, U1); the counting attack on Bar4 in
+either form; bounded slices of BIG; monotone transductions of a T-sandwich; unique-factor *counts*; R6; or C_exp plus
+recombination.

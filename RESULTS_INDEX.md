@@ -432,3 +432,23 @@ coordinator re-checks `infinite-ambiguity/round6/scripts/coord_*_check.py`.
 | R6 as a non-CF witness | Barrier | **Ruled out**: Q ∩ R6 is co-sparse (99.94 % of R6 is primitive), so no iteration lemma bites; bounded sub-slices are two-prime KK, hence CF | `round6/reports/r8_slice.md` |
 | Q ∩ (ab⁺)* proposed as a target weaker than the full problem | Assessment | **Unverified** — §5 lists the near-identical Q ∩ (ab*)⁺ as *equivalent* to the whole problem; check before using | `round6/reports/r8_slice.md` |
 
+### Round 9 (18 Dec 2026)
+
+Six agents. **The main problem is not resolved.** Reports `infinite-ambiguity/round6/reports/r9_*.md`.
+
+| Result | Type | Status | File |
+|---|---|---|---|
+| **Theorem U1**: Theorem B needs **non-injectivity**, not finiteness. Any sound certificate reading the piece sequence through a non-injective map misses the primitive class [f f′] for every colliding pair | Theorem | Proved; coordinator-verified (3,852 pairs, 0 failures) | `round6/reports/r9_ulp.md` |
+| Coverage by ULP, BIG, or any finite union of length-based certificates | Barrier | **Closed** — they miss classes whatever their CF status. Cor U2″: a covering union forces an injective type map, and then the certificate is Q | `round6/reports/r9_ulp.md` |
+| **PRIMLEN** is the maximal length-based certificate; its miss counts reproduce `r8_tower` §4's level-1-unreachable table by a different method. Prop PR: it covers everything at prime n | Lemma | Proved; Computer | `round6/reports/r9_ulp.md` |
+| **Theorem N1**: L_big is **not** context-free (Ginsburg on the fixed rotation). Refutes `r8_density` §4's "it suffices" reduction and kills the prescribed PDA plan | Theorem | Proved; coordinator-verified (7,999 triples; the one mismatch is the n = 1 case the statement sets aside) | `round6/reports/r9_bigpda.md` |
+| New mechanism: **run Ginsburg on the fixed rotation**, since rotation-closure shields these languages from bounded-slice arguments | Method | Proved by use | `round6/reports/r9_bigpda.md` |
+| Is BIG context-free? | **Open** | Cyc preserves CF but does not reflect it, so N1 says nothing about BIG; bounded slices are vacuous (Thm NI, Lemma D) | `round6/reports/r9_bigpda.md` |
+| **Theorem S1 / Cor S1′**: a^i b^j a^k ∈ BIG ⟺ i+k ≤ 3j+1 and j ≤ 3(i+k)+1; hence BIG ∩ a\*b\*a\* **is** CF. **Theorem P**: the margin is invariant under the natural Ogden pair | Theorem | Proved; coordinator-verified (2,535 triples, 0 mismatches) | `round6/reports/r9_bignocf.md` |
+| **Lemma R\***: the recombination closure needs only a shared **nonterminal**, not a position tuple | Lemma | Proved | `round6/reports/r9_residue.md` |
+| `r8_bar4` §5: "any CL5 proof must constrain L(G) outside the recombination closure of T" | — | **Withdrawn**: after T-trimming the closure equals L(G_τ); PFX2 yields (100000)³ | `round6/reports/r9_residue.md` |
+| **Theorem MON**: a monotone, CF-preserving proof of CL5 would already prove Q not CF, since L = Q is an instance. Kills the bounded-language/Ginsburg route | Barrier | Proved | `round6/reports/r9_outside.md` |
+| **Theorem SLACK**: any CF L ⊇ T contains ≥ 2^{n/2−O(log n)} words just above length n outside T — exponential, but the same order as T, so no pigeonhole follows | Lemma | Proved; Computer | `round6/reports/r9_outside.md` |
+| **Prop RUN**: UF_k ⊊ Q for n ≥ 4k+1. **Prop D**: F_i = 0^i 1 0^{i+1} 1 is a CF family of primitive words leaving UF_k, so pumping **does** destroy UF_k | Lemma | Proved; coordinator-verified | `round6/reports/r9_ufk.md` |
+| Is there a CF rotation-dense L ⊆ UF_k? | **Open** | reopened: DK-style mechanisms apply after all | `round6/reports/r9_ufk.md` |
+

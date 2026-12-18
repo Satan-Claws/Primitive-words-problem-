@@ -757,3 +757,67 @@ conjunction of two comparisons rather than one.
 
 **Least-trusted (agent's own):** Theorem S2's Δ = 0 tie region (r = 1, where the rule switches to cyclic minima, verified
 only to 20). S1, O and P do not use it.
+
+### r9_bigpda (done) — the prescribed construction does not exist; a new mechanism found on the way
+
+*(The first attempt at this task crashed on its output limit and left no files; this is the relaunch.)*
+
+1. **Theorem N1** [written proof]. **L_big is NOT context-free.** Hence `r8_density.md` §4's "it suffices" reduction
+   ({yv : y ∈ P, v ∈ P*, |y| > |v|}) is **refuted**, and the "guess the first passage, push, verify 2m > n" PDA plan is
+   impossible — under either cut rule, since the two are reverses and CF is closed under reversal.
+   *Proof.* **Lemma N0**: a^i b^j a^k ∈ L_big ⟺ i = j+1, j ≥ 1, k ≤ 2j (plus the degenerate n = 1). Any generator of a
+   linear set inside that exponent set must preserve i − j = 1, so g₁ = g₂; stratification allows ≤ 2 nonzero coordinates,
+   which forces g₃ = 0 when g₁ = g₂ > 0, while g = (0,0,g₃) breaks k ≤ 2j. So k is bounded in every component and there are
+   finitely many components — but k is unbounded on the exponent set. Ginsburg ⇒ not CF. ∎
+   *Coordinator check (`scripts/coord_bigpda_check.py`): **7,999 triples, 1 mismatch**, and that one is (i,j,k) = (0,0,1),
+   i.e. the word "a" written with the a-run in the third block — exactly the n = 1 case the agent's statement sets aside.
+   The exponent set has i − j ≡ 1 and unbounded k, as the argument needs. The Ginsburg step re-derived by hand. **Confirmed.***
+2. **The new mechanism, worth reusing: run Ginsburg on the FIXED ROTATION.** BIG = Cyc(L_big) is *shielded* by its own
+   rotations — Cor S1′ shows BIG ∩ a\*b\*a\* is CF — and fixing the rotation removes the shield. That is how N1 got through
+   where every bounded-slice attack on BIG failed.
+   **BIG itself remains OPEN**: Cyc preserves CF-ness but does not reflect it, so N1 says nothing about BIG.
+3. **Theorem S4** [proof; exhaustive ≤ 20, 139,384 points]: BIG on a\*b\*a\*b\*, exact, in all sign regions.
+   **Lemma D**: w ∈ BIG ⇒ 2|Δ| ≤ n+1, which caps generators for *every* bounded slice. **Theorem NI**: there are no
+   {1,3}/{2,4} generators on a\*b\*a\*b\*, so Ginsburg's interleaving test is vacuous there and `r9_bignocf`'s "remaining
+   shape" (≥ 4 blocks with interleaved pairs) is **dead on that slice**. Worse for such searches: {|Δ| = 1} ⊆ BIG makes
+   interleaving grids free in every ≥ 4-block slice (76,010 found), so finding one proves nothing.
+4. **No positive-density CF subset obtained.** Prop C gives an explicit CF family inside BIG together with the exact reason
+   it caps at density 0: v's own height and the length comparison cannot nest. *This is a statement about that family, not
+   a proof that no positive-density CF subset of BIG exists.*
+
+**Least-trusted (agent's own):** N1's interface — `r8_density` and `r9_bignocf` define L_big under different cut rules; the
+agent checked they are reverses, and N1 is a theorem about the set-builder form it displays, re-verified against brute force
+to n = 18. Then S4's Δ = 0 branch, which NI does not use.
+
+---
+
+## Round 9 synthesis
+
+Six agents (one relaunched after an output-limit crash that left no files); every quantitative claim re-derived by the
+coordinator. **The main problem is not resolved.** This round's character: it closed the affirmative side and withdrew one
+of round 8's headline conclusions.
+
+1. **The constructive route through operator certificates is now closed, and not on CF-ness.** Theorem U1 generalises
+   Theorem B from *finite* type partitions to *non-injective* ones — the finiteness was never used. ULP and BIG read the
+   piece sequence through length, which collides (Cat(s−1) ≥ 2 pieces per length), so they miss whole primitive classes
+   **whatever their CF status turns out to be**. Density is blocked by Theorem D, coverage by Theorem U1, and nothing in
+   the family escapes both. Cor U2″: a covering union forces an injective type map, at which point the certificate is Q.
+2. **Round 8's transferable conclusion is withdrawn.** Lemma R\* shows the recombination closure needs only a shared
+   *nonterminal*, not a shared position tuple, so `r8_bar4` measured the wrong closure; PFX2, reported there as the grammar
+   on which the mechanism is silent, yields (100000)³ at length 18. After T-trimming the graft closure equals L(G_τ), so
+   there is no "outside" to constrain. What survives as a requirement on any CL5 proof: **it must be non-monotone in L**
+   (Theorem MON), and it must defeat a k-way nonterminal pigeonhole, not a position-tuple one.
+3. **BIG is still open, but the obvious way in is gone.** L_big is not CF (Theorem N1), which refutes `r8_density` §4's
+   reduction and kills the prescribed PDA plan. BIG = Cyc(L_big) survives only because Cyc does not reflect CF-ness.
+   Meanwhile every bounded-slice attack on BIG is now provably vacuous (Theorem NI, Lemma D).
+4. **One genuinely new tool:** running Ginsburg on the *fixed rotation* rather than the cyclic language. Rotation-closure
+   had been shielding these languages from every bounded-slice argument; fixing the rotation removes the shield. It is what
+   produced N1 and it has not been tried elsewhere in this repository.
+5. **The UF target survives**, and is now better understood: UF_k ⊊ Q (Prop RUN), and pumping *does* destroy UF_k
+   (Prop D) — refuting a premise the coordinator had written into the brief, and reopening Theorem-DK-style mechanisms
+   against it.
+
+**Coordinator corrections this round — three of them to my own statements:** the brief's claim that pumping preserves UF_k
+(false); the brief's designation of one cut rule as *the* correct one (both are, they are mirrors); and round 8's
+"constrain L(G) outside the recombination closure" (withdrawn). Plus `r8_density` §4's "it suffices" reduction, refuted by
+Theorem N1.
