@@ -727,3 +727,33 @@ recombination closure of T; it proposes to sharpen that to "outside the closure 
 but the "outside the recombination closure" half of `r9_outside`'s sharpening inherits §5's error and should be dropped.
 The surviving requirement on any CL5 proof is: **it must be non-monotone in L**, and it must defeat Lemma R\* (a k-way
 nonterminal pigeonhole), not merely the position-tuple version round 8 measured.
+
+### r9_bignocf (done) — BIG is not proved non-CF; the obstruction is exact, and one slice of it is provably CF
+
+**Correction to the coordinator's brief, first.** The forward cut rule the brief prescribed (t is a cut iff S_s > S_t on
+(t, t+n]) and the backward first-passage rule actually implemented in `r8_density_pieces.py` are **different cut sets**.
+For Δ ≠ 0 they are exact mirror images: plens_fwd(w) = plens_bwd(reverse w). Both are shift-invariant, both satisfy (F2),
+both are sound, and both give the same density; the agent checked everything under both. The brief was wrong to call one
+of them *the* correct rule.
+*Coordinator note: my own `coord_density_check.py` uses the forward rule, so the round 8 verification and this report are
+on mirror conventions — which makes the agreement below an independent check rather than a repetition.*
+
+1. **Lemma 1** [proof]. Forward pieces are a·Dyck, so BIG ∩ {Δ > 0} = Cyc(L_big) with
+   L_big = {u : S_t ≥ 1 for all t ≥ 1, and max{t : S_t = 1} > |u|/2}. Directly useful to a construction attempt.
+2. **Theorem S1** [proof; exhaustive i, j, k ≤ 26]. a^i b^j a^k ∈ BIG ⟺ **i+k ≤ 3j+1 and j ≤ 3(i+k)+1**.
+   *Coordinator check (`scripts/coord_bignocf_check.py`, forward rule, independent code): **2,535 triples, 0 mismatches**;
+   rotation-invariance BIG(a^i b^j a^k) = BIG(a^{i+k} b^j) holds with 0 violations. Confirmed.*
+3. **Cor S1′** [proof]. Hence **BIG ∩ a\*b\*a\* IS context-free**: 28 explicit base points plus generators (3,1,0), (1,3,0),
+   (0,1,3), (0,3,1), all with two nonzero coordinates, and with three blocks Ginsburg's interleaving condition is vacuous.
+4. **Theorem S2** [proof; ≤ 20] gives round 8's slice exactly: i > j ⟹ i+3k ≤ 3j+1; i < j with Δ > 0 ⟹ 5i+3k ≤ 7j+5;
+   Δ = 0 ⟹ always in BIG. **Theorem O**: the shield is explicit — (0,1,0) + ℕ(3,1,0) + ℕ(0,1,1) ⊆ BIG, stratified, with i
+   and k unbounded.
+5. **Theorem P** [proof]. The margin 2·maxpiece − n is **invariant** under "insert aaa in block 1, b in block 2", which is
+   exactly an Ogden pair. So the suggested Ogden attack on BIG fails in both pump directions.
+
+**Conclusion: all 3-block bounded slices are killed as a non-CF route.** The only remaining shape is ≥ 4 blocks with
+interleaved pairs {1,3}, {2,4}, and the agent judges ULP over three candidate pieces the better carrier, being a
+conjunction of two comparisons rather than one.
+
+**Least-trusted (agent's own):** Theorem S2's Δ = 0 tie region (r = 1, where the rule switches to cyclic minima, verified
+only to 20). S1, O and P do not use it.
