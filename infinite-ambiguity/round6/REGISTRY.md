@@ -531,3 +531,68 @@ unproved for a hypothetical non-free scheme.
 
 **Least-trusted (agent's own):** reading Cor D1 as a barrier — it bounds each fixed (C, M) term, not an infinite union
 ⋃_C T_C(M_C), and not C growing with n.
+
+### r8_slice (done) — R6 solved exactly, but it cannot be the non-CF witness
+
+Direction (b) chosen, unbounded R; direction (a) rejected after reading `reports/slice.md` §2, because the h ≥ 2 layer sits
+on a two-scale criterion whose **soundness is unproved**, so dimension counts at 210/2310 could not have settled anything.
+Target R6 = (a(ab⁺)⁺)⁶ (`R4/reports/uniform.md` §3), chosen because gcd E(R6) = 1, so the gcd barrier provably does not apply.
+
+1. **Theorem B1** [written proof]. For w = z₁⋯z₆ ∈ R6:
+   w ∈ Q ⟺ ¬(z₁=z₄ ∧ z₂=z₅ ∧ z₃=z₆) ∧ ¬(z₁=z₃=z₅ ∧ z₂=z₄=z₆).
+   Engine: the cyclic `aa`-count of any word of R6 is exactly 6 (one per block), so w = u^k forces k | 6, and the n/k shift
+   permutes the six block starts. This replaces `uniform.md`'s word equalities by **componentwise block** equalities, which
+   is the step that exposes the geometry.
+   *Coordinator check (independent enumeration, `scripts/coord_slice_check.py`): all **832,046** words of R6 with |w| ≤ 30 —
+   the agent's count to the word — **0 mismatches**; 464 non-primitive (0.056 %); cyclic `aa`-count = 6 on every word of R6
+   with |w| ≤ 24, 0 violations. Confirmed.*
+2. **Lemma X** [written proof]. [i, i+3] and [j, j+2] with i ≤ 3, j ≤ 4 are never disjoint and never strictly nested, so a
+   square certificate and a cube certificate are never block-disjoint and non-crossing.
+3. **Theorem H/H′** [proof + exhaustive]. Of the 197 realised equality patterns exactly one admits no non-crossing pair at
+   all: **w = x x y x y y with x ≠ y**. At |x| = |y| = m every arc pair interleaves (p′ < m+p < 2m+p′ < 4m+p). Primitivity
+   there is proved by the `aa`-count, not by pumping.
+4. **§4** [proof]. ℓ(w) ∈ E₆ (the Kászonyi–Katsura n = 6 set, stratified) ⟹ w ∈ Q ∩ R6, and that part is CF. Only 2,910 of
+   831,582 words (0.35 %) lie in the remaining core.
+
+**No non-CF proof, and the reason is structural.** Q ∩ R6 is **co-sparse**: 99.94 % of R6 is already primitive (coordinator-
+confirmed), so Ogden, interchange and pumping have nothing to bite on — almost every pumped word is primitive for free.
+Bounded sub-slices of R6 are CF as well, since rad(N) | 6 puts them in the two-prime Kászonyi–Katsura case.
+
+**Caveat on the "new weaker target" the agent recorded.** It proposes Q ∩ (ab⁺)* as weaker than the full problem. The
+coordinator did **not** verify that, and §5 of the task statement lists the near-identical slice Q ∩ (ab*)⁺ as *equivalent*
+to the whole problem. Treat it as unverified, and check the equivalence before spending a round on it.
+
+**Least-trusted (agent's own):** §4's transfer of E₆'s stratified decomposition to **word-valued** blocks is argued, not
+written out. B1, X, H and H′ do not depend on it.
+
+---
+
+## Round 8 synthesis
+
+Six agents, all reported; every quantitative claim re-derived by the coordinator (`scripts/coord_*_check.py`). **The main
+problem is not resolved.** The round's character is unusual: it closed more than it opened, and it corrected the previous
+round's headline.
+
+1. **The one target weaker than the conjecture is gone.** Theorem DK proves the (D_k) target in three lines — and the
+   coordinator's round 7 gloss on it was backwards, so proving it yields nothing about DENSE-SOUND. What it does give is the
+   death of Lemma CF-UF, i.e. of the construction route round 7 recommended. **Nothing weaker than the conjecture remains
+   on the board.**
+2. **Two independent barriers converged on the operator family.** Theorem B (coverage side) and Theorem D (density side)
+   both require only a *finite type partition*, and together they close the T/U/tower route: such an operator always misses
+   f f′ for two distinct same-class factors, and its density always tends to 0. The n = 26 → 30 patch-and-relocate pattern
+   of round 6 is now explained rather than observed.
+3. **The CL5 attack lost its last counting mechanism.** Safe position tuples exist in quantity, so the grammar — not the
+   prover — chooses the site. The transferable form is sharp: **any CL5 proof must constrain L(G) outside the recombination
+   closure of T**, which kills Ogden, Bader–Moura, interchange and rectangle arguments together.
+4. **Forced ambiguity is not a lever, and does not split the problem.** An identical C_exp interface yields a single word,
+   and Cor E1 shows "no exponentially ambiguous CFG for Q" is the whole conjecture restated.
+5. **One live positive direction opened.** ULP and BIG sidestep both new barriers by using an unbounded comparison instead
+   of a finite partition. Both are sound (coordinator-verified on all 2,326 non-primitive words to length 21), ULP has
+   density → 1 and BIG stays near 2/3. **Is BIG context-free?** If yes, it is a positive-density CF subset of Q, open since
+   round 4–5 and the strongest constructive result the repository would hold.
+6. **R6 is now solved exactly and is ruled out as a witness**, because it is co-sparse: 99.94 % of it is primitive, so no
+   iteration lemma can bite there.
+
+**Coordinator corrections this round:** the round 7 (D_k) gloss (mine); the "23–26 % of tuples" figure, which I measure as
+lower and decreasing; BIG's density constant, 0.67 rather than 0.63; and a trap worth repeating — a cut rule that is not
+shift-invariant breaks (F2) and will falsely report ULP as unsound.

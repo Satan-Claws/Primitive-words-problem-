@@ -1,32 +1,73 @@
-P=(1<<61)-1                                  # rank over a large prime field (no numpy here)
-def primes(n): return [p for p in range(2,n+1) if n%p==0 and all(p%d for d in range(2,int(p**.5)+1))]
-def totient(n):
-    r=n
-    for p in primes(n): r-=r//p
-    return r
-def rank(rows,ncols):
-    rows=[r[:] for r in rows]; r=0
-    for c in range(ncols):
-        piv=next((i for i in range(r,len(rows)) if rows[i][c]%P),None)
-        if piv is None: continue
-        rows[r],rows[piv]=rows[piv],rows[r]
-        inv=pow(rows[r][c],P-2,P)
-        rows[r]=[x*inv%P for x in rows[r]]
-        for i in range(len(rows)):
-            if i!=r and rows[i][c]%P:
-                f=rows[i][c]; rows[i]=[(a-f*b)%P for a,b in zip(rows[i],rows[r])]
-        r+=1
-        if r==len(rows): break
-    return r
-print("Lemma S1 framework:  dim (sum_p V_{n/p})^perp  ==  phi(n) ?")
-for n in (6,10,12,15,30,42,210):
-    rows=[]
-    for p in primes(n):
-        d=n//p                               # V_{n/p}: vectors of period n/p
-        for i in range(d):
-            v=[0]*n
-            for j in range(i,n,d): v[j]=1
-            rows.append(v)
-    rk=rank(rows,n)
-    print(f"  n={n:4d}: primes {primes(n)}, rank {rk:3d}, n-rank {n-rk:3d}, phi(n) {totient(n):3d}"
-          f"  -> {'MATCHES' if n-rk==totient(n) else 'MISMATCH'}")
+"""Coordinator check of r8_slice Theorem B1 on R6 = (a(ab+)+)^6. Independent enumeration."""
+from itertools import product
+
+def is_prim(w):
+    n=len(w)
+    for d in range(1,n):
+        if n%d: continue
+        if all(w[i]==w[i-d] for i in range(d,n)): return False
+    return n>0
+
+def blocks_upto(L):
+    """all z in a(ab+)+ with |z| <= L ; z = a (a b^e1)...(a b^ek), k>=1, e_j>=1"""
+    out=[]
+    def rec(cur, k):
+        if k>=1 and len(cur)<=L: out.append(cur)
+        if len(cur)+2 > L: return
+        for e in range(1, L-len(cur)):
+            nxt = cur + 'a' + 'b'*e
+            if len(nxt) <= L: rec(nxt, k+1)
+    rec('a', 0)
+    return sorted(set(out), key=len)
+
+MAXN = 30
+B = blocks_upto(MAXN - 5*3)           # each other block is at least 3 long
+print(f"blocks a(ab+)+ of length <= {MAXN-15}: {len(B)}  e.g. {B[:5]}")
+
+# enumerate all 6-tuples with total length <= 30
+by_len = {}
+for z in B: by_len.setdefault(len(z), []).append(z)
+lens = sorted(by_len)
+total = 0; mismatch = 0; nonprim = 0; examples = []
+def rec(i, used, acc):
+    global total, mismatch, nonprim
+    if i == 6:
+        w = ''.join(acc)
+        total += 1
+        p = is_prim(w)
+        z = acc
+        sq   = (z[0]==z[3] and z[1]==z[4] and z[2]==z[5])
+        cube = (z[0]==z[2]==z[4] and z[1]==z[3]==z[5])
+        pred = not (sq or cube)                     # Theorem B1 predicts primitive iff this
+        if p != pred:
+            mismatch += 1
+            if len(examples) < 3: examples.append((w, z, p, pred))
+        if not p: nonprim += 1
+        return
+    for L in lens:
+        if used + L + 3*(5-i) > MAXN: break
+        for z in by_len[L]:
+            rec(i+1, used+L, acc+[z])
+rec(0, 0, [])
+print(f"words of R6 with |w| <= {MAXN}      : {total}")
+print(f"Theorem B1 mismatches                : {mismatch}   {examples[:2]}")
+print(f"non-primitive words in that set      : {nonprim}  ({100.0*nonprim/total:.3f}% ; so Q is {100-100.0*nonprim/total:.2f}% of R6)")
+
+# cyclic 'aa' count must be exactly 6 on every word of R6 (the engine of B1)
+def cyc_aa(w):
+    n=len(w); ww=w+w
+    return sum(1 for i in range(n) if ww[i:i+2]=='aa')
+import random
+random.seed(2); bad=0; checked=0
+def rec2(i, used, acc):
+    global bad, checked
+    if i==6:
+        w=''.join(acc); checked+=1
+        if cyc_aa(w)!=6: bad+=1
+        return
+    for L in lens:
+        if used+L+3*(5-i) > 24: break
+        for z in by_len[L]:
+            rec2(i+1, used+L, acc+[z])
+rec2(0,0,[])
+print(f"cyclic 'aa'-count == 6 on all {checked} words of R6 with |w| <= 24 : violations = {bad}")

@@ -1,7 +1,9 @@
-# Round 6–7 stop report: is Q context-free?
+# Round 6–8 stop report: is Q context-free?
 
-Session 2026-12-17. Round 6: 08:03–10:35 UTC, six agents. Round 7: 10:43–11:47 UTC, six agents, one of them an adversarial
-audit of round 6's main construction (one agent crashed on its output limit and was relaunched; it left no files). No candidate claimed an outcome of the task's §1D, so no §9 gated audit was triggered.
+Sessions 2026-12-17 and 2026-12-18. Round 6: 08:03–10:35 UTC, six agents. Round 7: 10:43–11:47 UTC, six agents, one of them
+an adversarial audit of round 6's main construction (one agent crashed on its output limit and was relaunched; it left no
+files). Round 8: 2026-12-18, six agents. No candidate claimed an outcome of the task's §1D, so no §9 gated audit was
+triggered in any round.
 Task: `infiniteambiguityprompt.md`. Approach log: `REGISTRY.md`. Reports: `reports/`. Scripts: `scripts/`.
 `R4/` = `../claude_round4-5_2026-11-18/`, `R2/` = `../../polynomial-ambiguity/round2/reports/`.
 
@@ -62,6 +64,29 @@ are now closed for every n.**
 the coprime exponents 2 and q in one derivation uniformly in q. Its completeness fails and saturates (10,947 of 38,640 primitive words
 uncovered at #a = 6, |w| = 20).
 
+**(r8) Theorem DK — the (D_k) target, proved** [written proof; coordinator-verified]. For k = o(n) there is no **infinite**
+context-free L with D_k(w) > |w|/2 for every w ∈ L. Bar-Hillel: inside v^i a length-k window is determined by its start mod
+|v|, so D_k(u v^i w x^i y) ≤ |z| + 2k − 2 independently of i while the length grows. Rotation-density and ambiguity are both
+irrelevant. Consequence: Lemma CF-UF is false; see §7 for the correction this forces.
+
+**(r8) Theorem B — no operator with a finite type partition is complete** [written proof; coordinator-verified]. For any
+factorisation scheme (S, Fac) with (F1)–(F2) and any finite partition π of S, two distinct same-class factors f ≠ f′ give
+w = f f′ primitive with type (c, c) imprimitive, so no sound operator of that π accepts it. With Lemma CS
+(Op_π(M) ⊆ Q ⟺ M ⊆ Q_π) this holds at every level of any tower, and a finite union of schemes has a finite common
+refinement, so one w escapes all of them at once.
+
+**(r8) Theorem D — T transports density, it does not create it** [written proof]. |T_C(M) ∩ Σⁿ|/2ⁿ = 2 Σ_D P(Δ=D)·ν_{n,D}(Rot M),
+and |Δ| concentrates on D ≍ √n, so every finite U/T tower has density → 0. Hypothesis: a fixed finite type alphabet.
+
+**(r8) Theorem B1 — R6 solved exactly** [written proof; coordinator-verified on all 832,046 words with |w| ≤ 30]. For
+w = z₁⋯z₆ ∈ (a(ab⁺)⁺)⁶: w ∈ Q ⟺ ¬(z₁=z₄ ∧ z₂=z₅ ∧ z₃=z₆) ∧ ¬(z₁=z₃=z₅ ∧ z₂=z₄=z₆), because the cyclic `aa`-count is
+exactly 6 and so k | 6.
+
+**(r8) ULP and BIG — two sound certificates outside both new barriers** [written proof; coordinator-verified on all 2,326
+non-primitive words to length 21]. ULP = "the longest canonical piece is attained once" (density → 1); BIG = "some canonical
+piece is longer than n/2" (density ≈ 0.67). Soundness is immediate from (F2). Neither is an Op_π for finite π, so Theorems B
+and D do not apply. **The CF status of BIG is open and is the sharpest constructive question on the board.**
+
 ## 2. The exact remaining gap
 
 All four negative mechanisms stalled at the same wall, which this round can now state precisely.
@@ -115,6 +140,12 @@ See `REGISTRY.md` for the full entries. In brief:
 | **(r7)** Audit of operator U | adversarial verification | **SURVIVES** | Soundness re-tested on all 2,102,814 non-primitive words to length 40 |
 | **(r7)** Unique-factor certificates | counting criterion instead of ET's extreme-value step | **ET cannot be extended** (closed) | Surgery *restores* the certificate: the same Ω(n/log n) wall as `R4/reports/f2.md` |
 | **(r7)** UMR_cyc | anchor the seam by a regular partition | **seam is not the obstruction** | Anchored sets have density Θ(1/n) against 0.71, so no finite partition anchors it |
+| **(r8)** (D_k) target | Bar-Hillel on the window count | **PROVED** (and the round 7 gloss on it corrected) | Nothing — it is settled. But it yields nothing about DENSE-SOUND; see §7 |
+| **(r8)** Bar4, counting attack | pigeonhole witness demands against position classes | **closed** | max_σ \|SAFE(σ)\| = \|T ∩ Σⁿ\|: the grammar may route all of T through one safe tuple. Cardinality never becomes identity |
+| **(r8)** Operator closure (T, U, towers) | finite type partition at any depth | **closed** | Theorem B: f f′ is missed for two distinct same-class factors; Theorem D: density → 0. Two sides of the same hypothesis |
+| **(r8)** Forced ambiguity (Wich C_exp) | two pumping trees, same interface, then recombine | **closed** | Identical interface ⇒ identical yield, so the 2^m hybrids give **one** candidate word. Cor E1: the exponential case is the whole conjecture |
+| **(r8)** Unbounded slice R6 | coprime root exponents, gcd barrier inapplicable | **solved exactly; ruled out** | Q ∩ R6 is co-sparse (99.94 % primitive), so no iteration lemma bites |
+| **(r8)** Positive-density CF subset | unbounded comparison instead of a finite partition | **open, and newly concrete** | ULP and BIG are sound and dense; is BIG context-free? |
 
 ## 4. Witness families and counterexamples
 
@@ -149,6 +180,20 @@ See `REGISTRY.md` for the full entries. In brief:
 10. **Two plausible strengthenings of the window lemma are FALSE** (`reports/r7_window.md`): the two-window version fails on x = 0ⁿ versus
     y = (0^{n/2−1}1)², which differ in 2 positions; the unequal-length version fails on (a^k b)² → (a^{k+1}b)².
 
+### Round 8 corrections
+
+- **The round 7 gloss on the (D_k) target was backwards, and it was the coordinator's error.** See §7. Proving the target
+  establishes nothing about DENSE-SOUND; it was refuting it that would have, and Theorem DK shows no refutation exists.
+- **`r7_unifac` §2.2's inequality overreaches for the count D_k**, though it is correct for the predicate UF_k: UF_k survives
+  the pumping that kills D_k > n/2. Class (ii) is therefore **not** closed; the residual target is *no CF rotation-dense
+  L ⊆ UF_k*.
+- **"23–26 % of position tuples are safe at every n"** (`r8_bar4`): the coordinator measures a lower and decreasing fraction
+  (18.0 %, 14.3 %, 12.6 % at n = 8, 10, 12) on a larger tuple set. Nothing depends on it — one safe tuple already refutes the
+  mechanism — but it is not a constant.
+- **BIG's density is ≈ 0.67, not 0.63** by the coordinator's Monte Carlo at n = 1500. The constant is unsettled; only
+  "bounded away from 0" is used.
+- **A cut rule that is not shift-invariant breaks (F2)** and will falsely report ULP as unsound. See §6.
+
 ## 6. What the next round should not do
 
 - Do not pursue row-2q, the fold-to-all-grammars bridge, or "a CF subset of Q meeting every class" as if they were sub-lemmas: each is
@@ -158,6 +203,17 @@ See `REGISTRY.md` for the full entries. In brief:
 - Do not re-derive the fan-shape bookkeeping on row_{2q} by hand: the row is letter-bounded, Ginsburg–Spanier applies, and the
   incompatibility was already computed exhaustively in `OC/campaign/round1/E_constructive.md` §3 (`reports/r7_nested.md` §5).
 - Do not look for a non-CF witness for the mixed tower inside bounded (a*b)^K slices: `reports/r7_utower.md` §3 rules them out.
+
+### Added by round 8
+
+- **Do not treat "no exponentially ambiguous CFG generates Q" as a step.** By Cor E1 (`reports/r8_amb.md`) it is *equivalent*
+  to "Q is not CF": duplicating a nonterminal makes any grammar for Q exponentially ambiguous. Wich's dichotomy therefore
+  does not split the problem, and step 3 is not half of step 4.
+- **Do not build another operator with a finite type partition.** Theorem B (`reports/r8_tower.md`) and Theorem D
+  (`reports/r8_density.md`) close that family from the coverage and density sides respectively.
+- **Do not reimplement a canonical decomposition with a cut rule that is not shift-invariant.** It breaks (F2), on which
+  every soundness proof in the family rests. The cycle-lemma rule (t is a cut iff S_s > S_t for all s ∈ (t, t+n]) is correct;
+  "cut at the last global minimum" is not, when the letter counts differ.
 
 ## 7. The (D_k) target: proved in round 8, and the round 7 gloss corrected
 
@@ -182,10 +238,25 @@ pumped word's k-windows become periodic and D_k(z_i) stays bounded by |z| + 2k �
 
 **There is now no target on the board weaker than the conjecture itself.** That is the honest position after round 8.
 
-## 8. Where a round 8 should start
+## 8. Where a round 9 should start
 
-The sharpest target is now **Bar4 in its CL5 form**: a mechanism that pins two pumped blocks at two prescribed positions Ω(n) apart.
-Everything else in the CL5 attack is in place — abundant witnesses (Prop S), rigidity on where a hit can sit (Theorem X, Theorem W), and
-proof that nothing combinatorial blocks the route (Theorem C). Candidate mechanisms not yet tried: Ogden's lemma applied twice with
-interleaved mark sets; Bader–Moura with marks on two separated intervals; or a counting argument over the finitely many
-(nonterminal, position-residue) pairs a fixed grammar can use, exploiting that Prop S's witnesses exist for *every* y ∈ 1Σ*0.
+Round 8 closed four routes and opened one. The board after it:
+
+**On the negative side, the sharpest target is unchanged but better fenced.** It is still Bar4 in its CL5 form — pin two
+pumped blocks at prescribed positions Ω(n) apart. Round 8 removed the counting mechanism (`reports/r8_bar4.md`) and
+established what any successful argument must do: **constrain L(G) outside the recombination closure of T**. Every standard
+iteration tool acts inside that closure, so a new kind of constraint is needed, not a sharper version of an old one. The one
+variant the agent left alive: pigeonhole the position tuple's **residue class** rather than the tuple, which would legalise
+cross-length grafts.
+
+**On the positive side there is now a concrete, checkable question**, which is the best use of a round 9:
+
+> **Is BIG = {w : some canonical piece of w is longer than |w|/2} context-free?**
+
+It is sound (proved, and coordinator-verified on every non-primitive word to length 21), it has density ≈ 0.67, and it
+evades both of round 8's barriers because it uses one unbounded comparison rather than a finite type partition. A positive
+answer gives a positive-density CF subset of Q — open since round 4–5. A negative answer closes the last shape of operator
+certificate that rounds 6–8 left standing. Either way the round ends with a decided question, which is rare here.
+
+**Do not** spend a round on: the operator/tower family (Theorems B and D close it); unique-factor or reflection-count
+certificates; the counting attack on Bar4; C_exp plus recombination; or R6 and its sub-slices, which are co-sparse.

@@ -100,8 +100,8 @@ footer .in{max-width:1040px;margin:0 auto}
   <div class="pills">
     <span class="pill">Status: open</span>
     <span class="pill">1 theorem machine-checked in Lean</span>
-    <span class="pill">9 campaigns</span>
-    <span class="pill">894 files</span>
+    <span class="pill">10 campaigns</span>
+    <span class="pill">918 files</span>
     <span class="pill">Nov 7 &ndash; Dec 18, 2026</span>
   </div>
 </div></div>
@@ -244,6 +244,14 @@ Theorem P, and every finite-ambiguity sub-structure on the slices <span class="m
     <p>Six more agents. <strong>Prop S</strong> reframes the CL5 target from cubes to <em>squares</em>: round 6's distance-2 cube picture
        was an artefact of preserving length. The window lemma is closed and sharp. Unique-factor certificates are closed as a negative
        route &mdash; surgery <em>repairs</em> them. One target weaker than the full conjecture is identified.</p></div>
+  <div class="ev big"><div class="when">DEC 18</div>
+    <h4>Infinite ambiguity, round 8 &middot; <code>infinite-ambiguity/round6/reports/r8_*.md</code></h4>
+    <p>Six agents. The round closed more than it opened. <strong>Theorem DK</strong> settles the one target that was thought
+       weaker than the conjecture &mdash; and shows the reasoning that made it attractive was backwards, so nothing weaker
+       remains. <strong>Theorems B and D</strong> converge from the coverage and density sides to close the whole operator
+       family. The counting attack on CL5 fails because the grammar, not the prover, picks the pumping site. One live
+       direction opened: two new sound certificates that evade both barriers, one of which would be a positive-density
+       context-free subset of Q if it turns out to be context-free.</p></div>
 </div>
 </section>
 
@@ -289,6 +297,18 @@ Theorem P, and every finite-ambiguity sub-structure on the slices <span class="m
 <tr><td><strong>Lemma UF-R</strong>: unique-factor certificates survive pumps, interchange swaps and bounded transplants &mdash; surgery restores them</td>
     <td><span class="tag t-pf">proved</span></td>
     <td><code>round6/reports/r7_unifac.md</code></td></tr>
+<tr><td><strong>Theorem DK</strong>: for k = o(n) no <em>infinite</em> context-free L has more than <span class="m">n/2</span> distinct cyclic k-factors in every word. Pumping makes windows periodic, so the count stalls while the length grows</td>
+    <td><span class="tag t-pf">proved</span> <span class="tag t-comp">bound verified tight, 142k trials</span></td>
+    <td><code>round6/reports/r8_dk.md</code></td></tr>
+<tr><td><strong>Theorem B</strong>: no sound operator with a <em>finite</em> type partition is complete &mdash; two distinct factors of one class give <span class="m">f&middot;f&prime;</span>, primitive but of imprimitive type. Depth and refinement only relocate the gap</td>
+    <td><span class="tag t-pf">proved</span> <span class="tag t-comp">204 pairs, 0 failures</span></td>
+    <td><code>round6/reports/r8_tower.md</code></td></tr>
+<tr><td><strong>Theorem D</strong>: the T-operator transports density from scale n to scale <span class="m">&radic;n</span> and never creates it, so every finite tower thins to zero</td>
+    <td><span class="tag t-pf">proved</span></td>
+    <td><code>round6/reports/r8_density.md</code></td></tr>
+<tr><td><strong>Theorem B1</strong>: the slice <span class="m">R&#8326; = (a(ab&#8314;)&#8314;)&#8326;</span> solved exactly &mdash; a word is non-primitive there precisely when its six blocks have period 2 or 3</td>
+    <td><span class="tag t-pf">proved</span> <span class="tag t-comp">all 832,046 words, 0 mismatches</span></td>
+    <td><code>round6/reports/r8_slice.md</code></td></tr>
 </tbody>
 </table></div>
 </section>
@@ -324,6 +344,12 @@ necklace.
 <tr><td><span class="m">Cyc(a &middot; Dyck &middot; b) &sube; Q</span></td>
     <td>Density <span class="m">&asymp; 2&#8319; n^{&minus;1/2}</span></td>
     <td><span class="tag t-pf">proved</span></td></tr>
+<tr><td><strong>ULP</strong> <em>(new, round 8)</em> &mdash; the longest canonical piece is attained exactly once</td>
+    <td>Density &rarr; 1</td>
+    <td><span class="tag t-pf">sound</span> <span class="tag t-open">CF status open</span></td></tr>
+<tr><td><strong>BIG</strong> <em>(new, round 8)</em> &mdash; some canonical piece is longer than <span class="m">n/2</span>. Needs one unbounded comparison, not a finite partition, so it evades Theorems B and D</td>
+    <td>Density &asymp; 0.67, bounded away from 0</td>
+    <td><span class="tag t-pf">sound</span> <span class="tag t-open">CF status open</span></td></tr>
 </tbody>
 </table></div>
 
@@ -389,6 +415,20 @@ failed at 22. Coverage checked by computer to any finite length is evidence, nev
 <li>One-scale and h = 1 two-scale Dickson obstructions fail for every n, 210 included.</li>
 </ul></div>
 
+<div class="card"><h3>Operators and towers <span class="muted" style="font-weight:400;font-size:.8rem">(round 8)</span></h3>
+<ul>
+<li><strong>Finite type partitions cannot be complete.</strong> Any sound operator built on a factorisation scheme with a
+    finite partition misses <span class="m">f&middot;f&prime;</span> whenever two distinct factors share a class: that word
+    is primitive, but its type is a square. Raising the cap or adding depth only moves the gap.</li>
+<li><strong>And they cannot be dense.</strong> The T-operator moves density from scale n down to scale
+    <span class="m">&radic;n</span> rather than creating it, so every finite tower tends to density zero.</li>
+<li>The two together explain the pattern earlier rounds kept hitting: each patch closed every length up to a bound, with
+    fresh misses appearing just above it.</li>
+<li><strong>Forced ambiguity is not a lever.</strong> Wich's criterion gives two pumping trees with an <em>identical</em>
+    interface, so every hybrid has the same yield &mdash; one candidate word, not a family. Separately: ruling out
+    exponentially ambiguous grammars is exactly the full conjecture, not a step toward it.</li>
+</ul></div>
+
 <div class="card"><h3>Near-power witnesses</h3>
 <ul>
 <li>Local surgery on <span class="m">a&middot;u&middot;u</span> needs windows of size <span class="m">&Omega;(n / log n)</span>.</li>
@@ -402,16 +442,24 @@ failed at 22. Coverage checked by computer to any finite length is evidence, nev
 <section id="open">
 <h2>Open targets<small>Ranked by strength. Anything <em>stronger</em> than the conjecture is not a route to it.</small></h2>
 
-<h3>Weaker than the conjecture &mdash; the only one on the board</h3>
+<h3>Nothing weaker than the conjecture remains</h3>
 <div class="card soft">
-<p><strong>The (D<sub>k</sub>) target.</strong> There is no context-free rotation-dense <span class="m">L</span> with
-<span class="m">D_k(w) &gt; n/2</span> for every <span class="m">w &isin; L</span>, where <span class="m">D_k</span> counts the
-k-window starts that witness factor-uniqueness. Such an <span class="m">L</span> would satisfy
-<span class="m">L &sube; Q</span> at every length.</p>
-<p class="muted">Found in round 7. Proving it establishes DENSE-SOUND and closes that route for good; refuting it hands the
-constructive side a rotation-dense context-free subset of Q. Either outcome is progress that does not require settling the
-conjecture first, which is what makes it the best-value target now.
-<span class="tag t-open">open</span></p>
+<p>Round 7 put forward one goal thought to be weaker &mdash; ruling out a context-free rotation-dense language whose words
+are all rich in distinct short factors. Round 8 <strong>proved it</strong>, in three lines of pumping, and in doing so
+showed the reasoning that made it attractive ran the wrong way: proving it yields nothing about the broader statement it
+was supposed to unlock. What it does give is the death of a construction route.</p>
+<p class="muted">So every target now on the board is equal in strength to the conjecture, or stronger. That is the honest
+position, and it is worth stating plainly rather than keeping a comfortable-looking intermediate goal on the list.</p>
+</div>
+
+<h3>The one concrete, decidable question</h3>
+<div class="card soft">
+<p><strong>Is BIG context-free?</strong> BIG is the set of words having a canonical piece longer than half their length. It
+is sound &mdash; verified against every non-primitive word up to length 21 &mdash; it has density about 0.67, and it slips
+past both of round 8's barriers because it asks for one unbounded comparison rather than a bounded type.</p>
+<p class="muted">Yes gives a positive-density context-free subset of Q, open since round 4&ndash;5 and the strongest
+constructive result this repository would hold. No closes the last shape of certificate left standing. Either way a round
+ends with a decided question, which is rare here. <span class="tag t-open">open</span></p>
 </div>
 
 <h3>Equal in strength to the conjecture, or to rung 3</h3>
@@ -461,6 +509,9 @@ twice with interleaved mark sets; Bader&ndash;Moura with marks on two separated 
 <tr><td>&ldquo;<span class="m">c&middot;n</span> &le; minimum CNF size of <span class="m">Q &cap; &Sigma;&#8319;</span>&rdquo;</td><td><span class="tag t-false">false</span></td><td>Prime n admits grammars with <span class="m">O(log n)</span> nonterminals</td></tr>
 <tr><td>Crossing-route Lemma 4</td><td><span class="tag t-false">false as stated</span></td><td>Audit of the round 4&ndash;5 campaign</td></tr>
 <tr><td>The nested certificate shape <span class="m">S &rarr; xSy | M</span></td><td><span class="tag t-false">unsound</span></td><td>It generates exactly the even-length non-palindromes, so it accepts 56 of the 64 squares at n = 12</td></tr>
+<tr><td>&ldquo;Proving the round 7 target establishes the broader density statement&rdquo;</td><td><span class="tag t-false">backwards</span></td><td>The implication runs the other way, so proving it establishes nothing. This one was mine, in the round 7 summary, not the report it summarised</td></tr>
+<tr><td>&ldquo;23&ndash;26 % of position tuples are safe at every length&rdquo;</td><td><span class="tag t-false">not a constant</span></td><td>Independently measured at 18.0 %, 14.3 %, 12.6 % and falling. The conclusion needs only one safe tuple, so it stands</td></tr>
+<tr><td>BIG's density stated as 0.63</td><td><span class="tag t-false">unsettled</span></td><td>Independently measured at 0.67. Only &ldquo;bounded away from zero&rdquo; is used anywhere</td></tr>
 </tbody>
 </table></div>
 
@@ -503,7 +554,7 @@ cyclic minima of the <span class="m">&plusmn;1</span> walk are where operator U 
 </section>
 
 <section id="map">
-<h2>Repo map<small>894 files. Start with the index.</small></h2>
+<h2>Repo map<small>918 files. Start with the index.</small></h2>
 
 <div class="scroll"><table>
 <thead><tr><th>Path</th><th>Question</th><th>Status</th></tr></thead>
@@ -535,7 +586,7 @@ cyclic minima of the <span class="m">&plusmn;1</span> walk are where operator U 
 <footer><div class="in">
   <p><strong>Primitive words and context-free grammars.</strong> The question is open; nothing on this page claims otherwise.
      Generated from <code>RESULTS_INDEX.md</code> and the campaign registries &mdash; if the two disagree, the index and the reports win.</p>
-  <p>Last updated 18 December 2026, after infinite-ambiguity round 7.</p>
+  <p>Last updated 18 December 2026, after infinite-ambiguity round 8.</p>
 </div></footer>
 
 <script>

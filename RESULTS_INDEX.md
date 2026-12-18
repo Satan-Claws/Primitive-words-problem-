@@ -428,4 +428,7 @@ coordinator re-checks `infinite-ambiguity/round6/scripts/coord_*_check.py`.
 | The four standing density caps (Prop P, Thm P_K, k-gram, Prop K) do **not** apply to the T/U family | Correction | Proved | `round6/reports/r8_density.md` |
 | **ULP** (longest canonical piece unique, density → 1) and **BIG** (some piece longer than n/2, density ≈ 0.67) are sound subsets of Q, and evade Theorem B and Theorem D by using an unbounded comparison instead of a finite type partition | Works (partly) | Soundness proved; coordinator-verified on all 2,326 non-primitive words to length 21 | `round6/reports/r8_density.md` |
 | **Is BIG context-free?** If yes, it is a positive-density CF subset of Q | Open | — | `round6/reports/r8_density.md` |
+| **Theorem B1**: for w = z₁⋯z₆ ∈ R6 = (a(ab⁺)⁺)⁶, w ∈ Q ⟺ ¬(z₁=z₄ ∧ z₂=z₅ ∧ z₃=z₆) ∧ ¬(z₁=z₃=z₅ ∧ z₂=z₄=z₆). Engine: the cyclic `aa`-count is exactly 6, so k \| 6 | Theorem | Proved; coordinator-verified on all 832,046 words with \|w\| ≤ 30, 0 mismatches | `round6/reports/r8_slice.md` |
+| R6 as a non-CF witness | Barrier | **Ruled out**: Q ∩ R6 is co-sparse (99.94 % of R6 is primitive), so no iteration lemma bites; bounded sub-slices are two-prime KK, hence CF | `round6/reports/r8_slice.md` |
+| Q ∩ (ab⁺)* proposed as a target weaker than the full problem | Assessment | **Unverified** — §5 lists the near-identical Q ∩ (ab*)⁺ as *equivalent* to the whole problem; check before using | `round6/reports/r8_slice.md` |
 
