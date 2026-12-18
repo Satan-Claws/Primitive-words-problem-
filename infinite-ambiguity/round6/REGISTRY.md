@@ -596,3 +596,19 @@ round's headline.
 **Coordinator corrections this round:** the round 7 (D_k) gloss (mine); the "23–26 % of tuples" figure, which I measure as
 lower and decreasing; BIG's density constant, 0.67 rather than 0.63; and a trap worth repeating — a cut rule that is not
 shift-invariant breaks (F2) and will falsely report ULP as unsound.
+
+---
+
+## Round 9 (18 Dec 2026) — wave table
+
+Six agents. Balance: four negative, two affirmative. Reports `reports/r9_*.md`, scripts `scripts/r9_*`.
+
+| agent | side | target | why now |
+|---|---|---|---|
+| `r9_bigpda` | affirmative | **Is BIG context-free?** Build a PDA or grammar, or a CF subset of BIG of positive density | STOP_REPORT §8. BIG needs one unbounded comparison, the shape a stack handles; a yes gives a positive-density CF subset of Q, open since round 4–5 |
+| `r9_bignocf` | negative | Prove **BIG is not CF**, exploiting that the cut condition is global over the walk while the comparison is local | the pincer that worked on CL5 in round 6; a no closes the last certificate shape rounds 6–8 left standing |
+| `r9_ulp` | both | CF status of **ULP**, and the **coverage** question: which classes does it miss, and can a Theorem-B-style collision argument be pushed to unbounded-comparison certificates? | coverage, not CF-ness, is what converts a certificate into a refutation; Theorem B covers only finite partitions |
+| `r9_residue` | negative | The surviving Bar4 variant: pigeonhole the tuple's **residue class**, legalising **cross-length** grafts | `r8_bar4` §5 names it as the one variant left; round 8's scan was length-by-length, and a fixed grammar works at every length |
+| `r9_ufk` | negative | **Is there a CF rotation-dense L ⊆ UF_k?** The predicate version, which Theorem DK does not kill | `r8_dk` showed UF_k survives the pumping that collapses the count D_k > n/2; the corrected residual of class (ii) |
+| `r9_outside` | negative | Find a mechanism that constrains L(G) **outside** the recombination closure of T — the requirement round 8 proved any CL5 proof must meet | T is not CF, so a CF superset is *forced* to add words; no argument so far has used that slack |
+
