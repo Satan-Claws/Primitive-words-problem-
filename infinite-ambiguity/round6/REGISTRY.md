@@ -493,3 +493,41 @@ cascade problem. So the operator-closure route to an affirmative resolution is c
 
 **Least-trusted (agent's own):** the (F1) free-monoid hypothesis — exact for P⁺ and Exc⁺ (canonicity exhaustive to n = 16),
 unproved for a hypothetical non-free scheme.
+
+### r8_density (done) — the density caps do not apply, a new cap that does, and two sound certificates that evade both
+
+1. **Claim 1** [written proof]. None of the four standing density caps applies to the T/U family: Prop P needs Parikh
+   closure, Theorem P_K needs L ⊆ {gcd(occ_K) = 1}, the k-gram barrier needs L defined by V_k, Prop K needs a DFA on the
+   fold pairs. T_C and U_C fail all four, and T(E′) at density n^{−1/4} already refutes any O(n^{−1/2}) conclusion for the
+   family. So the earlier caps were never the obstruction here.
+2. **Theorem D — the cap that does bite** [written proof]. |T_C(M) ∩ Σⁿ|/2ⁿ = 2 Σ_D P(Δ = D)·ν_{n,D}(Rot M) with ν the
+   induced type law. Since the law of |Δ| concentrates on D ≍ √n, **T transports density from scale n to scale √n and never
+   creates it**; U_C ⊆ {Δ = 0} caps at Θ(n^{−1/2}). Hence **every finite U/T tower has density → 0**, which proves the
+   outline left open in `balanced.md` §5 and re-derives `walk.md`'s n^{−2^{−(k+1)}} in one line.
+   **Exact hypothesis: a fixed finite type alphabet.** This is a barrier, and it dovetails with `r8_tower`'s Theorem B,
+   which closes the same family from the coverage side rather than the density side.
+3. **Claim 3 — the gap is an n-dependent type map** [proof + computational]. Two new sound certificates on the same cut set,
+   neither of them an Op_π for finite π, so neither is touched by Theorem B or Theorem D:
+   - **ULP**: the longest canonical piece is attained exactly once. Density → 1.
+   - **BIG**: some canonical piece is longer than n/2. Density bounded away from 0.
+   Soundness of both is immediate from (F2): w = u^q ⇒ the pieces repeat q ≥ 2 times, so the longest is attained at least
+   twice (killing ULP) and has length ≤ n/q ≤ n/2 (killing BIG). **BIG needs only one unbounded comparison** (one block
+   against the total), so Prop U does not apply, and its **CF status is OPEN** — if BIG is context-free it is a
+   positive-density CF subset of Q, the strongest constructive result the repository would hold. Bounded slices decide
+   nothing: at 3k < 2m+1 and i > k they are shielded off-diagonal, so Ginsburg stratification says nothing either way.
+
+*Coordinator check (independent, `scripts/coord_density_check.py`):*
+- Soundness: **0 hits on all 2,326 non-primitive words of length ≤ 21** for both ULP and BIG (the agent's count of
+  non-primitive words is exact). Confirmed.
+- Densities: ULP 0.969 at n = 50 → 1.000 at n = 1500 (density → 1 confirmed). BIG 0.70 at n = 50, **0.669 at n = 1500**.
+- **Discrepancy, recorded not smoothed.** The agent reports BIG ≈ 0.63, stable to n = 2·10⁵; I measure ≈ 0.67 at n = 1500
+  with a strong parity oscillation at small n. Nothing load-bearing depends on the constant — both agree the density is
+  bounded away from 0 — but **the value 0.63 should not be quoted as settled**.
+- **Methodological warning for anyone reimplementing the decomposition.** A first coordinator implementation cut at the
+  *last global minimum* of the prefix-sum walk. For Δ > 0 that rule is **not shift-invariant**, so it violates (F2) and it
+  falsely reported ULP as unsound on 1,320 non-primitive words. The correct rule is the cycle-lemma one — t is a cut iff
+  S_s > S_t for every s ∈ (t, t+n] — which is shift-invariant; under it F2 holds (0 violations in 1,500 words × q ∈ {2,3})
+  and both certificates are sound. **(F2) is what carries soundness; any cut rule that breaks it breaks the whole family.**
+
+**Least-trusted (agent's own):** reading Cor D1 as a barrier — it bounds each fixed (C, M) term, not an infinite union
+⋃_C T_C(M_C), and not C growing with n.

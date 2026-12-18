@@ -21,6 +21,7 @@ Commands
   mc N S         Monte Carlo densities at length N with S samples
   dist N S       Monte Carlo: distribution of the piece count D and of max_piece/n
   slice M K      the bounded slice  b^m a^{m+1} (baa)^k  of BIG, exponent set
+  closure N      rotation / swap closure of ULP and BIG, exhaustive to n <= N
   transfer N     checks the scale-transfer identity for T_C on exhaustive data
 """
 import sys
@@ -215,8 +216,24 @@ def cmd_transfer(N):
         print("n=%2d  rho_n(D): %s" % (n, " ".join("%d:%.3f" % (d, c / tot) for d, c in tab[:8])))
 
 
+def cmd_closure(N):
+    print("n  rotation-violations  swap-violations   (ULP and BIG together)")
+    for n in range(2, N + 1):
+        rot = swp = 0
+        for w in words(n):
+            for P in (ULP, BIG):
+                if P(w) != P(tuple(1 - c for c in w)):
+                    swp += 1
+                if P(w) != P(w[1:] + w[:1]):
+                    rot += 1
+        print("%2d  %10d %16d" % (n, rot, swp))
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
+    if c == "closure":
+        cmd_closure(int(sys.argv[2]))
+        sys.exit(0)
     if c == "sound":
         cmd_sound(int(sys.argv[2]))
     elif c == "dens":

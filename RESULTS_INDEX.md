@@ -424,4 +424,8 @@ coordinator re-checks `infinite-ambiguity/round6/scripts/coord_*_check.py`.
 | **Cor E1**: "no exponentially ambiguous CFG generates Q" ⟺ "Q is not CF". **Cor E2**: Wich's dichotomy does not split the problem | Barrier | Proved; coordinator-verified | `round6/reports/r8_amb.md` |
 | **Counterexample X**: a cycle-free, exponentially ambiguous G with L(G) ⊆ Q whose whole recombination closure is primitive | Barrier | Proved; coordinator-verified | `round6/reports/r8_amb.md` |
 | Wich C_exp + recombination as a route to a non-primitive word | Barrier | **Route closed** (Lemma Y: identical interface ⇒ one yield) | `round6/reports/r8_amb.md` |
+| **Theorem D**: T transports density from scale n to scale √n and never creates it, so every finite U/T tower has density → 0. Hypothesis: a fixed finite type alphabet | Barrier | Proved | `round6/reports/r8_density.md` |
+| The four standing density caps (Prop P, Thm P_K, k-gram, Prop K) do **not** apply to the T/U family | Correction | Proved | `round6/reports/r8_density.md` |
+| **ULP** (longest canonical piece unique, density → 1) and **BIG** (some piece longer than n/2, density ≈ 0.67) are sound subsets of Q, and evade Theorem B and Theorem D by using an unbounded comparison instead of a finite type partition | Works (partly) | Soundness proved; coordinator-verified on all 2,326 non-primitive words to length 21 | `round6/reports/r8_density.md` |
+| **Is BIG context-free?** If yes, it is a positive-density CF subset of Q | Open | — | `round6/reports/r8_density.md` |
 
