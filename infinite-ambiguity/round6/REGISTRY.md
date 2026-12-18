@@ -330,3 +330,19 @@ New mechanism: a **counting** criterion for factor-uniqueness, replacing ET's ex
    **robustness of an unanchored predicate**, exactly as `STOP_REPORT.md` §3 says.
 5. **Least-trusted (agent's own):** the 0.65 cap assumes any ET-style spine must come from a fragility test — an assessment, not a
    theorem. Every "written proof" item above is independent of it.
+
+---
+
+## Round 8 (18 Dec 2026) — wave table
+
+Six agents. Balance: four negative, two affirmative. Reports `reports/r8_*.md`, scripts `scripts/r8_*`.
+
+| agent | side | target | why now |
+|---|---|---|---|
+| `r8_bar4` | negative | **Bar4 in CL5 form**: pin two pumped blocks at prescribed positions Ω(n) apart, via a counting pigeonhole over (nonterminal, position-class) pairs | STOP_REPORT §8. Prop S gives 2^{n/2−1} witness demands per length against O(k) position classes; the gap has never been pushed |
+| `r8_dk` | both | **The (D_k) target** (STOP_REPORT §7): prove, or refute by construction | the only target on the board strictly weaker than "Q not CF" |
+| `r8_tower` | affirmative | CF status of the mixed U/T tower; and whether U + T-closure meets every primitive conjugacy class | `r7_utower.md` left it undecided; the cascade objection is about one construction style, not the language |
+| `r8_slice` | negative | h ≥ 2 two-scale obstruction at 210/2310, or an **unbounded** regular R with coprime root exponents interacting | Theorem C_slice closed h = 1; the standing assessment says a non-CF slice must be unbounded or have ω ≥ 4 |
+| `r8_amb` | negative | **Use the forced ambiguity**: Wich C_exp (two pumping trees, same interface) + recombination ⟹ some hybrid is non-primitive | listed as a first-wave target in the task statement; untouched in rounds 6–7 |
+| `r8_density` | affirmative | Is there a **positive-density** CF L ⊆ Q? Barriers first (Prop P, Thm P_K, k-gram, Prop K), then build into any surviving gap | open since round 4–5; newly attackable because operator U covers the balanced case that capped earlier constructions |
+
