@@ -1,0 +1,332 @@
+# Round 6 registry: is Q context-free?
+
+Started 2026-12-17 08:05 UTC. Task: `infiniteambiguityprompt.md`. Reports: `reports/`, scripts: `scripts/`.
+Prefixes: `R4/` = `../claude_round4-5_2026-11-18/`, `R2/` = `../../polynomial-ambiguity/round2/reports/`.
+
+**Inputs from the polynomial campaign that survive at any ambiguity:** Theorem ET (`R2/r20_dense.md` §2, audited), Lemma FR (`R2/r17_gword.md`),
+Prop NR (`R2/r17_bridge.md` §1). T8_unamb and T8_poly do not cover exponential ambiguity, so they are background only.
+Theorem NG (`R2/r20_region.md` §3, given (PR), numerical) is used only as a filter: a forcing step should use L(G) ∩ powers = ∅.
+
+## Wave 1
+| Task | Side | Mechanism (one line) | Report | Status |
+|---|---|---|---|---|
+| A cl5prove | negative | CL5 with short-run witnesses and spine pairs (V/U split as in ET), not marks | `reports/cl5prove.md` | **done: CL5 not proved; Prop D, Thm W** |
+| B cl5refute | affirmative | CF superset of T avoiding odd powers, via bounded grammar/SAT search and fold certificates | `reports/cl5refute.md` | **done: CL5 not refuted; reflection class closed** |
+| C core | negative | completeness on balanced gcd ≥ 2 words plus power exclusion, any ambiguity | `reports/core.md` | **done: EQ-2q open; two beliefs corrected** |
+| D slice | negative | two-scale (flag) obstruction, or three-prime unbounded slices | `reports/slice.md` | **done: no non-CF slice; h = 1 two-scale route closed** |
+| E partner | negative | partner principle of ET extended beyond extremal runs | `reports/partner.md` | **done: route closed** |
+| F balanced | affirmative | CF certificate for balanced words; the 𝒰 misses at 26 and 28 | `reports/balanced.md` | **done: new operator U; misses at 26, 28 closed** |
+
+## Results
+
+### E partner (done, wave 1) — the ET extension route is CLOSED
+1. **Aim:** extend Theorem ET (one partner per pumped quantity) to constrain every CF L ⊆ Q at any ambiguity.
+2. **Proved:**
+   - **Lemma A** [written proof; exhaustive n ≤ 18]. For n = 6r, if d(w, square) ≤ d₁ and d(w, cube) ≤ d₂ then w agrees with an
+     r-periodic word off ≤ d₁ + 2d₂ classes mod r, so d(w, u⁶) ≤ 3(d₁ + 2d₂). Fine–Wilf graph with steps 3r, 2r; each class is a
+     connected 6-vertex graph. Generalises to p, q with n/p + n/q ≤ n.
+     *Coordinator check (independent, bitmask brute force, `scripts/coord_lemmaA_check.py`): for d₁ = d₂ = 1 and n = 6, 12, 18, 24, 30,
+     every one of the 12/48/144/384/960 words at distance exactly 1 from a square and from a cube is at distance 1 from a 6th power
+     (0 exceptions). Confirms the stated d₁ = d₂ = 1 case.*
+   - **Lemma C (window lemma)** [proof for per(x) = per(y) and for q − p ≥ |I|; exhaustive n ≤ 16]. Two distinct non-primitive words of
+     equal length differing only inside one interval I have |I| ≥ min period. Sharpens Lemma W of `R4/reports/f2.md`.
+   - **Prop D.** ET needs a *fragile* ambient predicate (one short surgery leaves it); Q is robust, so ET's Claim 1 reverses.
+   - UniqMax ⊆ LeadMax_a, so ET already covers it.
+3. **Why the route is closed:** "close to two exponents at once" is a *subfamily* of J = {a·u·u} [computational, n ≤ 43: every primitive
+   member of the n = 6r+1 insertion version is a 1-insertion into u⁶, or one of 2n insertions into (ab)^{3r}/(ba)^{3r}]. So the target
+   statement is **strictly stronger than CL4**, not weaker, and short-window surgery against Q is impossible by Lemma C.
+4. **Least-trusted step (agent's own):** Lemma C in the band 0 < q − p < |I| (computational only).
+5. **Not done:** UMR_cyc, unique-factor certificates (still open from `R2/r20_dense.md`).
+
+### F balanced (done, wave 1) — operator U, the Δ = 0 counterpart of the T-operator
+1. **Aim:** a sound CF certificate for balanced primitive words; close the 𝒰 misses at n = 26, 28.
+2. **Proved:**
+   - **Operator U** [written proof: sound and CF]. Cut a balanced cyclic word at the positions where its walk attains the cyclic
+     minimum. The pieces are excursions a·Dyck·b, the factorisation is unique and canonical, and the number of pieces r ≥ 1 always,
+     whereas walk.md's T needs Δ ≠ 0. With τ_C(s) = Exc_s for s < C and τ_C(C) = Exc_{≥C}, put U_C(M) = Cyc(τ_C(M)).
+     Then M CF, M ⊆ Q_C ⟹ U_C(M) CF and ⊆ Q. Proof: w = x^p ⟹ Δ(x) = 0 ⟹ the walk is d-periodic ⟹ x is Dyck ⟹ E_{j+s} = E_j ⟹ the
+     type word is a p-th power. **Independent of walk.md Lemmas 2–3**. The same argument
+     refines T to a size-typed T_C.
+   - **Count** [written proof; checked m ≤ 7]: #{w ∈ Σ^{2m} : Δ = 0 with r cyclic minima} = (2m/(2m−r))·C(2m−r, m).
+     In particular Cyc(a·Dyck·b) ⊆ Q is CF with density ≍ 2ⁿn^{−1/2}, i.e. half the balanced slice; U_8 covers 0.93–0.98 of it.
+     *Coordinator check (independent, `scripts/coord_U_check.py`): the identity matches the exact r-profile for every m ≤ 8, and every
+     balanced word with r = 1 is primitive for all n ≤ 18 (25,740 words at n = 18, 0 non-primitive). Both claims confirmed.*
+3. **Computational:** soundness exhaustive to n = 24 (T_8, U_8 to 20). A mixed depth-2 T/U tower over BASE has **0 misses at
+   n = 26, 27, 28, 29**, closing builder3's 2 + 60 balanced misses; at n = 30 it misses 30 necklaces, none balanced
+   (|Δ| ∈ {2, 6}, level-1 type word `bb`), all of them closed by T_8. The pattern of `R4/reports/builder3.md` §3 therefore continues:
+   each patch closes every length up to some bound and new misses appear just above it, changing type.
+4. **Already known, not new** (flagged by the coordinator): §3 of the report, "a CF L ⊆ Q meeting every primitive conjugacy class ⟺ Q is
+   CF", is prompt §4.4 / §5.3, proved in `OC/campaign/round1/E_constructive.md` Lemma 0. The useful refinement is its corollary: for a
+   **rotation-closed** L (all families here are), covering every class at length n forces L_n = Q_n exactly, so positive density is
+   neither necessary nor sufficient for coverage.
+5. **Least-trusted (agent's own):** the §5 "loop, not convergence" assessment, and MT_k density → 0, which rests on outlines in
+   `R4/reports/walk.md` §3 and `R4/reports/builder2.md`.
+6. **Status:** no resolution. The construction side still has no CF subset of Q covering every class at all lengths.
+
+### A cl5prove (done, wave 1) — CL5 NOT proved; the ET spine mechanism does not transfer
+1. **Proved:**
+   - **Prop D (repair distance)** [written proof; exhaustive n ≤ 32]. dist(T ∩ Σⁿ, NonPrim ∩ ODD ∩ Σⁿ) = q_min(n) − 1, where q_min is the
+     least odd q ≥ 3 with q | n and n/q even (none iff n = 2^k). For 6 | n the distance is 2 and the nearest non-primitive words are
+     **exactly** the cubes (1α0α)³ with |α| = n/6 − 1, at distance 2 from 1(α0α1α)0(α0α1α); the two flips sit at 2n/3 and 5n/6, both in
+     the second copy, n/6 apart, and preserve letter counts. So R1 (restricting to ODD) is precisely what removes the distance-1 squares.
+     *Coordinator check (independent, `scripts/coord_cl5_check.py`): the distance equals q_min − 1 for every even n ≤ 24; at n = 8, 16
+     the target set is empty as predicted; for n = 6, 12, 18, 24 the witness set is exactly {(1α0α)³}. Confirmed.*
+   - **Theorem W (window rigidity)** [written proof; exhaustive n ≤ 28]. Every length-preserving graft at one nonterminal — equally the
+     interchange lemma and the linear-grammar rectangle — is a single-window transplant P = w₁|_{Iᶜ} ⊕ w₂|_I of two T-words. If P = v^q is
+     non-primitive then q is odd ≥ 3, n/q is even, and with e = n/(2q) the set B = {r < 2q : re ∈ I} splits every pair {r, r+q}, r ≠ 0.
+     Hence |B| ∈ {q−1, q, q+1}, **| |I| − n/2 | < n/q ≤ n/3**, and the endpoints are pinned to eZ.
+   - **Cor W1:** for n = 2^k no mixing of two T-words is ever non-primitive. *Coordinator check: exhaustive over all pairs and all windows
+     at n = 8 and n = 16 — 0 non-primitive transplants. Confirmed.*
+2. **CORRECTION (coordinator, `scripts/coord_w2_check.py`).** **Cor W2 as stated is FALSE.** It claims a window length outside
+   (n/6, 2n/3) can never produce a power; the correct band from Theorem W's own inequality | |I| − n/2 | < n/q with q ≥ 3 is
+   **(n/6, 5n/6)**. Counterexamples at the endpoint |I| = 2n/3, found exhaustively:
+   - n = 12: w₁ = 101000001000, w₂ = 100010000010, I = [0, 8) ⇒ P = 100010001000 = (1000)³ (4 such pairs).
+   - n = 18: w₁ = 100100000000100000, w₂ = 100000100000000100, I = [0, 12) ⇒ P = (100000)³ (16 such pairs).
+   With the band (n/6, 5n/6) there are **0 violations** at n = 12 and n = 18. Theorem W itself and Cor W1 are unaffected; only the
+   corollary's arithmetic was wrong. Observed window lengths: 3–8 at n = 12, 4–12 at n = 18.
+3. **Exact gap:** ET's Claim 1 (short pieces) needs a *fragile* local certificate. Under T ⊆ L ⊆ Q, replacing a subtree yields an
+   arbitrary word of L, so the spine carries no piece-length bound and the disjoint-V pairs never appear. T has a single defect pair
+   {0, m}: the one-partner class listed OPEN in `R2/r20_dense.md` §3. Density side: T-words within distance 2 of a power are a
+   2^{−n/3+o(n)} fraction, so no 1/poly-density pigeonhole (interchange, rectangles) reaches them.
+4. **Untouched:** Theorem W covers only *length-preserving* surgery. Length-changing pumping (q need not divide n) is where spine pairs
+   could still bite — the agent's own least-trusted point.
+
+### B cl5refute (done, wave 1) — CL5 NOT refuted; the reflection-count construction class is CLOSED
+Notation: n = 2m, axis c ∈ Z_n, M_c(w) = {j : w_j ≠ w_{c−j}}, t_c = |M_c|/2 (fold mismatch count, visible to a linear grammar).
+1. **Proved:**
+   - **Lemma D** [written proof; brute force n ≤ 18]. w = v^q ⇒ q | |M_c| for **every** axis, since M_c is a union of residue classes
+     mod |v|. This is the reflection analogue of R2 (`R4/reports/cl5neg.md`), which only had factor counts. Hence
+     C** = {w ∈ ODD : for every odd prime p | m there is an axis c with p ∤ t_c} contains no non-primitive word.
+     *Coordinator check (independent, `scripts/coord_refute_check.py`): 0 violations over all (word, exponent) pairs for every even
+     n ≤ 16. Confirmed.*
+   - **Theorem C** [written proof, every length]. T ⊆ C**. With E = Σ(−1)^{w_j}x^j ∈ F_p[Z_n]: for w = 1y0y, E = (1+x^m)F + 2x^m, so
+     E² = 2(1+x^m)(F² + 2F) + 4; if E² = 0 then multiplying by 1 − x^m gives 4 = 4x^m, false. Since |M_c| = (n − A_c)/2 with A = E²,
+     some axis has p ∤ t_c. **So no combinatorial obstruction blocks a refutation of CL5 by this route** — the barrier is purely that
+     the test is not context-free.
+     *Coordinator check: 0 failures over all T-words for every n ≤ 22 with m having an odd prime factor. Confirmed.*
+   - **Theorem F** [written proof]. Any "∃ anchor: q-homogeneous statistics mod M + bounded windows at anchor and antipode" class
+     (covering |M_c|, ρ_t, #_δ) is closed under w ↦ w^{2M+1}. Extends `R4/reports/cl1.md` Theorem 9 from windows to folds.
+   - **Prop NS** [written proof]. {(a, b) : gcd(a, b) ∈ 2^ℕ} is not semilinear (intersect with b = a/2), so by Parikh the count test is
+     not CF. This kills the hope named in `R4/reports/cl1.md`: a CF test of gcd(s, K) = 1 for unbounded reflection count.
+2. **Least trusted (agent's own):** the single-axis coverage claim ∃c : gcd(m, t_c) ∈ 2^ℕ (computational only; exhaustive |y| ≤ 16,
+   random to n = 2310).
+3. **Still open:** non-Parikh regular conditions on one fold.
+
+### D slice (done, wave 1) — no non-CF slice; the h = 1 two-scale obstruction fails for every n, 210 included
+1. **Choice of mechanism** [assessment]: bounded Q ∩ (ab*)ⁿ with Ginsburg, not the unbounded (a(ab⁺)⁺)^30. Reasons given: Ginsburg is an
+   exact criterion so a non-CF proof is reachable, whereas unbounded slices admit only pumping, which `context-free/reports/finiteindex.md` §0
+   kills for Q; and the commutative certificate of `R4/reports/r6.md` on (a(ab⁺)⁺)^30 **is** Q ∩ (ab*)^30, so the three-prime route needs
+   Q ∩ (ab*)^210 anyway and is circular.
+2. **Proved:**
+   - **Lemmas S1–S3** [written proof]. A_n := (Σ_p V_{n/p})^⊥ = {f : spec(f) ⊆ {k : gcd(k, n) = 1}}, of dimension φ(n). If f ∈ A_n,
+     f ⊥ span(P₂) and f(δ) ≠ 0, then δ ∉ span(P₂) + V_{n/p} for **all** p simultaneously. The non-negative 2-sparse vectors of ker f are the
+     chords {i, j} with f_i f_j < 0, namely c_ij = |f_j|e_i + |f_i|e_j; in the basis ê_i = e_i/|f_i| these are signless incidence vectors of a
+     bipartite graph, so the rank is n − #components. Stratified ⇔ non-crossing, and linear ⇔ cyclically non-crossing.
+     *Coordinator check (independent exact rank over a prime field, `scripts/coord_slice_check.py`): dim(Σ_p V_{n/p})^⊥ = φ(n) for
+     n = 6, 10, 12, 15, 30, 42 and **210** (rank 162, n − rank = 48 = φ(210)). Confirmed.*
+   - **Theorem C** [written proof; hypothesis computationally verified]. For every n (210 included), with h = 1, any g ∈ Z_{>0}ⁿ and any δ with
+     proj_{A_n}(δ) ∉ Q·proj_{A_n}(g): the cycle lemma plus LIFO bracket matching of f builds a stratified P with 1 ∈ relint cone(P),
+     g ∈ span(P) = ker f and δ ∉ span(P) + V_{n/p} for all p. Verified exactly for n = 6, 10, 12, 15, 30, 42, 210.
+3. **Consequence:** any two-scale obstruction with h = 1 needs δ ∈ W_n + Qg, which requires ω(n) separate functionals and a
+   corank-ω(n) non-crossing chord family. That is exactly why ω(n) ≤ 3 is CF and n = 210 is open. Together with `R4/reports/kk.md`
+   Theorem A (one-scale), **both the one-scale and the h = 1 two-scale Dickson routes are now closed for every n.**
+4. **Gaps:** (i) soundness of the two-scale criterion itself — integral, sign-controlled compensation at the second scale — **the agent's
+   own least-trusted step**; (ii) the case δ ∈ W_n; (iii) h ≠ 1; (iv) bridging positivity when φ(n) is small.
+
+### C core (done, wave 1) — EQ-2q survives without the ambiguity hypothesis; two earlier beliefs corrected
+*Filing note (coordinator): this agent wrote its report over `reports/slice.md`, the other agent's file. The slice report was
+recovered from the task transcript and restored; this report is now `reports/core.md`. Both are intact.*
+1. **Proved:**
+   - **Claim 1** [written proof]. On row_{2q} (#a = 2q, q an odd prime): w ∈ Q ⟺ w is not a square **and** the cyclic gap vector γ(w)
+     is not cyclically 2-periodic. This is Lemma S of `R2/r11_eq2q.md` with the D-counter removed. Odd lengths and q = 2 split off as
+     regular pieces.
+     *Coordinator check (independent, `scripts/coord_core_check.py`): the equivalence holds for every word with #a = 6 at lengths 7–16
+     and #a = 10 at lengths 11–20, with no mismatches. Confirmed.*
+   - **Lemma M (mirror-sync)** [written proof + computational]. In the only CF shape considered for a non-square certificate
+     (S → AB with two mirror fans about j and j+m, w_j ≠ w_{j+m}) the fan compares gaps at **even** index distance: writing L_k, R_k for
+     the times of the k-th a left and right of the centre and o_k = L_k − R_k, a 2-periodic γ forces o_k constant (centre b), or
+     o_even = 0 with o_odd constant (centre a). Signs and vanishing of o_k are finite-state for imbalance ≤ C, so the coPow₂ grammar can
+     be annotated.
+   - **Claim 3** [written proof + computational]. This yields an explicit CFL L_C of **unbounded ambiguity** with
+     L_C ∩ row_{2q} ⊆ Q for every odd prime q: it excludes the coprime exponents 2 and q in one derivation, **uniformly in q**
+     (mismatch kills exponent 2, mirror-sync kills exponent q). 0 soundness violations in ≈520,000 words (#a ∈ {6, 10}, |w| ≤ 20).
+2. **Exact gap** [computational]: completeness fails and saturates in C. At #a = 6, |w| = 20, 10,947 of 38,640 primitive words are
+   uncovered, and C = 4 already behaves like C = ∞. The cause is geometric — the fan radii j−1 and m−j are too short for two paired
+   a-events — not the wrap gap (290 of 307 survivors at (6,12) have an internal 2-defect).
+3. **Two corrections to earlier beliefs** (both matter for later rounds):
+   - The "arches must cross" belief of `R2/r10_2q.md` §3 and `R2/r11_eq2q.md` §4 is **false in general**.
+   - The gcd-barrier heuristic behind R6 = (a(ab⁺)⁺)^6 is **weakened** [assessment]: the cube test is also an even-distance comparison, so
+     coprime exponents interacting is not by itself an obstruction to CF-ness. Also B = {#a = #b} has gcd E ≥ 2 at every length 2p^k, so
+     "balanced" alone does **not** secure coprime interaction at every length; B = {#a = #b} ∩ {6 | |w|} does, but prompt §5(2) and §5(6)
+     do not compose (σ: x ↦ ab, y ↦ aabb does not control |σ(u)| mod 6).
+4. **No progress** on recombination across lengths: completeness supplies w₁, w₂ and power exclusion forces the recombinant primitive, but
+   nothing pins the shared nonterminal to a designated factor — the same failure as `R2/r11_eq2q.md` §3 P2.
+5. **Least-trusted step (agent's own):** that every CF non-square certificate is two *adjacent* mirror fans. The position constraint only
+   needs |β| + |γ| = |α| + |δ|, which also allows the nested shape (α ↔ δ, β ↔ γ); that shape is unchecked and may cover part of the residue.
+6. **Consequence for the route:** EQ-2q stays OPEN, and since ¬EQ-2q ⇒ Q not CF, it is not an easier sub-lemma; the row-2q route should not
+   be pursued as if it were.
+
+## Wave 1 synthesis (coordinator)
+Six agents, all reported; every quantitative claim re-checked independently (`scripts/coord_*.py`). **No resolution of either direction.**
+1. **One construction advanced:** operator U (F), the Δ = 0 counterpart of the T-operator, sound and CF for every length and free of
+   `walk.md`'s audit caveats. It closed the standing misses at n = 26 and 28; new misses appear at n = 30, continuing the documented pattern.
+2. **Three routes closed with reasons, not fatigue:** ET beyond extremal runs (E, because Q is surgery-robust); the h = 1 two-scale Dickson
+   obstruction for every n including 210 (D); and reflection-count constructions for CL5 (B, non-semilinear ⇒ not CF).
+3. **CL5 pincer result.** The two sides met: a sound certificate covering T **does** exist (Theorem C, every length), so there is no
+   combinatorial obstruction to refuting CL5; the whole obstruction is that such tests are not context-free. Meanwhile every
+   length-preserving surgery on T is pinned by Theorem W. The surviving opening is **length-changing** pumping.
+4. **Corrections made:** Cor W2's band (coordinator, with counterexamples); "arches must cross" (C); the gcd heuristic for balanced words (C);
+   and one already-known result reported as new (F §3).
+5. **Convergence.** Four independent mechanisms stalled at the same wall: a context-free derivation gives one pumped quantity **one** partner,
+   while certifying primitivity against two coprime exponents needs either two separated partners or a non-semilinear count.
+
+## Round 7 (started 10:43 UTC). Reports `reports/r7_*.md`, scripts `scripts/r7_*`.
+| Task | Side | Mechanism | Report | Status |
+|---|---|---|---|---|
+| r7_pump | negative | length-changing pumping on T (the Gap Lemma of `STOP_REPORT.md` §2) | `reports/r7_pump.md` | **done: not proved; target reframed to the square** |
+| r7_nested | both | nested vs adjacent mirror-fan certificate shapes on row_{2q} | `reports/r7_nested.md` | **done: nested adds nothing; core's diagnosis corrected** |
+| r7_utower | affirmative | is the unbounded mixed U/T tower CF? | `reports/r7_utower.md` | **done: undecided; route (b) instrument closed** |
+| r7_window | negative | close Lemma C's unproved band; two-window and unequal-length versions | `reports/r7_window.md` | **done: Lemma C closed and sharpened** |
+| r7_unifac | both | unique-factor certificates and UMR_cyc, at any ambiguity | `reports/r7_unifac.md` | **done: ET cannot be extended; seam not essential** |
+| r7_auditU | verification | adversarial audit of operator U | `reports/r7_auditU.md` | **done: SURVIVES** |
+
+### r7_auditU (done) — operator U SURVIVES; no fatal flaw
+1. **Decodability, soundness, CF closure, independence, computation: all CONFIRMED.** Key points re-derived rather than re-read: the cut
+   set is non-empty and rotation-equivariant for every balanced word, every minimum-rotation is Dyck, and type words from different
+   starting points are rotations of one another, so "primitive type word" is start-independent (exhaustive n ≤ 18; literal
+   substitute-then-rotate matched the decoding test in 168 comparisons). The load-bearing step r = p·s is correct; p = |w| cannot occur
+   since Δ(x) = 0 forces |x| even; r = 1 forces p = 1.
+2. **Soundness evidence strengthened well beyond the original.** All **2,102,814 non-primitive words of length ≤ 40** (252,300 of them
+   balanced), decoded at *every* minimum rotation with caps C ∈ {2, 3, 4, 8, ∞}: **0 primitive type words**, so even the uncapped U_C is
+   sound. The original report checked n ≤ 24.
+3. **Imprecision to fix (not fatal).** The tower definition MT_{k+1} = … ∪ ⋃_C U_C(…) leaves C unbounded while the proof says "finite
+   union". Over all C it degenerates into the uncapped-type test (an equal-length comparison of two excursions) whose CF status is
+   **unestablished**. It must be written C ≤ C_max; the code already fixes C = 8.
+4. **Correction to my own synthesis (coordinator).** I wrote that U "does not inherit the audit caveats" of `walk.md` Lemmas 2–3.
+   `R4/reports/audit5.md` in fact CONFIRMED Lemmas 1–3; its gaps were in the **density** claims. What U avoids is the T^k density
+   outline. Corrected in `STOP_REPORT.md` §1(a) and in `RESULTS_INDEX.md` §13.
+5. **Data error in `reports/balanced.md` §4** (does not affect any U claim): the "builder3 𝒰 misses" column is mixed. 2 and 60 are the
+   𝒰 = ALL ∪ T(BASE) ∪ T²(BASE) figures, but 162 at n = 30 is the ALL column; **𝒰 misses 140 at n = 30**.
+6. **Coverage reconfirmed independently:** 0/0/0/0/**30** misses at n = 26, 27, 28, 29, 30. The 30 residual words at n = 30 are all
+   primitive, none balanced (Δ = ±2 fourteen times each, ±6 twice), with binary type word `bb` in 28 of them; T_C closes 0 of 30 at
+   C = 2, 20 at C = 4, and all 30 at C = 6 and 8. The count formula is exact for all m ≤ 9 and sums to C(2m, m).
+7. **Caveats to carry forward if U is built on:** (a) bound the ⋃_C; (b) U's *soundness* is independent, but every *coverage* number still
+   depends on `walk.md` Lemma 3 and builder3's BASE; (c) U lives inside a density-n^{−1/2} slice, so by the report's own Theorem R it
+   cannot serve as an intermediate milestone toward positive density.
+
+### r7_window (done) — Lemma C closed by a single clean argument, sharpened, and two strengthenings refuted
+1. **C3 (master lemma)** [written proof]. For non-primitive x, y with |x| = n, |y| = m, minimal periods p | n, q | m and g = gcd(p, q):
+   lcp + lcs ≤ p + q − g − 1, unless x = u^i and y = u^j for a single primitive u. Proof: pass to the bi-infinite extensions; since p | n
+   and q | m, the common *suffix* becomes a common prefix at negative positions, so lcp + lcs is **one** Fine–Wilf interval. This removes
+   the old case split entirely, including the band 0 < q − p < |I| that round 6 flagged as its least-trusted step. **Lemma C of
+   `reports/partner.md` and Lemma W of `R4/reports/f2.md` are both safe** — no counterexample to either.
+2. **C+ (equal lengths, one window)** [written proof; exhaustive n ≤ 36]. |I| ≥ n − (p + q − g) + 1 ≥ **n/3 + 1**, replacing Lemma C's
+   weaker |I| ≥ min period. Sharp: x = (10^{2k−1})³, y = (10^{3k−1})², n = 6k, |I| = n/3 + 1.
+   *Coordinator check (independent, `scripts/coord_window_check.py`): over **all** pairs of distinct non-primitive words of equal length,
+   n ≤ 20, there are 0 per-pair violations and the global minimum window equals n − M(n) + 1 exactly at every n, where
+   M(n) = max_{p,q | n, proper}(p + q − g). Confirmed.*
+   *Clarification (coordinator): "max = 2n/3, only at {n/2, n/3}" holds when **6 | n** (checked n = 6…60). For other n the maximum is
+   strictly smaller — e.g. M(20) = 12 < 13.3, M(16) = 8 — which only makes the bound |I| ≥ n/3 + 1 safer. The stated bound is unaffected.*
+3. **Strengthening 1 (two windows): FALSE** [counterexample]. x = 0ⁿ and y = (0^{n/2−1}1)² are both non-primitive and differ in exactly
+   **2** positions, for every even n (coordinator-verified at n = 8, 12, 16, 20). Replacement, proved: every cyclic agreement gap is
+   ≤ p + q − g − 1 ≤ 2n/3 − 1, so the inner gap d satisfies n/3 + 1 − s ≤ d ≤ 2n/3 − 1.
+4. **Strengthening 2 (different lengths): FALSE** as a window bound — (a^k b)² → (a^{k+1}b)² has windows 1 and 3 and meets C3 with
+   equality. Surviving content [proved]: a transplant using o(n) windows forces a **square** unless both words are powers of one
+   primitive word. Pumping form: if x₁ = αvβyγ and x₂ = αv²βy²γ are both non-primitive and |α| + |γ| > 2|β|, then one of them is a square.
+5. **Least-trusted (agent's own):** not the mathematics of C3/C+/C2, but the *applicability* of Corollary P — it needs both words
+   non-primitive, whereas CL4/CL5 need primitive → power, which is Theorem W territory.
+
+### r7_utower (done) — the unbounded mixed tower stays undecided; the one concrete non-CF instrument is closed
+1. **Prop 1** [written proof; exhaustive n ≤ 18]. With Φ(w) = Φ_T or Φ_U chosen by the sign of Δ, Φ is total, deterministic and
+   length-decreasing off unary words, and N = {w : the Φ-orbit reaches a single letter} = {w : every Φ^t(w) is primitive}. Failure has
+   exactly one cause: the orbit meets a proper power. **This is what operator U buys** — before U the map stalled on every balanced word.
+2. **Lemma S** [written proof; exhaustive K ≤ 7]. In R_K = (a*b)^K with gap vector g: min(g) ≥ 2 ⇒ Φ(gapword(g)) = gapword(g − 2·1_K).
+   So on R_K the tower is K counters decremented together, of depth ⌊min g / 2⌋ — **linear, not log log n** — and membership depends only
+   on g − min(g)·1 and min(g) mod 2. For K = 3 the exact rule is: miss ⟺ (min odd ∧ e₁ = e₂) ∨ (min even ∧ e₁ = e₂ + 1).
+3. **Negative result on route (b)** [computational, exhaustive within boxes]. No Bar-Hillel pumping witness exists in R_3, R_4 or R_5: a
+   strictly dominant last gap is always safe (Claim E). The miss set is built from **equalities** between gaps, which no regular language
+   can force, so bounded (a*b)^K slices cannot witness non-CF-ness of the tower.
+4. **Cascade objection made precise** [written proof, explicit hypotheses]. Lemma C_casc: no PDA whose stack is a *level-segmented*
+   encoding f_D(δ_D)⋯f_1(δ_1) of the level profile survives a cascade of length j > |Q|; after popping the j empty segments only log|Q|
+   bits about j remain. This makes `R4/reports/builder3.md` §4's intuition a theorem **about that construction style**, not a
+   language-level barrier — so it does not show the tower is non-CF.
+5. **Least-trusted (agent's own):** Claim E and the pumping search are computational, in modest boxes.
+   *Coordinator note: I did not independently re-derive Lemma S or Claim E; both are computational and rest on the agent's own
+   implementation of Φ. Treat them as [computational] until re-run from a second implementation.*
+
+### r7_pump (done) — the Gap Lemma is neither proved nor refuted, but the target is now the SQUARE, not the cube
+1. **Prop S** [written proof; exhaustive n ≤ 24]. For every y ∈ 1Σ*0, the word w = 1y0y ∈ T with β = w_{h+1} (the first letter of the
+   second copy of y) and δ = w_{n−1} (its last letter) satisfies
+   > αβ²γδ²ε = (1y0)²  —  a **square**, reached by inserting just two letters.
+   *Coordinator check (independent, `scripts/coord_props_check.py`): all 8,191 such y of length 2–14, 0 failures; e.g. w = 1101001010
+   pumps to 110100110100 = (110100)². Confirmed.*
+   **Consequence.** Round 6's picture — "q odd ≥ 3, nearest target at distance 2, namely the cubes" (Prop D) — is an **artefact of
+   length preservation**. Once the length may change, the natural target is the square at q = 2. Computationally, q = 2 accounts for
+   every non-degenerate bounded-span hit at n = 20. This corrects the emphasis of `STOP_REPORT.md` §2, which inherited the cube picture.
+2. **Theorem X (length-changing rigidity)** [written proof; exhaustive n ≤ 14, 24,352 hits, 0 violations]. For w ∈ T ∩ Σⁿ, h = n/2,
+   w = αβγδε and W = αβ^iγδ^iε = v^q with v primitive, P = |v|, N = qP, Δ₁ = (i−1)|β|, Δ₂ = (i−1)|δ|: the function
+   D(j) = h + s(j+h) − s(j) takes values in {h, h+Δ₁, h+Δ₂, N−h}, has at most 3 constant runs on [0, h) (at most 5 if i = 0),
+   satisfies **P ∤ D(0)** with that run of length ≤ P, and every run of length ≥ P has P | D.
+3. **Cor X1** (the length-changing analogue of Cor W2): if βγδ lies in one half with span ≤ s then P > (h−s)/2 and q < 2N/(h−s), giving
+   the band |αβ| ∈ (n/6 − s, n/3] at q = 3; if βγδ straddles the centre — the linear-grammar shape — then P | h or P > h − span.
+4. **The route is NOT arithmetically blocked.** Minimum span is 1 at every n ≤ 16, so no lower bound on |β| + |δ| or on the span exists.
+   Witnesses are abundant; what is missing is control of *where* a grammar's pumping pair sits.
+5. **Exact gap, restated.** Force a grammar to place β and δ at two prescribed positions Ω(n) apart. Ogden's lemma pins one of them;
+   Bader–Moura can exclude regions but cannot separate β from δ. This is the CL5 instance of **Bar4** of `R4/REGISTRY.md`.
+   **Least-trusted (agent's own):** that this is genuinely the obstruction is an *assessment*, not a theorem.
+
+### r7_nested (done) — the nested shape is a real grammar but the wrong pairing; `core.md` §2 vindicated, §4 corrected
+1. **Classification** [written proof; exhaustive n ≤ 10]. The nested shape **is** a genuine CFG, but it realises the **reflection**
+   pairing, not the shift pairing: with |α| = |δ| and |β| = |γ| one gets pos(d) = n+1−pos(c), so
+   S → xSy | M, M → aNb | bNa, N → uNv | ε generates **exactly the even-length non-palindromes**.
+   *Coordinator check (independent, `scripts/coord_nested_check.py`): the grammar's language equals the even-length non-palindromes over
+   all 1,364 words of length ≤ 10, with 0 mismatches, and it accepts **56 of the 64 squares** at n = 12 (only the 8 palindromic squares
+   are rejected). Confirmed — so it is unsound as a "not a square" certificate.*
+   The defect is irreparable: {|α| = |δ|, |β| = |γ|} implies |β| + |γ| = |α| + |δ| only on the diagonal, where it collapses to the mirror
+   shape. A sign/flow argument then forces every pumping pair to match a middle block with an outer block, and non-crossing forces the two
+   adjacent mirror fans. **So `reports/core.md` §2's least-trusted assumption is vindicated.**
+2. **Correction to `reports/core.md` §4** [computational, exhaustive]. The uncovered count 10,947 of 38,640 at (#a, n) = (6, 20) is
+   reproduced, but its **diagnosis was wrong**. Ψ_C reads only sign(o_k); a finite control can also compute o_k mod M (keeping t mod M
+   plus ≤ C pending residues), which brings the deficit to 7,684 at C = 2, M = 12 and 7,364 at C = ∞. So the deficit does **not** saturate
+   in finite-state power, contrary to `core.md`.
+   The true floor is geometric but only **10.6 %**, not 28 %: words with K_max ≤ 1 (no fan with two paired a-events) admit no Lemma-M
+   certificate at all. That fraction is flat — 0.1048, 0.1057, 0.1059, 0.1057, 0.1060 at n = 20, 24, 26, 28, 30 — while the exact-o
+   residue descends toward it (0.191 → 0.155). At #a = 10 the floor is 0.0047 and falling, so **the obstruction is a q = 3 phenomenon**,
+   not a general one.
+3. **Outcome:** neither alternative of the task. The nested shape adds nothing, and the 10.6 % floor is a barrier for *this certificate
+   family* only. Upgrading it to "no CF certificate" is exactly ¬EQ-2q, which implies Q is not CF — the expected wall.
+4. **Recorded to prevent re-derivation:** a new sound 2-state signal outside Lemma M (match-free fans ⇒ γ not 2-periodic, n ≥ 6); its
+   coverage at (6, 20) is 0.
+5. **Pointer worth acting on** [assessment]: row_{2q} is letter-bounded, so Ginsburg–Spanier applies. The mirror fan is a distance-2 chord
+   and the nested shape a diameter chord {i, i+q}; for 2q = 6 their incompatibility was already computed exhaustively in
+   `OC/campaign/round1/E_constructive.md` §3 (residue = A + B, escape = cone inequalities). The fan-shape bookkeeping is a weaker shadow
+   of that, so a future round should work in the Ginsburg–Spanier picture directly.
+6. **Least-trusted (agent's own):** the formalisation of Prop N2 (it assumes the offset is enforced by block-length equalities with
+   bounded unpaired slack), and extrapolating the 0.106 floor beyond n = 30.
+
+### r7_unifac (done) — "extend ET to unique factors" is closed NEGATIVELY; the UMR_cyc seam is not the real obstruction
+*(The first attempt at this task crashed on its output limit and left no files; this is the relaunch.)*
+New mechanism: a **counting** criterion for factor-uniqueness, replacing ET's extreme-value step.
+1. **Lemma UF-R** [written proof]. Let w ∈ AD_k (all n cyclic k-factors distinct) and let w′ be assembled from r pairwise-disjoint cyclic
+   blocks of w plus μ fresh letters. Let P be the set of k-window starts lying inside a single block. Then
+   |P| ≥ n′ − μ − r(k−1), and **2|P| > n′ ⇒ some cyclic k-factor of w′ occurs exactly once**, so w′ ∈ UF_k ⊆ Q.
+   (The candidates are distinct and each repeat position serves at most one of them.)
+   *Coordinator check (independent, `scripts/coord_unifac_check.py`): (a) UF_k ⊆ Q verified on all 32,474 words of length ≤ 14 having a
+   unique cyclic factor — 0 non-primitive; (b) over 400 random surgeries on words of AD_k with k = log₂n + 1, the counting bound, the
+   conclusion and the resulting primitivity each had 0 violations. Confirmed.*
+2. **Corollary — why this closes the route.** For k = O(log n) and r + μ = o(n/log n), every Bar-Hillel/Ogden pump, every interchange swap
+   with |y| ≤ (½−ε)n and every bounded transplant **restores** the certificate rather than destroying it. Since dens(AD_k) → 1, the immune
+   part is all of a rotation-dense L. This is the same Ω(n/log n) wall as `R4/reports/f2.md`. MC: 0 violations in 7,884 surgeries;
+   exhaustive at n = 16, k = 8.
+   **So ET cannot be extended to unique-factor certificates**, and the reason is structural, not technical.
+3. **What remains on the positive side only:** a CF rotation-dense L with D_k(w) > n/2 (which would give L ⊆ Q at every length). Its
+   negation is **weaker** than ¬DENSE-SOUND, hence weaker than "Q not CF"; proving it would give DENSE-SOUND and kill the ¬DENSE-SOUND
+   route. This is a genuinely new, *weaker* target than anything else on the negative side.
+4. **UMR_cyc: the seam is NOT essential** [proved + MC]. Anchored sets have density Θ(1/n) (MC: n·dens = 1.28) against
+   dens(UMR_cyc) ≈ 0.71, so **no regular or finite partition can anchor it** — the splitting idea fails for a counting reason, not a
+   technical one. ET does run unanchored under "the second run level is attained ≥ 2 times, within g" (Theorem ET-cyc), and the seam is
+   safe whenever p_i ≤ p_j or q_j ≤ q_i (since p_k + q_k ≤ M); only an antitone staircase is open. But that hypothesis has density ≈ 0.35
+   (exact ties, not near-ties), capping ET at density ≲ 0.65, which is no contradiction with rotation-density. The obstruction is the
+   **robustness of an unanchored predicate**, exactly as `STOP_REPORT.md` §3 says.
+5. **Least-trusted (agent's own):** the 0.65 cap assumes any ET-style spine must come from a fragility test — an assessment, not a
+   theorem. Every "written proof" item above is independent of it.

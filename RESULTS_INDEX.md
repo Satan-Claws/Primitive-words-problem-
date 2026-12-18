@@ -345,3 +345,58 @@ Notation: d_k(w) = #a(prefix of length k) − #a(suffix of length k); G⁻ = {w 
 | (AM) and conjecture CR as stated (bounded average multiplicity) | Conjecture | Very likely false (candidate SH6, searched to size 30) | `R2/r18_sh6.md` |
 | Window folds F_K, UMR_cyc, unique-factor certificates: is there a rotation-dense CF part? | Open | — | `R2/r20_dense.md` |
 | Step 3 (no polynomially ambiguous grammar for Q) | Open | — | `REGISTRY.md`, round 20 synthesis |
+
+## 13. Infinite-ambiguity round 6 (Dec 17): is Q context-free?
+
+Everything here is in `infinite-ambiguity/round6/`. Stop report: `STOP_REPORT.md`. Approach log: `REGISTRY.md`. Task: `infiniteambiguityprompt.md`.
+One wave, six agents. **The main problem is not resolved.** Every quantitative claim was re-checked independently by the coordinator (`scripts/coord_*.py`).
+
+Notation: T = {1y0y}; ODD = both letter counts odd; Δ = #a − #b; M_c(w) = {j : w_j ≠ w_{c−j}}, t_c = |M_c|/2.
+
+| Result | Type | Status | File |
+|---|---|---|---|
+| **Operator U**: the Δ = 0 counterpart of the T-operator. M CF ⊆ Q_C ⟹ U_C(M) CF ⊆ Q. Independent of `walk.md` Lemmas 2–3 (which that audit confirmed; what U avoids is their density outline) | Works | Proved; audited `round6/reports/r7_auditU.md`; soundness re-tested on all non-primitive words to length 40 | `round6/reports/balanced.md` §1 |
+| Exact count #{w ∈ Σ^{2m} : Δ = 0, r cyclic minima} = (2m/(2m−r))·C(2m−r, m); Cyc(a·Dyck·b) ⊆ Q is CF of density ≍ 2ⁿn^{−1/2} | Lemma | Proved; coordinator-verified m ≤ 8 | `round6/reports/balanced.md` |
+| 𝒰-type coverage: the balanced misses at n = 26, 28 are closed; 30 new misses at n = 30, all closed by T_8 | Works (partly) | Computer | `round6/reports/balanced.md` §2 |
+| **Prop D**: dist(T, NonPrim ∩ ODD) = q_min(n) − 1; for 6 \| n the witnesses are exactly the cubes (1α0α)³ | Lemma | Proved; exhaustive n ≤ 32; coordinator-verified n ≤ 24 | `round6/reports/cl5prove.md` |
+| **Theorem W**: every length-preserving graft on T is a single-window transplant with \| \|I\| − n/2 \| < n/q and endpoints in eZ. Cor W1: no such surgery at n = 2^k | Barrier | Proved; exhaustive n ≤ 28 | `round6/reports/cl5prove.md` |
+| Cor W2 as first stated (band (n/6, 2n/3)) | — | **False**; corrected band is (n/6, 5n/6) | `round6/REGISTRY.md` §A, `round6/scripts/coord_w2_check.py` |
+| **Lemma D (reflection)**: w = v^q ⇒ q \| \|M_c\| for every axis; **Theorem C**: T ⊆ C**, so no combinatorial obstruction blocks refuting CL5 | Lemma | Proved, every length; coordinator-verified | `round6/reports/cl5refute.md` |
+| **Prop NS**: {(a, b) : gcd(a, b) ∈ 2^ℕ} is not semilinear, so the count test is not CF | Barrier | Proved | `round6/reports/cl5refute.md` |
+| **Theorem F**: anchored q-homogeneous statistics mod M with bounded windows are closed under w ↦ w^{2M+1} (extends cl1 Thm 9 to folds) | Barrier | Proved | `round6/reports/cl5refute.md` |
+| **Lemma A**: near a square and near a cube ⟹ near a sixth power; "two exponents at once" ⊆ J, so that target is stronger than CL4 | Barrier | Proved; exhaustive n ≤ 18; coordinator-verified n ≤ 30 | `round6/reports/partner.md` |
+| **Lemma C (window)**: two non-primitive words of equal length differing only in one interval I have \|I\| ≥ min period (sharpens Lemma W of `R4/reports/f2.md`) | Lemma | Proved (partly computational) | `round6/reports/partner.md` |
+| Extending Theorem ET to all CF L ⊆ Q | Barrier | **Route closed** (Q is surgery-robust; Prop D of that report) | `round6/reports/partner.md` |
+| **Theorem C_slice**: the h = 1 two-scale Dickson obstruction fails for every n, 210 included; dim A_n = φ(n) | Barrier | Proved; hypothesis verified n ≤ 210; coordinator-verified | `round6/reports/slice.md` |
+| On row_{2q}: w ∈ Q ⟺ not a square and γ(w) not cyclically 2-periodic | Lemma | Proved; coordinator-verified | `round6/reports/core.md` |
+| Explicit CFL L_C, unbounded ambiguity, L_C ∩ row_{2q} ⊆ Q for every odd prime q (excludes exponents 2 and q uniformly) | Works (partly) | Proved (soundness); completeness fails and saturates | `round6/reports/core.md` |
+| "Arches must cross" (`R2/r10_2q.md` §3, `R2/r11_eq2q.md` §4) | — | **False in general** | `round6/reports/core.md` |
+| gcd heuristic: B = {#a = #b} has gcd E ≥ 2 at every length 2p^k, so "balanced" alone does not force coprime interaction | Correction | Proved | `round6/reports/core.md` |
+| EQ-2q (a CFL agreeing with Q on every row 2q), now without any ambiguity hypothesis | Open | — | `round6/reports/core.md` |
+| **Gap Lemma**: drop "length-preserving" from Theorem W, i.e. prove CL5 by length-changing pumping on T | Open | — | `round6/STOP_REPORT.md` §2 |
+| Is Q context-free? | Open | — | `round6/STOP_REPORT.md` |
+
+### Round 7 (same session, 10:43–11:30 UTC)
+
+Six agents on the gap round 6 isolated. Still open. Reports `infinite-ambiguity/round6/reports/r7_*.md`.
+
+| Result | Type | Status | File |
+|---|---|---|---|
+| **Prop S**: for every y ∈ 1Σ*0, w = 1y0y ∈ T pumps to the **square** (1y0)² by doubling two letters. So the cube picture of Prop D is an artefact of length preservation | Lemma | Proved; exhaustive n ≤ 24; coordinator-verified (8,191 cases) | `round6/reports/r7_pump.md` |
+| **Theorem X** (length-changing rigidity): D(j) ∈ {h, h+Δ₁, h+Δ₂, N−h} has ≤ 3 constant runs on [0, h); P ∤ D(0); every run of length ≥ P has P \| D. **Cor X1** gives the q = 3 band | Barrier | Proved; exhaustive n ≤ 14 | `round6/reports/r7_pump.md` |
+| The CL5 route is **not arithmetically blocked**: minimum span is 1 at every n ≤ 16. The obstruction is control of block positions (Bar4) | Assessment | — | `round6/reports/r7_pump.md` |
+| **C3 (master window lemma)**: lcp + lcs ≤ p + q − g − 1 unless both words are powers of one primitive word. Closes Lemma C's unproved band and removes the case split | Lemma | Proved | `round6/reports/r7_window.md` |
+| **C+**: a single window between equal-length non-primitive words has \|I\| ≥ n − (p+q−g) + 1 ≥ n/3 + 1, and it is sharp | Lemma | Proved; exhaustive n ≤ 36; coordinator-verified n ≤ 20 | `round6/reports/r7_window.md` |
+| Two-window and unequal-length strengthenings of the window lemma | — | **False**, with counterexamples | `round6/reports/r7_window.md` |
+| Mixed unbounded U/T tower: Φ is total, and membership fails only when the orbit meets a proper power (Prop 1); on R_K the tower is K counters (Lemma S) | Works / Open | Proved; CF status **undecided** | `round6/reports/r7_utower.md` |
+| Bounded (a*b)^K slices cannot witness non-CF-ness of the tower (Claim E) | Barrier | Computational, exhaustive in boxes | `round6/reports/r7_utower.md` |
+| Cascade objection of `R4/reports/builder3.md` §4 made precise: no PDA with a level-segmented stack survives a long cascade — a statement about that construction style, not a language-level barrier | Barrier | Proved | `round6/reports/r7_utower.md` |
+| Nested certificate shape generates exactly the even-length non-palindromes, so it accepts 56 of 64 squares at n = 12 and is unsound as a non-square certificate; `core.md` §2 vindicated | Barrier | Proved; coordinator-verified | `round6/reports/r7_nested.md` |
+| `core.md` §4's diagnosis (deficit saturates in finite-state power) | — | **False**: 10,947 → 7,364 with counting mod M; true floor 10.6 %, falling to 0.47 % at #a = 10 | `round6/reports/r7_nested.md` |
+| **Operator U audited**: no fatal flaw; soundness re-tested on all 2,102,814 non-primitive words to length 40 at every minimum rotation | Audit | SURVIVES, with caveats (bound ⋃_C; coverage still depends on walk Lemma 3 and BASE) | `round6/reports/r7_auditU.md` |
+| **Lemma UF-R**: surgery with r blocks and μ fresh letters on w ∈ AD_k keeps a unique cyclic k-factor when 2\|P\| > n′; so pumps, interchange swaps and bounded transplants **restore** the certificate | Barrier | Proved; coordinator-verified | `round6/reports/r7_unifac.md` |
+| Extending Theorem ET to unique-factor certificates | Barrier | **Route closed negatively** | `round6/reports/r7_unifac.md` |
+| UMR_cyc: no regular or finite partition anchors it (anchored density Θ(1/n) vs 0.71); the seam is not the obstruction | Barrier | Proved; MC | `round6/reports/r7_unifac.md` |
+| **(D_k target)**: no CF rotation-dense L with D_k(w) > n/2. **Weaker** than "Q not CF" — the only weaker target on the board | Open | — | `round6/STOP_REPORT.md` §7 |
+| **Bar4 in its CL5 form**: pin two pumped blocks at two prescribed positions Ω(n) apart | Open | — | `round6/STOP_REPORT.md` §7 |
+
