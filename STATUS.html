@@ -100,8 +100,8 @@ footer .in{max-width:1040px;margin:0 auto}
   <div class="pills">
     <span class="pill">Status: open</span>
     <span class="pill">1 theorem machine-checked in Lean</span>
-    <span class="pill">10 campaigns</span>
-    <span class="pill">918 files</span>
+    <span class="pill">11 campaigns</span>
+    <span class="pill">946 files</span>
     <span class="pill">Nov 7 &ndash; Dec 18, 2026</span>
   </div>
 </div></div>
@@ -252,6 +252,14 @@ Theorem P, and every finite-ambiguity sub-structure on the slices <span class="m
        family. The counting attack on CL5 fails because the grammar, not the prover, picks the pumping site. One live
        direction opened: two new sound certificates that evade both barriers, one of which would be a positive-density
        context-free subset of Q if it turns out to be context-free.</p></div>
+  <div class="ev big"><div class="when">DEC 18</div>
+    <h4>Infinite ambiguity, round 9 &middot; <code>infinite-ambiguity/round6/reports/r9_*.md</code></h4>
+    <p>Six agents. The round <strong>closed the constructive side</strong> and withdrew one of round 8's conclusions.
+       Round 8's coverage barrier turned out never to need its finiteness hypothesis &mdash; only that the certificate
+       reads the word through a map that collides. Both new certificates do, so they miss whole primitive classes
+       whatever their context-free status. Separately, a language the construction plan depended on was proved not
+       context-free, by a new trick: run the bounded-language test on the <em>fixed rotation</em>, which strips away the
+       shield that rotation-closure had been providing.</p></div>
 </div>
 </section>
 
@@ -309,6 +317,15 @@ Theorem P, and every finite-ambiguity sub-structure on the slices <span class="m
 <tr><td><strong>Theorem B1</strong>: the slice <span class="m">R&#8326; = (a(ab&#8314;)&#8314;)&#8326;</span> solved exactly &mdash; a word is non-primitive there precisely when its six blocks have period 2 or 3</td>
     <td><span class="tag t-pf">proved</span> <span class="tag t-comp">all 832,046 words, 0 mismatches</span></td>
     <td><code>round6/reports/r8_slice.md</code></td></tr>
+<tr><td><strong>Theorem U1</strong>: the coverage barrier needs only that the certificate's type map <em>collides</em>, not that it is finite. So any certificate reading a word through a non-injective map misses whole primitive classes</td>
+    <td><span class="tag t-pf">proved</span> <span class="tag t-comp">3,852 pairs, 0 failures</span></td>
+    <td><code>round6/reports/r9_ulp.md</code></td></tr>
+<tr><td><strong>Theorem N1</strong>: the one-sided language the construction plan rested on is <em>not</em> context-free &mdash; proved by running the bounded-language test on the fixed rotation</td>
+    <td><span class="tag t-pf">proved</span> <span class="tag t-comp">7,999 triples verified</span></td>
+    <td><code>round6/reports/r9_bigpda.md</code></td></tr>
+<tr><td><strong>Theorem MON</strong>: a monotone, context-free-preserving proof of CL5 would already prove the conjecture, since Q itself is an instance. Kills the bounded-language route outright</td>
+    <td><span class="tag t-pf">proved</span></td>
+    <td><code>round6/reports/r9_outside.md</code></td></tr>
 </tbody>
 </table></div>
 </section>
@@ -347,11 +364,19 @@ necklace.
 <tr><td><strong>ULP</strong> <em>(new, round 8)</em> &mdash; the longest canonical piece is attained exactly once</td>
     <td>Density &rarr; 1</td>
     <td><span class="tag t-pf">sound</span> <span class="tag t-open">CF status open</span></td></tr>
-<tr><td><strong>BIG</strong> <em>(new, round 8)</em> &mdash; some canonical piece is longer than <span class="m">n/2</span>. Needs one unbounded comparison, not a finite partition, so it evades Theorems B and D</td>
+<tr><td><strong>BIG</strong> <em>(new, round 8)</em> &mdash; some canonical piece is longer than <span class="m">n/2</span>. Evades the density barrier, but <strong>not</strong> the coverage one</td>
     <td>Density &asymp; 0.67, bounded away from 0</td>
     <td><span class="tag t-pf">sound</span> <span class="tag t-open">CF status open</span></td></tr>
 </tbody>
 </table></div>
+
+<div class="callout r">
+<strong>Round 9 closed this side.</strong> Every certificate above reads a word through its sequence of canonical pieces, and
+identifies those pieces by some statistic. Whenever two different pieces share a statistic &mdash; and they always do &mdash;
+the word formed by joining them is primitive but looks like a repetition to the certificate, so it is rejected. A union that
+covered every class would need a statistic that never collides, and that statistic is just Q itself. <strong>The constructive
+route through certificates of this shape is closed, independently of whether any of them is context-free.</strong>
+</div>
 
 <p class="muted">The standing open question on this side: <strong>is there a context-free subset of Q of positive density?</strong>
 Every construction so far thins out, and several natural density arguments are proved to cap at
@@ -429,6 +454,20 @@ failed at 22. Coverage checked by computer to any finite length is evidence, nev
     exponentially ambiguous grammars is exactly the full conjecture, not a step toward it.</li>
 </ul></div>
 
+<div class="card"><h3>What a CL5 proof must now be <span class="muted" style="font-weight:400;font-size:.8rem">(round 9)</span></h3>
+<ul>
+<li><strong>Non-monotone.</strong> If a proof works by transforming the language in a way that respects inclusion and
+    preserves context-freeness, it would apply to Q itself and so already prove the conjecture &mdash; it cannot be a
+    stepping stone. This rules out every rational transduction, and with it the bounded-language route.</li>
+<li><strong>It must beat a much coarser pigeonhole than we thought.</strong> Splicing two parse trees needs only a shared
+    nonterminal, not a shared position &mdash; so a grammar has only a handful of choices to be caught at, not
+    <span class="m">n&#8308;</span> of them. Round 8's measurement used the finer notion and so measured the wrong thing;
+    that conclusion is withdrawn.</li>
+<li><strong>The slack is real but useless.</strong> Since the target language is not context-free, any context-free
+    superset must contain exponentially many extra words, and their shape is pinned down. But there are about as many of
+    them as there are target words, so no counting argument follows.</li>
+</ul></div>
+
 <div class="card"><h3>Near-power witnesses</h3>
 <ul>
 <li>Local surgery on <span class="m">a&middot;u&middot;u</span> needs windows of size <span class="m">&Omega;(n / log n)</span>.</li>
@@ -452,14 +491,15 @@ was supposed to unlock. What it does give is the death of a construction route.<
 position, and it is worth stating plainly rather than keeping a comfortable-looking intermediate goal on the list.</p>
 </div>
 
-<h3>The one concrete, decidable question</h3>
+<h3>What is actually left</h3>
 <div class="card soft">
-<p><strong>Is BIG context-free?</strong> BIG is the set of words having a canonical piece longer than half their length. It
-is sound &mdash; verified against every non-primitive word up to length 21 &mdash; it has density about 0.67, and it slips
-past both of round 8's barriers because it asks for one unbounded comparison rather than a bounded type.</p>
-<p class="muted">Yes gives a positive-density context-free subset of Q, open since round 4&ndash;5 and the strongest
-constructive result this repository would hold. No closes the last shape of certificate left standing. Either way a round
-ends with a decided question, which is rare here. <span class="tag t-open">open</span></p>
+<p><strong>One new tool.</strong> These languages are closed under rotation, and that had been shielding them: every
+bounded-slice test came back inconclusive. Running the same test on a <em>fixed</em> rotation removes the shield, and it
+immediately settled a language that had resisted. Nothing else in the repository has been tried this way.</p>
+<p><strong>Two questions still open.</strong> Whether BIG is context-free &mdash; worth less than it was, since it can no
+longer refute the conjecture, but it would still give a positive-density context-free subset of Q, open since round 4&ndash;5.
+And whether some context-free rotation-dense language consists only of words with a factor occurring exactly once; that one
+reopened this round, when pumping turned out to destroy the property after all. <span class="tag t-open">open</span></p>
 </div>
 
 <h3>Equal in strength to the conjecture, or to rung 3</h3>
@@ -512,6 +552,10 @@ twice with interleaved mark sets; Bader&ndash;Moura with marks on two separated 
 <tr><td>&ldquo;Proving the round 7 target establishes the broader density statement&rdquo;</td><td><span class="tag t-false">backwards</span></td><td>The implication runs the other way, so proving it establishes nothing. This one was mine, in the round 7 summary, not the report it summarised</td></tr>
 <tr><td>&ldquo;23&ndash;26 % of position tuples are safe at every length&rdquo;</td><td><span class="tag t-false">not a constant</span></td><td>Independently measured at 18.0 %, 14.3 %, 12.6 % and falling. The conclusion needs only one safe tuple, so it stands</td></tr>
 <tr><td>BIG's density stated as 0.63</td><td><span class="tag t-false">unsettled</span></td><td>Independently measured at 0.67. Only &ldquo;bounded away from zero&rdquo; is used anywhere</td></tr>
+<tr><td>&ldquo;A CL5 proof must constrain the grammar outside the splice closure&rdquo;</td><td><span class="tag t-false">withdrawn</span></td><td>Splicing needs only a shared nonterminal, so after trimming there is no outside. The grammar reported as immune yields a cube at length 18</td></tr>
+<tr><td>&ldquo;Pumping preserves the unique-factor property&rdquo;</td><td><span class="tag t-false">false</span></td><td>An explicit family of primitive words leaves it permanently. Mine, written into a round 9 brief</td></tr>
+<tr><td>&ldquo;The forward cut rule is the correct one&rdquo;</td><td><span class="tag t-false">false</span></td><td>Forward and backward are different cut sets, mirror images, and both are sound. Also mine</td></tr>
+<tr><td>The reduction &ldquo;it suffices to build the one-sided language&rdquo;</td><td><span class="tag t-false">refuted</span></td><td>That language is not context-free (Theorem N1)</td></tr>
 </tbody>
 </table></div>
 
@@ -554,7 +598,7 @@ cyclic minima of the <span class="m">&plusmn;1</span> walk are where operator U 
 </section>
 
 <section id="map">
-<h2>Repo map<small>918 files. Start with the index.</small></h2>
+<h2>Repo map<small>946 files. Start with the index.</small></h2>
 
 <div class="scroll"><table>
 <thead><tr><th>Path</th><th>Question</th><th>Status</th></tr></thead>
@@ -586,7 +630,7 @@ cyclic minima of the <span class="m">&plusmn;1</span> walk are where operator U 
 <footer><div class="in">
   <p><strong>Primitive words and context-free grammars.</strong> The question is open; nothing on this page claims otherwise.
      Generated from <code>RESULTS_INDEX.md</code> and the campaign registries &mdash; if the two disagree, the index and the reports win.</p>
-  <p>Last updated 18 December 2026, after infinite-ambiguity round 8.</p>
+  <p>Last updated 18 December 2026, after infinite-ambiguity round 9.</p>
 </div></footer>
 
 <script>
