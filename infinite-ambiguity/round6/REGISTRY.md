@@ -346,3 +346,150 @@ Six agents. Balance: four negative, two affirmative. Reports `reports/r8_*.md`, 
 | `r8_amb` | negative | **Use the forced ambiguity**: Wich C_exp (two pumping trees, same interface) + recombination ⟹ some hybrid is non-primitive | listed as a first-wave target in the task statement; untouched in rounds 6–7 |
 | `r8_density` | affirmative | Is there a **positive-density** CF L ⊆ Q? Barriers first (Prop P, Thm P_K, k-gram, Prop K), then build into any surviving gap | open since round 4–5; newly attackable because operator U covers the balanced case that capped earlier constructions |
 
+
+### r8_dk (done) — the (D_k) target is PROVED, and the coordinator's gloss on it was backwards
+
+**Theorem DK** [written proof]. For k = k(n) = o(n) there is **no infinite** context-free L with D_k(w) > |w|/2 for every
+w ∈ L. Rotation-density is not needed (it serves only to force L infinite) and ambiguity is irrelevant.
+*Proof.* Let L be CF and infinite, z ∈ L long, z = uvwxy the Bar-Hillel decomposition, z_i = u v^i w x^i y ∈ L.
+In v^i a length-k window lying wholly inside is determined by its start mod |v|, so those windows carry ≤ |v| distinct
+strings; likewise ≤ |x| inside x^i. Every other start position lies in u, w, y or within k−1 of one of the four seams, so
+there are ≤ |u|+|w|+|y|+2(k−1) of them, each contributing ≤ 1. Hence **Lemma PC**: D_k(z_i) ≤ |z| + 2k − 2, a bound
+independent of i, while |z_i| → ∞ and k = o(n). So D_k(z_i) ≤ |z_i|/2 for large i. ∎
+
+*Coordinator check (independent, `scripts/coord_dk_check.py`):*
+- Lemma PC: 142,102 (z, decomposition, i, k) trials, **0 violations**, and max(D_k − (|z|+2k−2)) = **0**, so the bound is tight.
+- 3,000 random pumping families: **all** cross below n/2; max first crossing i* = 28 (agent reports 27 over 16,464 families).
+- Soundness D_k(w) > n/2 ⇒ w primitive: all 524,284 words of length ≤ 18, **0 violations**.
+- Census: {D_k > n/2} = Q **exactly** for n ≤ 19 and strict at n = 20 (240 primitive words missed). Confirmed to the word.
+  Brute force below n = 20 would therefore have suggested the criterion is complete.
+
+**Consequences.**
+1. **Lemma CF-UF (`reports/r7_unifac.md` §2.4) is FALSE**, so the construction route that report recommended — build a CF
+   rotation-dense L with D_k > n/2 — is closed. This is the real content of Theorem DK.
+2. **Correction to `STOP_REPORT.md` §7, which was the coordinator's error, not the agent's.** `r7_unifac` §2.4 states the
+   implication correctly: CF-UF ⇒ DENSE-SOUND, hence ¬DENSE-SOUND ⇒ ¬CF-UF = (D_k target). So (D_k target) is *implied by*
+   ¬DENSE-SOUND, i.e. weaker than it. The coordinator's gloss said "proving it would establish DENSE-SOUND"; that is the
+   wrong direction. **Proving the (D_k) target establishes nothing about DENSE-SOUND**; it is *refuting* it that would have
+   done so, and Theorem DK shows refutation is impossible. The §7 claim that this was "the best-value target on the board"
+   rested on that mis-gloss and does not survive it.
+3. **`r7_unifac` §2.2's inequality 2(n − r(k−1)) > n + (t−1)(|β|+|δ|) overreaches for the count** D_k, though it is correct
+   for the predicate UF_k: UF_k survives the same pumping that kills D_k > n/2 (agent's T6: at i = 256, D_k = 43 against
+   n/2 = 515, yet the word is still in UF_k). So class (ii) is **not** closed; the correct residual target is
+   *no CF rotation-dense L ⊆ UF_k*, with UF_k a predicate, not a count.
+4. Census facts that explain why the target looked attractive: dens{D_k > n/2} → 1, the set is rotation-closed (0 violations
+   to n = 16) and closed under UF-R surgery (400/400) — yet it is dead, because bounded surgery is not iterated pumping.
+
+**Least-trusted (agent's own):** not the mathematics, which is three lines, but the definition match — it used `r7_unifac`'s
+D_k = #distinct cyclic k-factors, the only reading under which that report's soundness pigeonhole is valid. The proof also
+covers the "#unique-window starts" gloss and constant k, but not UF_k without the count.
+
+### r8_amb (done) — forced ambiguity as a lever: route CLOSED, and the exponential branch is the whole conjecture
+
+Target was Wich's C_exp (two pumping trees with the same interface) + recombination (`R4/reports/multitree.md`) ⟹ some
+hybrid is non-primitive. It does not work, for a reason worth recording.
+
+1. **Lemma Y** [written proof]. Under Wich Def 2.7 "same interface" means the *same* α, β, so the two trees pump identical
+   material: the 2^m hybrids are distinct **trees** but share one yield s·U^m·z·V^m·t. The target "some hybrid is
+   non-primitive" therefore has exactly **one** candidate word, primitive by hypothesis. The exact interface match is what
+   empties the route — a mere pumping pair at least sweeps a family.
+2. **Lemma R** [proof + exhaustive check]. For both canonical C_exp shapes the whole recombination closure equals the
+   ordinary two-sided pumping family {s U^c z V^d t}, so the route collapses onto the already-blocked pumping route
+   (§6 "x^p y inside DCFLs"; `R4/reports/periodic.md` Bar3/Bar4).
+3. **Counterexample X** [proof + check]. G_X: S→A, A→aabbA | Aba | a is cycle-free, satisfies C_exp at (A, aabb, ba), has
+   amb = C(i+j, i) = 2^{n/3+o(n)}, and L(G_X) = {(aabb)^i a (ba)^j} ⊆ Q because #a − #b = 1 (Lemma O). Its entire
+   recombination closure is primitive, so the mechanism is **unsound without language-level input**.
+   *Coordinator check (`scripts/coord_amb_check.py`): all 45 words generated within the budget lie in the closed form, all
+   are primitive, #a − #b = 1 throughout, and the tree counts equal C(i+j, i) exactly, reaching 70 trees for one word. Confirmed.*
+4. **Prop E** [proof + check]. If Q is CF then some *cycle-free* grammar for Q is **exponentially** ambiguous: add A° with
+   copies of A's rules plus A → A°; the language is unchanged, cycle-freeness survives (A° ⇒⁺ A would give A ⇒⁺ A), and a
+   word using A m times gains ≥ 2^m trees.
+   *Coordinator check: on A → aAb | ab, duplication takes a unique parse to 2^{m+1} parses of the same word, m = 1…8,
+   language unchanged. Confirmed (the exponent is m+1, not m; the agent's ≥ 2^{m+1} is right).*
+   - **Cor E1.** "No exponentially ambiguous CFG generates Q" ⟺ "Q is not CF". It is the full conjecture, not a step toward
+     it, and belongs in `STOP_REPORT.md` §6 alongside the multitree fact it refines.
+   - **Cor E2.** Wich's dichotomy does **not** split the problem: the exponential branch carries 100 % of it. So step 3 is
+     not half of step 4, and a proof of the exponential branch would need no step 3.
+
+**Least-trusted (agent's own):** Lemma R(ii) in general form — for an arbitrary C_exp witness the two trees may carry
+same-label nodes at different spans and Graft can exceed the pumping family; the agent claims only that such extra words
+come from ordinary ambiguity, confined to L(G). Lemma Y, Counterexample X and Prop E do not depend on it. Second: Wich
+Def 2.7 was not re-derived from the paper, and the coordinator could not check it either — **Lemma Y rests on that reading**.
+
+### r8_bar4 (done) — the counting attack on Bar4 fails, with a sharp grammar-independent reason
+
+Mechanism M: pigeonhole the 2^{n/2−1} Prop-S witness demands at length n against the O(k n⁴) position tuples a fixed
+grammar can use, then recombine. **Lemma R** [written proof] is the enabling step and is stronger than pumping: if a site
+σ = (A, a, b, c, d) occurs in parse trees of every w ∈ Y ⊆ T ∩ Σⁿ, then
+α_p · β_{u₁}⋯β_{u_m} · γ_v · δ_{u_m}⋯δ_{u₁} · ε_p ∈ L(G) for all p, v, u_i ∈ Y — **three independent sources plus
+iteration**, where pumping gives one. Pigeonhole then gives |T_σ| ≥ 2^{h−1}·24/(k n⁴), and iterating fixes Θ(n/log n)
+common sites for two words.
+
+**The exact inequality that bites.** M concludes only if (I): max_σ |SAFE(σ)| < 2^{h−1}·24/(k n⁴), where SAFE(σ) is the
+largest Y ⊆ T ∩ Σⁿ whose entire Lemma-R closure is primitive. **(I) is false at the maximum: max_σ |SAFE(σ)| = 2^{h−1} =
+|T ∩ Σⁿ|.** The adversary may route *all* of T through a single safe tuple, so the failure factor is the whole k n⁴/24,
+not a lower-order term. Cardinality never becomes identity: Prop S needs the **prescribed** tuple σ_S = (h+1, h+2, n−1, n).
+
+*Coordinator check (independent reimplementation, `scripts/coord_bar4_check.py`):*
+- Tuples safe for **all** of T, over all sources: n = 8 → 81 of 450 (18.0 %, m ≤ 2); n = 10 → 134 of 935 (14.3 %, m ≤ 2);
+  n = 12 → 218 of 1729 (12.6 %, m ≤ 1). **The load-bearing claim is confirmed**: safe-for-all-of-T tuples exist in quantity
+  at every n, so (I) fails.
+- **Discrepancy, recorded rather than smoothed over.** The agent reports "23–26 % of all tuples, at every n ≤ 16"; I measure
+  a lower and *decreasing* fraction on a larger tuple set (450 vs the agent's 294 at n = 8) and a different m budget. The
+  percentage is therefore sensitive to the scan's scope and should not be quoted as a constant. Nothing in the conclusion
+  depends on it: existence of one safe tuple already refutes (I), and existence is confirmed decisively.
+- σ_S is **unsafe** at n = 8, 10, 12, 14, with witnesses that are exactly squares — (100)², (1000)², (10000)², (100000)².
+  So the useful tuple does exist and does produce powers; the mechanism's failure is purely that the grammar, not the
+  prover, chooses which tuple to use.
+
+**Marking in advance recovers nothing** [computational, n = 10, 12]: every position lies in β ∪ δ of some safe tuple, so
+every non-empty Ogden mark set admits one; and every window of length n/2 contains a safe tuple entirely, which kills
+Bader–Moura two-interval marks. Ogden applied twice gives two *independently chosen* words, while Lemma R needs them at a
+**common** tuple — the same wall, not a new one.
+
+**Site table** (CFGs ⊇ T): sites concentrate hard, Θ(n²) distinct sites, max class = all of T for Σ⁺ and {1u0v : |u| = |v|},
+|T|/2^j for PFX_j. Recombination strictly beats pumping (PFX1, n = 14: 0 pumping hits, 3 recombination hits), yet PFX2 has
+**0** hits of either kind at every n ≤ 16 even though (100000)³ ∈ PFX2 — its powers lie outside the recombination closure
+of T.
+
+**Transferable conclusion.** Any proof of CL5 must constrain L(G) **outside** the recombination closure of T. That kills
+Ogden, Bader–Moura, interchange, rectangle arguments and every combination of them, since all of them act inside it.
+
+**Least-trusted (agent's own):** that safety is fatal rather than merely blocking the naive version — the scan is
+length-by-length and does not show one CFG can route all of T through safe tuples coherently at every n. The surviving
+variant it names: pigeonhole the tuple's **residue class**, legalising cross-length grafts.
+
+### r8_tower (done) — the operator-closure route to an affirmative resolution is CLOSED
+
+The agent answered question (c) negatively, which makes (a) and (b) moot. Both round-6 operators, and every refinement
+proposed in rounds 4–7, are instances of one shape: a *factorisation scheme* (S, Fac) with (F1) every finite sequence from
+S is realised and (F2) Fac(x^p) = Fac(x)^p, plus a finite partition π of S giving type words.
+
+1. **Lemma CS (converse soundness)** [written proof]. Op_π(M) ⊆ Q **iff** M ⊆ Q_π. (⟹ because the classes are nonempty:
+   from v = u^p ∈ M pick representatives and build x^p ∈ π^{−1}(v).) So the maximal sound operator with partition π is
+   exactly {w ∈ D : type_π(w) primitive}, and **depth is irrelevant** — the level-1 argument must already be ⊆ Q_π.
+2. **Theorem B** [written proof]. S infinite + π finite ⇒ some f ≠ f′ share a class; then w = f f′ is **primitive** (if
+   w = x^q then by (F2) Fac(w) is Fac(x) repeated q times, and Fac(w) has two factors, forcing x = f = f′) while
+   type_π(w) = (c, c) is imprimitive. By Lemma CS no sound operator of that π accepts w.
+3. **Theorem B′.** Finitely many partitions have a finite common refinement, so **one** w escapes the whole finite union.
+   Catalan growth of |S ∩ Σ^ℓ| supplies witnesses at every large even length, and f f′ f″ covers odd ones.
+
+*Coordinator check (independent, `scripts/coord_tower_check.py`):* on S = Exc with the size partition, every pair f ≠ f′ of
+equal-length excursions at semilengths 3, 4, 5 — **204 pairs, 0 failures**: w = f f′ is primitive in every case and its
+excursion decomposition is exactly (f, f′), so the type is (c, c). The explicit witnesses `babaabbaaa` (n = 10, T),
+`babaababaabbaaa` (n = 15, T) and `aaabbbaababb` (n = 12, U) are all primitive, and the family
+(a^s b^s)(a^{s−1} b a b^{s−1}) is primitive at n = 4s for s = 2…8. Primitive-necklace totals cross-checked against
+(1/n)Σ_{e|n} μ(e)2^{n/e} at n = 10…72, all exact. **Confirmed.**
+
+**Unreachable level-1 primitive necklaces** [agent's computation, GF + Möbius, exact not sampled]: n = 12 → 3, 16 → 35,
+20 → 339, 28 → 32 849, 40 → 4.4·10⁷, 60 → 1.3·10¹³, 72 → 3.0·10¹⁶; nonzero at every even n ≥ 10, share ≍ n^{−2}.
+*(The totals these sit inside are coordinator-verified; the unreachable counts themselves are the agent's and would need a
+reimplementation of its operator to re-derive, which was not done.)*
+
+**Consequence.** The residue of uncovered classes is thin but exponentially large and never vanishes: raising the type cap
+C, adding depth, or mixing T with U only **relocates** it — which is exactly the n = 26 → 30 pattern seen in round 6. The
+only surviving shape is a **finite** factor set, which is complete but is a self-reduction Q = Ψ(Q), i.e. back to the
+cascade problem. So the operator-closure route to an affirmative resolution is closed.
+
+**Least-trusted (agent's own):** the (F1) free-monoid hypothesis — exact for P⁺ and Exc⁺ (canonicity exhaustive to n = 16),
+unproved for a hypothetical non-free scheme.

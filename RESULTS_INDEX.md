@@ -397,6 +397,31 @@ Six agents on the gap round 6 isolated. Still open. Reports `infinite-ambiguity/
 | **Lemma UF-R**: surgery with r blocks and μ fresh letters on w ∈ AD_k keeps a unique cyclic k-factor when 2\|P\| > n′; so pumps, interchange swaps and bounded transplants **restore** the certificate | Barrier | Proved; coordinator-verified | `round6/reports/r7_unifac.md` |
 | Extending Theorem ET to unique-factor certificates | Barrier | **Route closed negatively** | `round6/reports/r7_unifac.md` |
 | UMR_cyc: no regular or finite partition anchors it (anchored density Θ(1/n) vs 0.71); the seam is not the obstruction | Barrier | Proved; MC | `round6/reports/r7_unifac.md` |
-| **(D_k target)**: no CF rotation-dense L with D_k(w) > n/2. **Weaker** than "Q not CF" — the only weaker target on the board | Open | — | `round6/STOP_REPORT.md` §7 |
+| **Theorem DK**: for k = o(n) no **infinite** CF L has D_k(w) > \|w\|/2 throughout. Settles the (D_k target) of round 7, and so refutes Lemma CF-UF (`r7_unifac` §2.4) | Theorem | Proved; coordinator-verified (bound tight, 142k trials; census exact to n = 20) | `round6/reports/r8_dk.md` |
+| Round 7's gloss "proving the (D_k target) establishes DENSE-SOUND" | — | **False** (direction reversed; the coordinator's error). ¬DENSE-SOUND ⇒ (D_k target), not the converse | `round6/STOP_REPORT.md` §7, `round6/REGISTRY.md` r8_dk |
+| Class (ii) residual target: no CF rotation-dense L ⊆ UF_k (the **predicate**, not the count D_k > n/2, which Theorem DK kills) | Open | — | `round6/reports/r8_dk.md` |
+| **Cor E1**: "no exponentially ambiguous CFG generates Q" ⟺ "Q is not CF". **Cor E2**: Wich's dichotomy does not split the problem — the exponential branch carries all of it | Barrier | Proved; coordinator-verified | `round6/reports/r8_amb.md` |
+| **Counterexample X**: G_X = (S→A, A→aabbA \| Aba \| a) is cycle-free, exponentially ambiguous, L(G_X) ⊆ Q, and its whole recombination closure is primitive — so C_exp + recombination is unsound without language-level input | Barrier | Proved; coordinator-verified | `round6/reports/r8_amb.md` |
+| Wich C_exp + recombination as a route to a non-primitive word | Barrier | **Route closed** (Lemma Y: same interface ⇒ one yield, so the hybrids give a single candidate word) | `round6/reports/r8_amb.md` |
 | **Bar4 in its CL5 form**: pin two pumped blocks at two prescribed positions Ω(n) apart | Open | — | `round6/STOP_REPORT.md` §7 |
+
+### Round 8 (18 Dec 2026)
+
+Six agents on the gap round 7 isolated. **The main problem is not resolved.** Reports `infinite-ambiguity/round6/reports/r8_*.md`;
+coordinator re-checks `infinite-ambiguity/round6/scripts/coord_*_check.py`.
+
+| Result | Type | Status | File |
+|---|---|---|---|
+| **Theorem DK**: for k = o(n) no **infinite** CF L has D_k(w) > \|w\|/2 throughout. Settles the round-7 (D_k target); refutes Lemma CF-UF | Theorem | Proved; coordinator-verified (bound tight over 142k trials; census exact to n = 20) | `round6/reports/r8_dk.md` |
+| Round 7's gloss "proving the (D_k target) establishes DENSE-SOUND" | — | **False** — direction reversed, and the coordinator's error, not the agent's | `round6/STOP_REPORT.md` §7 |
+| Class (ii) residual: no CF rotation-dense L ⊆ UF_k (the **predicate**; the count version is dead) | Open | — | `round6/reports/r8_dk.md` |
+| **Lemma R**: a common site gives three independent recombination sources plus iteration — strictly stronger than pumping | Lemma | Proved | `round6/reports/r8_bar4.md` |
+| Counting attack on Bar4: needs max_σ \|SAFE(σ)\| < 2^{h−1}·24/(kn⁴); truth is max_σ \|SAFE(σ)\| = 2^{h−1} | Barrier | **Route closed**; coordinator-verified (safe-for-all-of-T tuples exist at n = 8, 10, 12; σ_S itself unsafe, witnesses are squares) | `round6/reports/r8_bar4.md` |
+| Any CL5 proof must constrain L(G) **outside** the recombination closure of T — killing Ogden, Bader–Moura, interchange and rectangle arguments together | Barrier | Proved | `round6/reports/r8_bar4.md` |
+| **Lemma CS**: Op_π(M) ⊆ Q ⟺ M ⊆ Q_π, so a sound operator accepts w only if its π-type is primitive, at every level of any tower | Lemma | Proved | `round6/reports/r8_tower.md` |
+| **Theorem B / B′**: S infinite + π finite ⇒ f ≠ f′ in one class and w = f f′ is primitive with type (c,c); a finite union of schemes has a common refinement, so one w escapes all of them | Barrier | Proved; coordinator-verified (204 pairs, 0 failures; all witnesses primitive) | `round6/reports/r8_tower.md` |
+| Operator-closure route (T, U, towers, any finite type partition) to an affirmative resolution | Barrier | **Route closed**. Unreachable level-1 classes nonzero at every even n ≥ 10, share ≍ n^{−2} | `round6/reports/r8_tower.md` |
+| **Cor E1**: "no exponentially ambiguous CFG generates Q" ⟺ "Q is not CF". **Cor E2**: Wich's dichotomy does not split the problem | Barrier | Proved; coordinator-verified | `round6/reports/r8_amb.md` |
+| **Counterexample X**: a cycle-free, exponentially ambiguous G with L(G) ⊆ Q whose whole recombination closure is primitive | Barrier | Proved; coordinator-verified | `round6/reports/r8_amb.md` |
+| Wich C_exp + recombination as a route to a non-primitive word | Barrier | **Route closed** (Lemma Y: identical interface ⇒ one yield) | `round6/reports/r8_amb.md` |
 

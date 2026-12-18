@@ -159,16 +159,28 @@ See `REGISTRY.md` for the full entries. In brief:
   incompatibility was already computed exhaustively in `OC/campaign/round1/E_constructive.md` §3 (`reports/r7_nested.md` §5).
 - Do not look for a non-CF witness for the mixed tower inside bounded (a*b)^K slices: `reports/r7_utower.md` §3 rules them out.
 
-## 7. A second, weaker target found in round 7
+## 7. The (D_k) target: proved in round 8, and the round 7 gloss corrected
 
-Everything else on the negative side is stronger than "Q is not CF". One statement found this round is **weaker**:
+Round 7 offered this as the one target weaker than the full conjecture:
 
-> **(D_k target).** There is no context-free rotation-dense L with D_k(w) > n/2 for all w ∈ L (where D_k counts the k-window starts
-> witnessing factor-uniqueness; such an L satisfies L ⊆ Q at every length).
+> **(D_k target).** There is no context-free rotation-dense L with D_k(w) > n/2 for all w ∈ L.
 
-Its negation is weaker than ¬DENSE-SOUND, hence weaker than "Q is not CF" (`reports/r7_unifac.md` §3). Proving it would establish
-DENSE-SOUND and close the ¬DENSE-SOUND route; refuting it would hand the construction side a rotation-dense CF subset of Q. Either way it
-is progress that does not require the full conjecture, which makes it the best-value target now on the board.
+**It is now proved** — in a stronger form, by Theorem DK (`reports/r8_dk.md`): for k = o(n) there is no *infinite* CF L with
+D_k(w) > |w|/2 throughout. Rotation-density and ambiguity are both irrelevant; three lines of Bar-Hillel suffice, because a
+pumped word's k-windows become periodic and D_k(z_i) stays bounded by |z| + 2k − 2 while the length grows.
+
+**Two corrections go with it, and the first was mine, not round 7's.**
+
+1. §7 as written said "proving it would establish DENSE-SOUND". That is backwards. `reports/r7_unifac.md` §2.4 has the
+   implication the right way round: CF-UF ⇒ DENSE-SOUND, so ¬DENSE-SOUND ⇒ (D_k target). The target is *implied by*
+   ¬DENSE-SOUND, so proving it yields nothing about DENSE-SOUND; it was *refuting* it that would have, and Theorem DK shows
+   no refutation exists. The description of it as "the best-value target on the board" rested on that mis-gloss.
+2. What Theorem DK genuinely gives is the closure of a **construction** route: Lemma CF-UF is false, so no CF rotation-dense
+   L with D_k > n/2 can be built, and `r7_unifac` §2.4's recommendation to attack class (ii) "on the positive side only" is
+   spent. Class (ii) itself is **not** closed: the predicate UF_k survives the pumping that kills the count, so the residual
+   target is *no CF rotation-dense L ⊆ UF_k*, with UF_k a predicate rather than a count.
+
+**There is now no target on the board weaker than the conjecture itself.** That is the honest position after round 8.
 
 ## 8. Where a round 8 should start
 
