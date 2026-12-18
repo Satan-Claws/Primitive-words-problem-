@@ -4,6 +4,9 @@ Is the language Q of primitive words over {a,b} context-free? Open (Dömösi–H
 **Start with [`RESULTS_INDEX.md`](RESULTS_INDEX.md)**: every proved result, barrier, conjecture and open
 problem in this repository, with its status and the file that holds it.
 
+[`STATUS.html`](STATUS.html) is the same material as a page: the ambiguity ladder, the campaign timeline,
+what is proved, the barriers, the open targets and the corrections. Open it in a browser.
+
 | Folder | Question | Status |
 |---|---|---|
 | `context-free/` | Is Q context-free? Briefing, status, agent reports, scripts, Lean statement | Open |

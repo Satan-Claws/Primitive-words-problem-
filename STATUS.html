@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primitive words: project status</title>
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f3faf8; --fg:#10302b; --muted:#5b726d; --line:#d5e9e4;
+  --teal:#0f8b8d; --teal-d:#0b6466; --green:#2e9e6b; --green-d:#1f7a52;
+  --mint:#e3f4ee; --aqua:#dff3f4;
+  --warn:#b7791f; --warn-bg:#fdf5e6; --bad:#c0392b; --bad-bg:#fbeceb;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow: 0 1px 2px rgba(16,48,43,.05), 0 4px 16px rgba(16,48,43,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--teal-d)}
+.hero{background:linear-gradient(135deg,#0f8b8d 0%,#2e9e6b 100%);color:#fff;padding:46px 16px 38px}
+.hero .in{max-width:1040px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:2.05rem;line-height:1.2;letter-spacing:-.01em}
+.hero .q{font-size:1.1rem;opacity:.97;max-width:800px;margin:6px 0}
+.hero .sub{opacity:.88;max-width:800px;font-size:.95rem}
+.hero .pills{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px;font-size:.85rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1040px;margin:0 auto;padding:8px 16px;display:flex;gap:4px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:8px}
+nav a:hover{background:var(--mint);color:var(--teal-d)}
+main{max-width:1040px;margin:0 auto;padding:8px 16px 80px}
+section{scroll-margin-top:58px}
+h2{font-size:1.45rem;margin:48px 0 6px;color:var(--teal-d)}
+h2 small{display:block;font-size:.92rem;font-weight:400;color:var(--muted);margin-top:3px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p{margin:8px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.soft{background:var(--bg2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+code,.m{font-family:var(--mono);font-size:.9em;background:var(--mint);padding:1px 5px;border-radius:4px}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle;border:1px solid transparent}
+.t-lean{background:#cdeedd;color:#0f5235;border-color:#a9dcc3}
+.t-aud{background:#d7f0e3;color:#15603f;border-color:#b6e2cb}
+.t-pf{background:var(--aqua);color:var(--teal-d);border-color:#b5dfe1}
+.t-comp{background:#eef2f1;color:var(--muted);border-color:#dde6e4}
+.t-known{background:#eceef6;color:#464f7a;border-color:#d6dbeb}
+.t-open{background:var(--bad-bg);color:var(--bad);border-color:#f0cdc8}
+.t-false{background:#4a2520;color:#ffd9d2}
+.callout{border-left:4px solid var(--teal);background:var(--aqua);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.callout.g{border-color:var(--green);background:var(--mint)}
+.callout.w{border-color:var(--warn);background:var(--warn-bg)}
+.callout.r{border-color:var(--bad);background:var(--bad-bg)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+tbody tr:hover{background:var(--bg2)}
+.scroll{overflow-x:auto}
+ul,ol{margin:6px 0 6px 20px;padding:0} li{margin:5px 0}
+.muted{color:var(--muted)}
+.ok{color:var(--green-d);font-weight:600} .bad{color:var(--bad);font-weight:600}
+.ladder{display:grid;gap:10px;margin:14px 0}
+.rung{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.rung.done{background:var(--mint);border-color:#bfe5cf}
+.rung.target{background:var(--bad-bg);border-color:#f0cdc8}
+.rung .n{font-family:var(--mono);font-size:1.25rem;font-weight:700;color:var(--teal-d);text-align:center}
+.rung.done .n{color:var(--green-d)} .rung.target .n{color:var(--bad)}
+.rung .body strong{display:block}
+.rung .body span{font-size:.9rem;color:var(--muted)}
+.tl{position:relative;margin:18px 0 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.ev{position:relative;margin:0 0 18px 0}
+.ev::before{content:"";position:absolute;left:-23px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.ev.big::before{background:var(--green);width:12px;height:12px;left:-24px}
+.ev .when{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+.ev h4{margin:1px 0 3px;font-size:1rem}
+.ev p{margin:2px 0;font-size:.93rem}
+.tool{display:grid;grid-template-columns:1fr;gap:10px}
+.tool input{font-family:var(--mono);font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff;color:var(--fg)}
+.tool input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.tool .btns{display:flex;flex-wrap:wrap;gap:6px}
+.tool button{font:inherit;font-size:.85rem;padding:5px 11px;border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;color:var(--teal-d)}
+.tool button:hover{background:var(--mint)}
+.out{font-family:var(--mono);font-size:.88rem;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;min-height:2em}
+.verdict{font-weight:700;font-size:1rem}
+.walk{margin-top:8px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 16px 50px;color:var(--muted);font-size:.88rem}
+footer .in{max-width:1040px;margin:0 auto}
+.legend span{margin-right:14px;display:inline-block;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="in">
+  <h1>Is the language of primitive words context-free?</h1>
+  <p class="q">A word is <em>primitive</em> if it is not a repetition: not <span class="m">u&#8319;</span> for any <span class="m">n &ge; 2</span>.
+     <span class="m">Q</span> is the set of all primitive words over <span class="m">{a, b}</span>. The question is whether some context-free grammar generates exactly <span class="m">Q</span>.</p>
+  <p class="sub">Posed by D&ouml;m&ouml;si, Horv&aacute;th and Ito in 1991. Conjectured answer: no. Still open.</p>
+  <div class="pills">
+    <span class="pill">Status: open</span>
+    <span class="pill">1 theorem machine-checked in Lean</span>
+    <span class="pill">9 campaigns</span>
+    <span class="pill">894 files</span>
+    <span class="pill">Nov 7 &ndash; Dec 18, 2026</span>
+  </div>
+</div></div>
+
+<nav><div class="in">
+  <a href="#minute">In one minute</a>
+  <a href="#ladder">The ladder</a>
+  <a href="#timeline">Campaigns</a>
+  <a href="#proved">What is proved</a>
+  <a href="#yes">The affirmative side</a>
+  <a href="#no">Barriers</a>
+  <a href="#open">Open targets</a>
+  <a href="#errata">Corrections</a>
+  <a href="#tool">Try it</a>
+  <a href="#map">Repo map</a>
+</div></nav>
+
+<main>
+
+<section id="minute">
+<h2>In one minute</h2>
+
+<div class="card">
+<p><strong>The problem.</strong> Context-free grammars can count one thing at a time. Deciding whether a word is a repetition means
+ruling out <em>every</em> period at once &mdash; one check per prime divisor of the length, all of them simultaneously. The conjecture
+says no grammar can do that. Nobody has proved it in 35 years.</p>
+
+<p><strong>What this repository has settled.</strong> One real theorem, machine-checked in Lean: <strong>no finitely ambiguous
+grammar generates Q</strong>. Any grammar for <span class="m">Q</span>, if one exists, must give some words unboundedly many
+different parse trees. That rules out the entire class people naturally try first.</p>
+
+<p><strong>What remains.</strong> Grammars whose ambiguity grows without bound. Since any grammar can be made infinitely ambiguous
+without changing its language, that remaining case <em>is</em> the whole conjecture &mdash; there is no smaller sub-problem left
+inside it. The current work attacks it from both sides: trying to prove no such grammar exists, and trying to build one.</p>
+</div>
+
+<div class="grid3">
+  <div class="card soft"><h3>Settled</h3>
+    <p class="muted" style="font-size:.93rem">Not unambiguous (Petersen 1996). Not finitely ambiguous (Lean, here). Not linear, not deterministic, not fixed-rate.</p></div>
+  <div class="card soft"><h3>Open</h3>
+    <p class="muted" style="font-size:.93rem">Is <span class="m">Q</span> polynomially ambiguous? Is <span class="m">Q</span> context-free at all? Both unresolved in either direction.</p></div>
+  <div class="card soft"><h3>Nearest thing to a win</h3>
+    <p class="muted" style="font-size:.93rem">A non-context-free <em>slice</em> <span class="m">Q &cap; R</span> for a regular <span class="m">R</span>. One of those would settle the whole conjecture.</p></div>
+</div>
+</section>
+
+<section id="ladder">
+<h2>The ambiguity ladder<small>Each rung narrows what a grammar for Q could look like. Rung 4 is the conjecture itself.</small></h2>
+
+<div class="ladder">
+  <div class="rung done"><div class="n">1</div>
+    <div class="body"><strong>No unambiguous grammar generates Q</strong>
+      <span>Petersen, TCS 161 (1996). Q is also not deterministic context-free, and not linear (Horv&aacute;th 1995).</span></div>
+    <div><span class="tag t-known">published</span></div></div>
+
+  <div class="rung done"><div class="n">2</div>
+    <div class="body"><strong>No finitely ambiguous grammar generates Q</strong>
+      <span>Proved here and verified in Lean 4, then rebuilt independently in a second Lean development without the cycle-free hypothesis.
+      Witness slice <span class="m">R&#8344; = a(ab&#8314;)^{m&minus;1} a(ab&#8314;)^{m&minus;1}</span>: some word in it has at least
+      <span class="m">&lceil;m/2&rceil;</span> parse trees.</span></div>
+    <div><span class="tag t-lean">Lean-checked</span></div></div>
+
+  <div class="rung"><div class="n">2&frac12;</div>
+    <div class="body"><strong>Theorem P: ambiguity grows at least like &radic;(log L / log log L)</strong>
+      <span>Every cycle-free grammar for Q. A written proof, not independently audited.</span></div>
+    <div><span class="tag t-pf">written proof</span></div></div>
+
+  <div class="rung target"><div class="n">3</div>
+    <div class="body"><strong>No polynomially ambiguous grammar generates Q</strong>
+      <span>Open. Three identified cores remain: uniform certification of typical words, &not;P_cop, and EQ-2q.</span></div>
+    <div><span class="tag t-open">open</span></div></div>
+
+  <div class="rung target"><div class="n">4</div>
+    <div class="body"><strong>No infinitely ambiguous grammar generates Q &mdash; that is, Q is not context-free</strong>
+      <span>Open. This is the full conjecture: duplicating a nonterminal makes any grammar infinitely ambiguous without changing its
+      language, so &ldquo;some infinitely ambiguous grammar generates Q&rdquo; is exactly &ldquo;Q is context-free&rdquo;.</span></div>
+    <div><span class="tag t-open">open</span></div></div>
+</div>
+
+<div class="callout">
+<strong>Why the ladder still matters once you are on rung 4.</strong> Rungs 1&ndash;2 are not side facts. They are hypotheses you may
+assume about any grammar <span class="m">G</span> with <span class="m">L(G) = Q</span>: it is not finitely ambiguous, its ambiguity obeys
+Theorem P, and every finite-ambiguity sub-structure on the slices <span class="m">R&#8344;</span> is excluded. Unbounded ambiguity is a
+<em>consequence</em> of <span class="m">L(G) = Q</span>, never an assumption.
+</div>
+</section>
+
+<section id="timeline">
+<h2>Campaigns<small>Nine of them. Each is kept whole in the repository, including the routes that failed.</small></h2>
+
+<div class="tl">
+  <div class="ev"><div class="when">NOV 7&ndash;8</div>
+    <h4>Context-free, first campaign &middot; <code>context-free/old_campaigns/claude_2026-11-07_to_11-08/</code></h4>
+    <p>Mapped the main barriers: rectangle covers, fooling sets, the interchange lemma, closure plus Parikh, closure plus Ogden.
+       Established that <span class="m">Q &cap; &Sigma;&#8319;</span> is a union of only <span class="m">O(n)</span> balanced rectangles,
+       which kills every one-length counting argument.</p></div>
+
+  <div class="ev"><div class="when">NOV 9&ndash;17</div>
+    <h4>Bounded slices &middot; <code>context-free/old_campaigns/openai_2026-11-09_to_11-17/</code></h4>
+    <p>Stratified covers for bounded slices. <span class="m">Q &cap; (ab*)^{2q}</span> is context-free for odd prime q; the P&#8321;&#8325; cover;
+       the reduction <span class="m">L&#8344; CF &hArr; L_{rad(m)} CF</span>, which settles every m with at most two distinct primes.</p></div>
+
+  <div class="ev big"><div class="when">NOV 15&ndash;17</div>
+    <h4>Finite ambiguity &mdash; <span class="ok">resolved</span> &middot; <code>finitely-ambiguous/</code></h4>
+    <p>The repository's one theorem. No finitely ambiguous grammar generates Q, with a complete Lean 4 proof, a geometry audit, a
+       structure audit, a novelty check, and a second independent Lean development that re-derives it without the cycle-free hypothesis.
+       Written up as a LIPIcs manuscript in <code>finite_ambiguity_LICS_paper/</code>.</p></div>
+
+  <div class="ev"><div class="when">NOV 17&ndash;18</div>
+    <h4>Infinite ambiguity, structural &middot; <code>infinite-ambiguity/codex_2026-11-17_to_11-18/</code></h4>
+    <p>Grammar-structure lemmas: two return contexts with the same terminal pair force exponential ambiguity, so subexponential
+       ambiguity forces context-injectivity. A primitive-only grammar with growth rate 2.</p></div>
+
+  <div class="ev"><div class="when">NOV 18</div>
+    <h4>Rounds 4&ndash;5 &middot; <code>infinite-ambiguity/claude_round4-5_2026-11-18/</code></h4>
+    <p>The T-operator, giving a context-free subset of Q of density <span class="m">&asymp; n^{&minus;1/4}</span> and refuting the
+       Q&frac12; barrier. The CL-ladder: CL1, CL2, CL3 refuted; <strong>CL5</strong> isolated as the sharpest surviving conjecture.
+       Builder3's <span class="m">&#119984;</span>, covering every primitive word up to length 25 and 27.</p></div>
+
+  <div class="ev"><div class="when">NOV 18&ndash;19</div>
+    <h4>Polynomial ambiguity &middot; <code>polynomial-ambiguity/claude_2026-11-18_to_11-19/</code></h4>
+    <p>Theorem P, the <span class="m">&Omega;(&radic;(log L / log log L))</span> lower bound, plus the laminar vector-partition
+       structure that underlies it.</p></div>
+
+  <div class="ev"><div class="when">NOV 24</div>
+    <h4>Polynomial ambiguity, round 2 &middot; <code>polynomial-ambiguity/round2/</code></h4>
+    <p>Nineteen internal rounds. T8_unamb and T8_poly: no unambiguous, and no polynomially ambiguous, context-free language inside the
+       fold region <span class="m">G&#8315;</span> is rotation-dense. <strong>Theorem ET</strong> (the partner principle) and
+       <strong>Lemma FR</strong> hold at <em>any</em> ambiguity, so they carry into the infinite-ambiguity work.
+       <span class="muted">Note: its internal &ldquo;rounds 6 and 7&rdquo; are not the rounds below; the numbering collides.</span></p></div>
+
+  <div class="ev big"><div class="when">DEC 17</div>
+    <h4>Infinite ambiguity, round 6 &middot; <code>infinite-ambiguity/round6/</code></h4>
+    <p>Six agents. <strong>Operator U</strong>, a balanced-word counterpart to the T-operator, closing the coverage gap that stopped the
+       previous campaign. Prop D and Theorem W pin down length-preserving surgery on <span class="m">T</span>. Theorem C shows nothing
+       <em>combinatorial</em> blocks a refutation of CL5 &mdash; the obstruction is that the certificate is not context-free.</p></div>
+
+  <div class="ev big"><div class="when">DEC 17&ndash;18</div>
+    <h4>Infinite ambiguity, round 7 &middot; <code>infinite-ambiguity/round6/reports/r7_*.md</code></h4>
+    <p>Six more agents. <strong>Prop S</strong> reframes the CL5 target from cubes to <em>squares</em>: round 6's distance-2 cube picture
+       was an artefact of preserving length. The window lemma is closed and sharp. Unique-factor certificates are closed as a negative
+       route &mdash; surgery <em>repairs</em> them. One target weaker than the full conjecture is identified.</p></div>
+</div>
+</section>
+
+<section id="proved">
+<h2>What is proved<small>The load-bearing results, with how far each has been checked.</small></h2>
+
+<div class="scroll"><table>
+<thead><tr><th>Result</th><th>Status</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td><strong>No finitely ambiguous CFG generates Q.</strong> Every CFG for Q has unbounded ambiguity</td>
+    <td><span class="tag t-lean">Lean</span> <span class="tag t-aud">audited</span></td>
+    <td><code>finitely-ambiguous/PROOF.md</code>, <code>lean/FiniteAmbiguity/Main.lean</code></td></tr>
+<tr><td>The same theorem rebuilt independently, without the cycle-free hypothesis; axioms only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td>
+    <td><span class="tag t-lean">Lean</span></td>
+    <td><code>finitely-ambiguous/Chatgpt_Audit/proof-audit-20261117/</code></td></tr>
+<tr><td>Any CFG can be made infinitely ambiguous without changing its language &mdash; so rung 4 is exactly the conjecture</td>
+    <td><span class="tag t-pf">proved</span></td>
+    <td><code>R4/reports/multitree.md</code></td></tr>
+<tr><td><strong>Theorem P</strong>: every cycle-free CFG for Q has <span class="m">A_G(L) = &Omega;(&radic;(log L / log log L))</span></td>
+    <td><span class="tag t-pf">proved</span> <span class="muted">unaudited</span></td>
+    <td><code>PA/POLY_FINAL.md</code> &sect;1</td></tr>
+<tr><td><strong>Ogden ceiling</strong>: L is CF iff some N bounds, for every word, a tree with &le; N labels generating only words of L. Every iteration lemma is therefore a weakening of &ldquo;Q is CF&rdquo;</td>
+    <td><span class="tag t-pf">proved</span></td>
+    <td><code>R4/reports/ogden.md</code></td></tr>
+<tr><td><strong>Recombination</strong>: swapping subtrees between competing parses of one word stays inside L(G), so every language-level barrier survives unbounded ambiguity</td>
+    <td><span class="tag t-pf">proved</span></td>
+    <td><code>R4/reports/multitree.md</code></td></tr>
+<tr><td><strong>T8_unamb / T8_poly</strong>: no unambiguous, and no polynomially ambiguous, CFL inside <span class="m">G&#8315;</span> is rotation-dense</td>
+    <td><span class="tag t-aud">audited</span> <span class="muted">caveats C1&ndash;C4</span></td>
+    <td><code>polynomial-ambiguity/round2/THEOREM_T8.md</code></td></tr>
+<tr><td><strong>Theorem ET</strong> (partner principle), at <em>any</em> ambiguity: no CFL of Lyndon words, or of words whose leading run is longest, is rotation-dense</td>
+    <td><span class="tag t-aud">audited</span></td>
+    <td><code>R2/r20_dense.md</code> &sect;2</td></tr>
+<tr><td><strong>Theorem C_slice</strong>: the h = 1 two-scale Dickson obstruction fails for every n, including 210; <span class="m">dim A&#8345; = &phi;(n)</span></td>
+    <td><span class="tag t-pf">proved</span> <span class="tag t-comp">verified n &le; 210</span></td>
+    <td><code>round6/reports/slice.md</code></td></tr>
+<tr><td><strong>Prop S</strong>: every <span class="m">y &isin; 1&Sigma;*0</span> makes <span class="m">1y0y</span> two inserted letters from the square <span class="m">(1y0)&sup2;</span></td>
+    <td><span class="tag t-pf">proved</span> <span class="tag t-comp">exhaustive n &le; 24</span></td>
+    <td><code>round6/reports/r7_pump.md</code></td></tr>
+<tr><td><strong>C+ window lemma</strong>: a single window between equal-length non-primitive words has <span class="m">|I| &ge; n/3 + 1</span>, and that is sharp</td>
+    <td><span class="tag t-pf">proved</span> <span class="tag t-comp">exhaustive n &le; 36</span></td>
+    <td><code>round6/reports/r7_window.md</code></td></tr>
+<tr><td><strong>Lemma UF-R</strong>: unique-factor certificates survive pumps, interchange swaps and bounded transplants &mdash; surgery restores them</td>
+    <td><span class="tag t-pf">proved</span></td>
+    <td><code>round6/reports/r7_unifac.md</code></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="yes">
+<h2>The affirmative side<small>Context-free subsets of Q. If one of them ever meets every primitive conjugacy class, the conjecture is false.</small></h2>
+
+<div class="callout g">
+<strong>The target.</strong> <span class="m">Q</span> is context-free <em>if and only if</em> some context-free
+<span class="m">P &sube; Q</span> meets every primitive conjugacy class &mdash; because context-free languages are closed under cyclic
+shift. So the constructive side does not need to build <span class="m">Q</span> itself; it needs one sound family that reaches every
+necklace.
+</div>
+
+<div class="scroll"><table>
+<thead><tr><th>Construction</th><th>Reach</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><strong>T-operator</strong> &mdash; first-passage substitution plus cyclic shift, mapping CF subsets of Q to CF subsets of Q</td>
+    <td>Density <span class="m">&asymp; n^{&minus;1/4}</span>, beating the <span class="m">n^{&minus;1/2}</span> barrier</td>
+    <td><span class="tag t-aud">audited</span></td></tr>
+<tr><td><strong>Operator U</strong> <em>(new, round 6)</em> &mdash; the <span class="m">&Delta; = 0</span> counterpart. Cuts a balanced cyclic word at its cyclic minima; the pieces are canonical, so a power can only decode to a power</td>
+    <td>Closes the balanced misses at n = 26 and 28 that stopped the previous campaign</td>
+    <td><span class="tag t-aud">audited</span> <span class="tag t-comp">soundness re-tested to length 40</span></td></tr>
+<tr><td><strong>&#119984;</strong> (builder3) &mdash; a context-free sound family</td>
+    <td>Every primitive word of length &le; 25 and 27; missed 2 necklaces at 26 and 60 at 28, all balanced</td>
+    <td><span class="tag t-aud">soundness audited</span> <span class="tag t-comp">coverage computational</span></td></tr>
+<tr><td><strong>N<sub>&infin;</sub> tower</strong></td>
+    <td>Monte-Carlo density &asymp; 0.947</td>
+    <td><span class="tag t-open">CF status open</span></td></tr>
+<tr><td><strong>Mixed U/T tower</strong> <em>(round 7)</em> &mdash; the map is total, and membership fails only when the orbit meets a proper power</td>
+    <td>Bounded slices cannot witness non-CF-ness of it</td>
+    <td><span class="tag t-open">CF status undecided</span></td></tr>
+<tr><td><span class="m">Cyc(a &middot; Dyck &middot; b) &sube; Q</span></td>
+    <td>Density <span class="m">&asymp; 2&#8319; n^{&minus;1/2}</span></td>
+    <td><span class="tag t-pf">proved</span></td></tr>
+</tbody>
+</table></div>
+
+<p class="muted">The standing open question on this side: <strong>is there a context-free subset of Q of positive density?</strong>
+Every construction so far thins out, and several natural density arguments are proved to cap at
+<span class="m">O(n^{&minus;1/2})</span>.</p>
+
+<div class="callout w">
+<strong>A warning the repository earned the hard way.</strong> A sound family once covered every conjugacy class up to length 21 and
+failed at 22. Coverage checked by computer to any finite length is evidence, never proof.
+</div>
+</section>
+
+<section id="no">
+<h2>Barriers<small>Routes that are closed, with the reason. Reopening one needs a new mechanism, stated first.</small></h2>
+
+<div class="grid2">
+<div class="card"><h3>Counting and analytic</h3>
+<ul>
+<li><strong>Rectangles, fooling sets, communication complexity.</strong> <span class="m">Q &cap; &Sigma;&#8319;</span> is a union of
+    <span class="m">O(n)</span> balanced rectangles &mdash; at most 8 for odd n. Every one-length counting bound dies here.</li>
+<li><strong>Interchange lemma.</strong> Q satisfies it.</li>
+<li><strong>Generating functions.</strong> 2-ambiguous CFLs already have Q-like series, and supports of &#8469;-algebraic series are
+    exactly the CFLs, which makes the route circular.</li>
+<li><strong>Density and growth.</strong> <span class="m">E&prime; = {|w|_b = |w|_a + 1}</span> is deterministic CF with growth 2 and
+    lies inside Q.</li>
+</ul></div>
+
+<div class="card"><h3>Closure and transductions</h3>
+<ul>
+<li>Every rational-transduction image of Q has a semilinear Parikh image. So <span class="m">{ww}</span>,
+    <span class="m">{a&#8319;b&#8319;c&#8319;}</span>, the primes and MIX are <em>not</em> images of Q.</li>
+<li>Closure plus Ogden is equivalent to Ogden for regularly annotated Q, which is the same problem again.</li>
+<li>Intersecting with a non-regular language and calling it closure.</li>
+</ul></div>
+
+<div class="card"><h3>Pumping and Ogden</h3>
+<ul>
+<li>Ogden within a fixed run structure holds for large p.</li>
+<li>Colourings cannot block synchronised partner loops.</li>
+<li>Dense markings: Gap G is proved <em>true</em>, so dense-marking designs fail.</li>
+<li>Families <span class="m">x^p y</span> lie inside deterministic CF languages contained in Q.</li>
+</ul></div>
+
+<div class="card"><h3>Certificates</h3>
+<ul>
+<li>Any bounded-size certificate needs at least <span class="m">&omega;(n) + 1</span> positions.</li>
+<li>Single linear-functional certificates hit a cyclotomic barrier.</li>
+<li>Universal-mismatch, unbordered, Lyndon and bounded-border languages are all not context-free.</li>
+<li><strong>Unique-factor certificates</strong> <em>(round 7)</em>: closed for the opposite reason &mdash; they are <em>too</em> robust.
+    Pumping, swapping and transplanting all leave some factor occurring exactly once, so the certificate survives the very operations
+    an impossibility proof would use.</li>
+</ul></div>
+
+<div class="card"><h3>Slices</h3>
+<ul>
+<li><strong>The gcd barrier.</strong> If the non-primitive words of a regular <span class="m">R</span> have root-exponent gcd
+    <span class="m">d &ge; 2</span>, then <span class="m">Q &cap; R = R &cap; coPow_d</span>, which is context-free. A non-CF slice needs
+    coprime exponents interacting.</li>
+<li>Bounded slices are mostly context-free: <span class="m">F&#8326;</span>, <span class="m">Q &cap; (ab*)^{2q}</span>, the
+    P&#8321;&#8325; covers, and every m with at most two distinct primes.</li>
+<li>Every bounded CF slice of Q has finite index.</li>
+<li>One-scale and h = 1 two-scale Dickson obstructions fail for every n, 210 included.</li>
+</ul></div>
+
+<div class="card"><h3>Near-power witnesses</h3>
+<ul>
+<li>Local surgery on <span class="m">a&middot;u&middot;u</span> needs windows of size <span class="m">&Omega;(n / log n)</span>.</li>
+<li>Thue&ndash;Morse and cube-free near-powers: every one of 19,771 instances has an escaping window.</li>
+<li>Extending Theorem ET past extremal runs: closed, because Q is surgery-robust.</li>
+<li>Reflection-count certificates for CL5: closed, because the count test is not semilinear.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="open">
+<h2>Open targets<small>Ranked by strength. Anything <em>stronger</em> than the conjecture is not a route to it.</small></h2>
+
+<h3>Weaker than the conjecture &mdash; the only one on the board</h3>
+<div class="card soft">
+<p><strong>The (D<sub>k</sub>) target.</strong> There is no context-free rotation-dense <span class="m">L</span> with
+<span class="m">D_k(w) &gt; n/2</span> for every <span class="m">w &isin; L</span>, where <span class="m">D_k</span> counts the
+k-window starts that witness factor-uniqueness. Such an <span class="m">L</span> would satisfy
+<span class="m">L &sube; Q</span> at every length.</p>
+<p class="muted">Found in round 7. Proving it establishes DENSE-SOUND and closes that route for good; refuting it hands the
+constructive side a rotation-dense context-free subset of Q. Either outcome is progress that does not require settling the
+conjecture first, which is what makes it the best-value target now.
+<span class="tag t-open">open</span></p>
+</div>
+
+<h3>Equal in strength to the conjecture, or to rung 3</h3>
+<div class="scroll"><table>
+<thead><tr><th>Statement</th><th>What it would give</th></tr></thead>
+<tbody>
+<tr><td><strong>CL5</strong>: every CFL containing <span class="m">T = {1y0y}</span> contains a non-primitive word</td>
+    <td>CL5 &rArr; CL4 &rArr; Q is not context-free. The sharpest live route on the negative side.</td></tr>
+<tr><td><strong>Bar4 in its CL5 form</strong>: pin two pumped blocks at two prescribed positions <span class="m">&Omega;(n)</span> apart</td>
+    <td>The one missing mechanism in the CL5 attack. Everything else is in place: abundant witnesses (Prop S), rigidity about where a hit can sit (Theorem X, Theorem W), and proof that nothing combinatorial blocks it (Theorem C).</td></tr>
+<tr><td><strong>Gap G_sp</strong> (sparse markings)</td>
+    <td>True &rArr; OG(Q), which kills every closure-plus-Ogden route. False &rArr; Q is not context-free.</td></tr>
+<tr><td><strong>A Kászonyi&ndash;Katsura counterexample</strong>: some n with <span class="m">Q &cap; (ab*)&#8319;</span> not CF</td>
+    <td>Immediately: Q is not context-free. First open case n = 210.</td></tr>
+<tr><td><strong>EQ-2q</strong>: a CFL agreeing with Q on every row 2q, now with no ambiguity hypothesis</td>
+    <td>Its negation gives rung 3.</td></tr>
+<tr><td><strong>Is <span class="m">MP = {min period &gt; n/2}</span> context-free?</strong></td>
+    <td>CF &rArr; Q is CF. Proved not CF for <span class="m">1 &lt; c &lt; 5/4</span>.</td></tr>
+</tbody>
+</table></div>
+
+<h3>The exact remaining gap on the live route</h3>
+<div class="card">
+<p>Round 6 pinned down every <em>length-preserving</em> surgery on <span class="m">T</span>. Round 7 showed that allowing the length to
+change makes witnesses abundant: almost every word of <span class="m">T</span> sits two inserted letters from a plain square. So the
+route is not blocked by arithmetic.</p>
+<p>What is missing is control. A grammar can be made to pump <em>somewhere</em>; the proof needs it to pump at two particular places,
+far apart. That is barrier Bar4, now reached independently from a second direction. Candidate mechanisms not yet tried: Ogden applied
+twice with interleaved mark sets; Bader&ndash;Moura with marks on two separated intervals; or a counting argument over the finitely many
+(nonterminal, position-residue) pairs a fixed grammar can use.</p>
+</div>
+</section>
+
+<section id="errata">
+<h2>Corrections<small>Claims that were made here and later found false. Kept visible on purpose.</small></h2>
+
+<div class="scroll"><table>
+<thead><tr><th>Claim</th><th>Verdict</th><th>How it fell</th></tr></thead>
+<tbody>
+<tr><td>CL1, CL2, CL3</td><td><span class="tag t-false">refuted</span></td><td>Explicit counterexample languages; CL3 twice, independently</td></tr>
+<tr><td>Q&frac12; &mdash; no CF subset of Q beats density <span class="m">n^{&minus;1/2}</span></td><td><span class="tag t-false">refuted</span></td><td>The T-operator reaches <span class="m">n^{&minus;1/4}</span></td></tr>
+<tr><td>Cor W2's transplant band <span class="m">(n/6, 2n/3)</span></td><td><span class="tag t-false">false</span></td><td>Brute force found 4 counterexamples at n = 12 and 16 at n = 18, all sitting exactly on the upper endpoint. Corrected band: <span class="m">(n/6, 5n/6)</span>, with no violations</td></tr>
+<tr><td>&ldquo;Arches must cross&rdquo;</td><td><span class="tag t-false">false</span></td><td>False in general; the round 2 campaign relied on it</td></tr>
+<tr><td>Lemma Q (density inside <span class="m">G&#8315;_{t,h}</span>)</td><td><span class="tag t-false">false</span></td><td>Counterexample Q0</td></tr>
+<tr><td>Corollary M3 (colour Bar-Hillel for Q)</td><td><span class="tag t-false">flawed</span></td><td>Breaks at the i = 0 re-thresholding step</td></tr>
+<tr><td>G1 ply lemma, G-LAM&prime;, Q1 at n = 36, Q2</td><td><span class="tag t-false">refuted</span></td><td>VC sampling cover; exhaustive interval DP</td></tr>
+<tr><td>&ldquo;<span class="m">c&middot;n</span> &le; minimum CNF size of <span class="m">Q &cap; &Sigma;&#8319;</span>&rdquo;</td><td><span class="tag t-false">false</span></td><td>Prime n admits grammars with <span class="m">O(log n)</span> nonterminals</td></tr>
+<tr><td>Crossing-route Lemma 4</td><td><span class="tag t-false">false as stated</span></td><td>Audit of the round 4&ndash;5 campaign</td></tr>
+<tr><td>The nested certificate shape <span class="m">S &rarr; xSy | M</span></td><td><span class="tag t-false">unsound</span></td><td>It generates exactly the even-length non-palindromes, so it accepts 56 of the 64 squares at n = 12</td></tr>
+</tbody>
+</table></div>
+
+<div class="callout r">
+<strong>House rule.</strong> Computation is never presented as proof. Every table carries a status label, and a result checked only to
+some finite length says so. Several entries above were caught precisely because the coordinator re-derived each quantitative claim
+independently before recording it.
+</div>
+</section>
+
+<section id="tool">
+<h2>Try it<small>The objects the campaigns actually work with, computed in your browser.</small></h2>
+
+<div class="card tool">
+  <label for="w" class="muted" style="font-size:.9rem">A word over <strong>a</strong> and <strong>b</strong> (other letters are ignored):</label>
+  <input id="w" value="aabab" spellcheck="false" autocomplete="off">
+  <div class="btns">
+    <button data-w="aabab">aabab</button>
+    <button data-w="abab">abab (a square)</button>
+    <button data-w="aabaab">aabaab</button>
+    <button data-w="aaabbb">aaabbb (balanced)</button>
+    <button data-w="aababbabaabb">length 12, balanced</button>
+    <button data-w="bbabaa">bbabaa (inside G&#8315;)</button>
+    <button data-w="abaabbabaabb">(abaabb)&sup2;</button>
+    <button data-w="a">a</button>
+    <button data-w="">&epsilon;</button>
+  </div>
+  <div class="out" id="out"></div>
+  <div class="walk" id="walk"></div>
+</div>
+
+<p class="muted" style="font-size:.9rem">
+<strong>What you are seeing.</strong> <span class="m">&Delta; = #a &minus; #b</span> decides which operator applies: the T-operator needs
+<span class="m">&Delta; &ne; 0</span>, operator U handles <span class="m">&Delta; = 0</span>, which is the case that blocked the previous
+campaign. <span class="m">d_k</span> is the fold statistic
+<span class="m">#a(prefix of length k) &minus; #a(suffix of length k)</span>; the region <span class="m">G&#8315;</span>, where every
+<span class="m">d_k &lt; 0</span> for <span class="m">k &le; n/2</span>, lies entirely inside Q and is where the T8 theorems live. The
+cyclic minima of the <span class="m">&plusmn;1</span> walk are where operator U cuts.
+</p>
+</section>
+
+<section id="map">
+<h2>Repo map<small>894 files. Start with the index.</small></h2>
+
+<div class="scroll"><table>
+<thead><tr><th>Path</th><th>Question</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><code>RESULTS_INDEX.md</code></td><td>Every result, barrier, conjecture and failed method, with its file</td><td><strong>start here</strong></td></tr>
+<tr><td><code>finitely-ambiguous/</code></td><td>Is Q finitely ambiguous? Proof, Lean 4 development, audits, novelty check</td><td><span class="ok">resolved: no</span></td></tr>
+<tr><td><code>finite_ambiguity_LICS_paper/</code></td><td>LIPIcs manuscript of that theorem</td><td>draft</td></tr>
+<tr><td><code>context-free/</code></td><td>Is Q context-free? Briefing, barriers, scripts, Lean statement; two earlier campaigns under <code>old_campaigns/</code></td><td>open</td></tr>
+<tr><td><code>polynomial-ambiguity/</code></td><td>Is Q polynomially ambiguous? Theorem P, then round 2's T8 theorems</td><td>open</td></tr>
+<tr><td><code>infinite-ambiguity/</code></td><td>The full conjecture. Codex investigation, rounds 4&ndash;5, and <code>round6/</code> holding rounds 6&ndash;7</td><td>open</td></tr>
+<tr><td><code>infinite-ambiguity/round6/STOP_REPORT.md</code></td><td>Current state: strongest statements, the exact gap, the route table, corrections, next targets</td><td><strong>current front</strong></td></tr>
+</tbody>
+</table></div>
+
+<h3>Status labels used throughout</h3>
+<p class="legend">
+<span><span class="tag t-lean">Lean</span> machine-checked</span>
+<span><span class="tag t-aud">audited</span> written proof, independently re-checked</span>
+<span><span class="tag t-pf">proved</span> written proof, not audited</span>
+<span><span class="tag t-comp">computer</span> finite computation; evidence, not proof</span>
+<span><span class="tag t-known">published</span> already in the literature</span>
+<span><span class="tag t-open">open</span> stated, unresolved</span>
+<span><span class="tag t-false">false</span> refuted, or a confirmed gap</span>
+</p>
+</section>
+
+</main>
+
+<footer><div class="in">
+  <p><strong>Primitive words and context-free grammars.</strong> The question is open; nothing on this page claims otherwise.
+     Generated from <code>RESULTS_INDEX.md</code> and the campaign registries &mdash; if the two disagree, the index and the reports win.</p>
+  <p>Last updated 18 December 2026, after infinite-ambiguity round 7.</p>
+</div></footer>
+
+<script>
+(function(){
+  var inp = document.getElementById('w'), out = document.getElementById('out'), walk = document.getElementById('walk');
+
+  function minPeriod(w){            // smallest d | n that is a period: w[i] == w[i-d]
+    var n = w.length;
+    for (var d = 1; d <= n; d++){
+      if (n % d) continue;
+      var ok = true;
+      for (var i = d; i < n; i++){ if (w[i] !== w[i-d]){ ok = false; break; } }
+      if (ok) return d;
+    }
+    return n;
+  }
+
+  function countA(s){ var c = 0; for (var i = 0; i < s.length; i++) if (s[i] === 'a') c++; return c; }
+
+  function render(){
+    var w = (inp.value || '').toLowerCase().replace(/[^ab]/g, '');
+    var n = w.length;
+    if (n === 0){
+      out.innerHTML = '<span class="verdict bad">\u03b5 is not primitive.</span>\nBy definition the empty word is excluded from Q.';
+      walk.innerHTML = ''; return;
+    }
+
+    var d = minPeriod(w), e = n / d, prim = (e === 1);
+    var na = countA(w), nb = n - na, delta = na - nb;
+
+    var lines = [];
+    lines.push(prim
+      ? '<span class="verdict ok">' + w + ' is primitive.</span>'
+      : '<span class="verdict bad">' + w + ' is not primitive: (' + w.slice(0, d) + ')^' + e + '</span>');
+    lines.push('');
+    lines.push('length n      = ' + n);
+    lines.push('#a, #b        = ' + na + ', ' + nb + '      \u0394 = ' + (delta > 0 ? '+' : '') + delta +
+               (delta === 0 ? '   \u2190 balanced: operator U applies' : '   \u2190 T-operator applies'));
+    lines.push('min period    = ' + d + (prim ? '  (= n, which is what primitive means)' : '   root exponent ' + e));
+
+    // fold statistic d_k, and membership of G-minus
+    var half = Math.floor(n / 2), dk = [], inG = (half >= 1);
+    for (var k = 1; k <= half; k++){
+      var v = countA(w.slice(0, k)) - countA(w.slice(n - k));
+      dk.push(v);
+      if (v >= 0) inG = false;
+    }
+    lines.push('d_k, k \u2264 n/2 = ' + (half >= 1 ? '[' + dk.join(', ') + ']' : '\u2014 (no k in range)'));
+    lines.push('in G\u207b ?       = ' + (half < 1 ? 'vacuously, n is too short to say anything'
+                                        : inG ? 'yes  \u2014 inside the fold region, so primitive for free' : 'no'));
+
+    // cyclic minima of the +-1 walk
+    var h = 0, hs = [], mn = Infinity;
+    for (var i = 0; i < n; i++){ h += (w[i] === 'a' ? 1 : -1); hs.push(h); if (h < mn) mn = h; }
+    var minima = [];
+    for (var j = 0; j < n; j++) if (hs[j] === mn) minima.push(j + 1);
+    lines.push('walk minima   = ' + minima.length + ' at position' + (minima.length === 1 ? ' ' : 's ') + minima.join(', ') +
+               (delta === 0 ? '   \u2190 where U cuts' : ''));
+
+    out.innerHTML = lines.join('\n');
+
+    // the walk, drawn
+    var W = Math.max(240, Math.min(960, 30 + n * 26)), H = 120, pad = 18;
+    var lo = Math.min(0, mn), hi = Math.max(0, Math.max.apply(null, hs));
+    var span = Math.max(1, hi - lo);
+    var xs = function(i){ return pad + i * (W - 2 * pad) / n; };
+    var ys = function(v){ return H - pad - (v - lo) * (H - 2 * pad) / span; };
+    var path = 'M ' + xs(0) + ' ' + ys(0);
+    for (var t = 0; t < n; t++) path += ' L ' + xs(t + 1) + ' ' + ys(hs[t]);
+    var dots = '';
+    for (var q = 0; q < n; q++){
+      var isMin = (hs[q] === mn);
+      dots += '<circle cx="' + xs(q + 1) + '" cy="' + ys(hs[q]) + '" r="' + (isMin ? 4.5 : 2.6) + '" fill="' +
+              (isMin ? '#c0392b' : '#0f8b8d') + '"></circle>';
+    }
+    var letters = '';
+    for (var p = 0; p < n; p++){
+      letters += '<text x="' + ((xs(p) + xs(p + 1)) / 2) + '" y="' + (H - 4) +
+                 '" text-anchor="middle" font-size="11" fill="#5b726d" font-family="ui-monospace,Menlo,monospace">' + w[p] + '</text>';
+    }
+    walk.innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="walk of the word">' +
+      '<line x1="' + pad + '" y1="' + ys(0) + '" x2="' + (W - pad) + '" y2="' + ys(0) + '" stroke="#d5e9e4"></line>' +
+      '<path d="' + path + '" fill="none" stroke="#0f8b8d" stroke-width="2"></path>' + dots + letters + '</svg>' +
+      '<p class="muted" style="font-size:.84rem;margin-top:4px">The \u00b11 walk: <strong>a</strong> steps up, <strong>b</strong> steps down. ' +
+      'Red marks the cyclic minima \u2014 the cut points operator U uses on balanced words.</p>';
+  }
+
+  inp.addEventListener('input', render);
+  Array.prototype.forEach.call(document.querySelectorAll('.tool button'), function(b){
+    b.addEventListener('click', function(){ inp.value = b.getAttribute('data-w'); render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
