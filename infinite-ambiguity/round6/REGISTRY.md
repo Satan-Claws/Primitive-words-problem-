@@ -612,3 +612,118 @@ Six agents. Balance: four negative, two affirmative. Reports `reports/r9_*.md`, 
 | `r9_ufk` | negative | **Is there a CF rotation-dense L ⊆ UF_k?** The predicate version, which Theorem DK does not kill | `r8_dk` showed UF_k survives the pumping that collapses the count D_k > n/2; the corrected residual of class (ii) |
 | `r9_outside` | negative | Find a mechanism that constrains L(G) **outside** the recombination closure of T — the requirement round 8 proved any CL5 proof must meet | T is not CF, so a CF superset is *forced* to add words; no argument so far has used that slack |
 
+
+### r9_ufk (done) — the (UF target) is still open, but the premise I gave the agent was false
+
+1. **Prop RUN** [written proof + exhaustive]. If every cyclic run has length ≥ k and there are ≥ 4 runs, no k-window is
+   unique. Witness 0^k 1^k 0^k 1^{n−3k} is primitive and outside UF_k, so **UF_k ⊊ Q for n ≥ 4k+1** at both campaign scales
+   k₁ = ⌊log₂n⌋+1 and k₂ = ⌈2log₂n⌉. Hygiene point: the (UF target) is a proper sub-lemma, not ¬DENSE-SOUND. This was worth
+   stating because `r8_dk`'s census has UF_{k₂} = Q for every n ≤ 19, which invites the wrong generalisation.
+   *Coordinator check (`scripts/coord_ufk_check.py`): 266 witnesses tested, 28 "failures" — and all 28 are exactly the cases
+   with the tail run shorter than k, i.e. **outside the proposition's hypothesis**. Restricted to the stated hypothesis:
+   0 failures. At n = 64…4096 the witness is primitive and outside UF_k at both k₁ and k₂. Confirmed.*
+2. **Prop D (new mechanism: doubled defects)** [written proof]. A cyclic word ρ^a C ρ^c C with ρ primitive, a ≠ c and blocks
+   of length ≥ k + |ρ| + |C| has **every** k-window repeated. Hence F_i = 0^i 1 0^{i+1} 1 is primitive, leaves UF_k for large
+   i, and is a Bar-Hillel family with (u,v,w,x,y) = (ε, 0, 1, 0, 01). So **L_F = {F_i} is an infinite linear unambiguous CFL
+   inside Q with L_F ∩ UF_k finite**: iterated pumping *does* destroy UF_k.
+   **This refutes the premise in the agent's own brief** — the coordinator wrote that "UF_k survives the pumping that
+   collapses the count, so Theorem DK's mechanism cannot transfer". It can. Cor UF-B is only a *majority* principle (its
+   hypothesis is w ∈ AD_k, which F_i violates), and interchange stays open exactly at |y| = n/2 ± O(k).
+   *Coordinator check: every F_i is primitive for i ≤ 199; F_i ∈ UF_{k₁} only for i ≤ 3 and ∈ UF_{k₂} only for i ≤ 8, so the
+   intersection is finite as claimed; the Bar-Hillel form reproduces F_i exactly. Confirmed.*
+3. **Theorem AN** [written]. Along any pumped family the unique window is anchored at O(k) junction positions — the
+   fragility ET wants. Gap: anchoring holds only on an exponentially thin sub-family and rotation-density gives no access.
+   **Conjecture J** (only Prop-D-shaped families escape UF_k): 390/390.
+
+**Least-trusted (agent's own):** AN's *relevance* is an assessment, not a theorem; Conjecture J is tested only for ≤ 3 parts
+and i ≤ 400.
+
+### r9_residue (done) — corrects r8_bar4: the closure was measured with the wrong equivalence
+
+1. **Claim 1 — Lemma R\* [written proof].** Lemma R never needed the *positions*, only the **nonterminal**: from
+   S ⇒* αAε, A ⇒* β_r A δ_r and A ⇒* γ, taken from three *different* T-words at three different lengths, one gets
+   α β₁⋯β_m γ δ_m⋯δ₁ ε ∈ L(G). So the pigeonhole is **k-way**, not kn⁴/24-way, and the residue refinement this agent was
+   sent to find is unnecessary. **`r8_bar4`'s max_σ |SAFE(σ)| = |T ∩ Σⁿ| bounds the wrong closure.**
+2. **Claim 2 — PFX2 breaks** [computational, independently verified]. `r8_bar4` §4 reported PFX2 as the grammar on which the
+   mechanism is silent, with 0 hits of either kind at every n ≤ 16. With Lemma R\*: A = M00, α = "100", β = δ = "0",
+   γ = "100000100", m = 3 gives Z = (100000)³.
+   *Coordinator check (`scripts/coord_residue_check.py`, pure set membership, no grammar machinery): Z = 100000100000100000
+   parses in PFX2 = {1 p u′ 0 p v′ : |p| = 2, |u′| = |v′|} with p = "00"; the T-word 100100000100 = 1y0y for y = 00100 has
+   M00-yield exactly γ = "100" + "000" + "100"; and α + β³ + γ + δ³ reproduces Z. Z = (100000)³ is non-primitive.
+   **Confirmed.** Note |Z| = 18, above `r8_bar4`'s n ≤ 16 scan, so this is not an arithmetic error in round 8 — it is the
+   consequence of using a strictly larger closure.*
+3. **Claim 3 — corrects `r8_bar4` §5** [written proof]. Let G_τ be the productions used in T-trees. Then
+   T ⊆ L(G_τ) ⊆ L(G) and the graft closure **equals** L(G_τ). So round 8's transferable conclusion, *"any CL5 proof must
+   constrain L(G) outside the recombination closure of T"*, is **false as stated**: after trimming there is no outside.
+4. **New obstruction, Prop A** [written proof]. L \ F is CF for any finite set F of non-primitive words, so **no
+   bounded-length witness is forcible** — a CL5 proof's witness length must grow with the grammar. PFX_j is extremal:
+   witness (10^{2j+1})³ of length 6j+6 against minimum T-source length 4j+4.
+
+**Least-trusted (agent's own):** that cross-length grafting gains nothing beyond Lemma R\* — an assessment on one family
+(PFX₁,₂,₃), with no proof.
+
+### r9_ulp (done) — ULP's CF status open, but COVERAGE is closed for the whole family
+
+1. **ET does not transfer to ULP** [written proof, two independent reasons]. (a) Anchoring: the density of "champion piece
+   starts at r" is (1+o(1))/n against dens(ULP) → 1, so k anchored sets cover k/n — the exact form of `r7_unifac`'s Prop S1,
+   with the margin now sharp. (b) ET's Claim 1 fails outright, since pieces are freely replaceable by (F1) and shrinking the
+   champion keeps ULP. The repair needs ≥ 2 competitors within g of the champion, measured at probability 0.000 for every
+   g ≤ 8 at n = 2000 and 20000 — against 1 − 2^{−g} for *runs*. The reason is structural: run lengths live at scale log n
+   (geometric, constant tie probability) while canonical piece lengths live at scale n (stable-½, continuous, so no ties).
+   **CF status of ULP: OPEN.**
+2. **Theorem U1 — the main result. Theorem B needs non-injectivity, not finiteness** [written proof]. Lemma CS and (⋆) in
+   `r8_tower.md` never use |A_π| < ∞. So **any** sound certificate that reads the piece sequence through a non-injective π
+   misses the primitive class [f f′] for every colliding pair. ULP and BIG read it through π_len, which is non-injective
+   because |P ∩ Σ^{2s−1}| = Cat(s−1) ≥ 2. **So the unbounded, n-dependent comparison that escapes Theorem D (density) does
+   NOT escape Theorem B (coverage).**
+   *Coordinator check (`scripts/coord_u1_check.py`): the witness f = aaabb, f′ = aabab, w = aaabbaabab is primitive with
+   canonical pieces exactly ('aaabb','aabab') of lengths (5,5), and is rejected by both ULP and BIG. In general, over
+   **3,852 ordered pairs** of distinct equal-length canonical pieces at lengths 4–12: **0 failures** — every such f f′ is
+   primitive and rejected by both. ULP's miss table reproduced independently: first misses at n = 7 (aaabaab, abbabbb — the
+   conjugacy class of the agent's baabaaa), share 0.111 → 0.068 at n = 18, exponentially many at every n ≥ 7 despite
+   density → 1. **Confirmed.***
+3. **PRIMLEN** (the primitive-length-sequence certificate) is by Lemma CS the **maximal** length-based certificate, so every
+   length-based finite union sits inside it; its miss counts (2, 3, 22, 4, 35, 214, 339, 84, 1988 at n = 10…22)
+   independently reproduce `r8_tower.md` §4's level-1-unreachable counts **by a different method**, which is a useful
+   cross-check of that table. **Prop PR**: PRIMLEN covers everything at prime n, which explains the zeros.
+4. **Answer to the coverage question: no.** No finite union of this family covers every class. Cor U2′ kills any family of
+   boundedly many sub-exponential-range piece statistics; **Cor U2″**: a covering union forces an injective type map, and
+   then the certificate is Q itself — circular.
+
+**Least-trusted (agent's own):** Prop SL's slice characterisation beyond exponent 16 (one of three excluded regions proved in
+writing, "nothing else is excluded" computational only); and §3.4's CRT realisability, the one conditional step in the
+finite-union barrier.
+
+### r9_outside (done) — the forced slack is exponential but useless, and a new trap is named
+
+1. **Lemma E + Theorem SLACK** [written proof + exhaustive to n = 28]. If a Bar-Hillel pump of w = 1y0y with |βγδ| ≤ p lands
+   back in T, then |β|+|δ| is even and w is periodic with period ≤ p/2 outside one window of ≤ 2p positions; so at most
+   poly(n)·2^{O(p)} of the 2^{h−1} words of T ∩ Σⁿ can be pumped inside T. Hence any CF L ⊇ T contains ≥ 2^{n/2−O(log n)}
+   words of length in (n, n+p] **outside** T, each a p-local 2-block inflation of a T-word. **The slack is exponentially
+   large and its shape is pinned — but it is the same order 2^{n/2} as T itself, so no pigeonhole follows.**
+   (Safe counts at p = 4 for n = 12…28: 14, 22, 18, 28, 22, 34, 26, 40, 30 — linear, against 2^{h−1}.)
+2. **Theorem MON — a new trap, one line** [written proof]. If Φ is monotone and CF-preserving, then any CL5 proof of the
+   form "Φ(L) is not CF for every CF L with T ⊆ L ⊆ Q" **already proves Q is not CF**, because L = Q is an instance. This
+   covers intersection with regular sets, homomorphisms and **every rational transduction**. It kills the
+   bounded-language/Ginsburg route directly: Q ∩ (10*)^m is the Kászonyi–Katsura slice E_m, which sits inside the sandwich
+   and is CF for ω(m) ≤ 3, so every odd m ≤ 1154 is excluded and the route is strictly harder than the main conjecture.
+3. **Minimal overshoot, exact** [proof + computational]. L(S,R), keeping T's constraints only at a fixed finite set of
+   anchored positions, is one-counter CF and contains T. For copy depth j: μ(L_j) = 6(j+1) and the shortest non-primitive
+   words are **exactly the 2^j cubes x³ with x ∈ T ∩ Σ^{2j+2}** (exhaustive j ≤ 8; the cube half proved for all j). These
+   are precisely Prop D's nearest cubes. Moral: *a grammar copying j letters across the midpoint cannot distinguish a
+   T-word from the cube of a T-word of length 2j+2.*
+
+**Least-trusted (agent's own):** not Theorem MON or Lemma E but the *scope* claimed for MON — "monotone + CF-preserving"
+does not cover arguments reasoning about one grammar's derivations (where Lemma R lives), nor a two-step argument that
+transduces L and then re-uses T ⊆ L non-monotonically on the image. Second: μ(L_j) ≥ 6(j+1) is computational (j ≤ 8); the
+written lower bound is only 3j+6.
+
+### Coordinator note — a conflict between two round 9 agents, left visible
+
+`r9_outside` was briefed on, and builds on, `r8_bar4` §5's conclusion that a CL5 proof must constrain L(G) *outside* the
+recombination closure of T; it proposes to sharpen that to "outside the closure **and** non-monotone in L". Meanwhile
+`r9_residue` **refutes §5**: after T-trimming the graft closure equals L(G_τ), so there is no outside. Resolution:
+**Theorem MON stands on its own** — its proof uses only monotonicity and CF-preservation and never mentions the closure —
+but the "outside the recombination closure" half of `r9_outside`'s sharpening inherits §5's error and should be dropped.
+The surviving requirement on any CL5 proof is: **it must be non-monotone in L**, and it must defeat Lemma R\* (a k-way
+nonterminal pigeonhole), not merely the position-tuple version round 8 measured.
